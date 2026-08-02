@@ -57,10 +57,19 @@ Configure the host / password in Settings → Antenna Genius.
 
 ## Relay boards (Station Control)
 
-USB relay boards for antenna/accessory switching, with named buttons in Station
-Control: **Denkovi** (4/8 relays, FT245) and generic **CH340 / LCUS**
-USB-serial boards. A Test-connection button and detection feedback live in the
-setup panel.
+Relay boards for antenna/accessory switching, with named buttons in Station
+Control:
+
+- **WebSwitch 1216H** (5 relays, LAN) and **KMTronic** 8-relay WEB (LAN, with
+  optional HTTP authentication).
+- **Dingtian IOT relay** (2 to 32 relays, LAN or WiFi), driven over its HTTP
+  CGI. Give its IP address and pick the relay count; the **relay password** and
+  **session ID** fields are only needed if you enabled them on the board's own
+  web page — a factory board needs neither.
+- **Denkovi** USB (4/8 relays, FT245) and generic **CH340 / LCUS** USB-serial
+  boards.
+
+A Test-connection button and detection feedback live in the setup panel.
 
 ## Station Control
 
