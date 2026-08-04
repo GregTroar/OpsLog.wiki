@@ -15,24 +15,6 @@ OpsLog is a single Windows executable — no installer, no runtime to add. Pure 
 > backups. Keep the exe and `data/` together, or back up `data/`. See
 > [[Settings and Data]].
 
-## Building from source (developers)
-
-OpsLog is built with **Wails v2.11**.
-
-```bash
-# Dev — Vite hot-reload; Go methods reachable at http://localhost:34115
-wails dev
-
-# Production build → build/bin/OpsLog.exe
-wails build
-
-# Regenerate Go↔TS bindings after changing exported App methods
-wails generate module
-```
-
-Prerequisites: Go, Node.js, and the Wails CLI (`~/go/bin/wails.exe`). No CGO /
-C toolchain is needed.
-
 ## First-run checklist
 
 - **Settings → General** — language, theme, and the two Main-view panes.
