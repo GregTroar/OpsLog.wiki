@@ -32,13 +32,28 @@ one you pick.
 
 ### Types (Settings → Rotator)
 
-| Type | Connection | Notes |
-|---|---|---|
-| **PstRotator** | UDP | Enable PstRotator's UDP listener (Setup → Communication → UDP). |
-| **Rotator Genius** (4O3A) | TCP, port 9006 | Native. *Rotator #* picks which of the two the box drives; *Two rotors* adds the second as its own rotor. |
-| **microHAM ARCO / GS-232A** | LAN or USB | Set the controller's CONTROL PROTOCOL to *Yaesu GS-232A*. An **ERC** must be in GS-232 emulation, **not** Hy-Gain DCU-1. |
-| **Hy-Gain DCU-1** | COM port or serial-over-IP | RotorCard DXA, Idiom Press Rotor-EZ, Green Heron. Azimuth only. A DCU-1 is 4800 baud; others may differ — match the controller. |
-| **SPID / AlfaSpid** | COM port | Native, so PstRotator is not needed in between. See below. |
+Every rotator interface is configured here, once — including the az/el ones a
+satellite pass needs. The satellite page does not configure a rotator; it picks
+one of these.
+
+| Type | Axes | Connection | Notes |
+|---|---|---|---|
+| **PstRotator** | Az, or Az + El | UDP | Enable PstRotator's UDP listener (Setup → Communication → UDP). Tick *This rotator has an elevation axis* if the mast behind PstRotator has one — PstRotator itself will forward elevation to a rotor that cannot use it. |
+| **Rotator Genius** (4O3A) | Az | TCP, port 9006 | Native. *Rotator #* picks which of the two the box drives; *Two rotors* adds the second as its own rotor. |
+| **GS-232 azimuth** (microHAM ARCO, ERC) | Az | LAN or USB | Set the controller's CONTROL PROTOCOL to *Yaesu GS-232A*. An **ERC** must be in GS-232 emulation, **not** Hy-Gain DCU-1. |
+| **ERC-M by DF9GR** | Az + El | USB COM or LAN | The az/el interface for a **Yaesu G-5500** and its relatives. GS-232 emulation, 19200 baud out of the box. Pick this rather than the GS-232 azimuth entry: it is what tells OpsLog the mast has an elevation motor. |
+| **Hy-Gain DCU-1** | Az | COM port or serial-over-IP | RotorCard DXA, Idiom Press Rotor-EZ, Green Heron. A DCU-1 is 4800 baud; others may differ — match the controller. |
+| **SPID / AlfaSpid** | Az + El (Rot2Prog) | COM port | Native, so PstRotator is not needed in between. See below. |
+| **EasyComm II** | Az + El | COM port or TCP | What SatPC32, Gpredict, Hamlib and K3NG firmware speak — the usual choice for a home-built az/el controller. |
+
+Each interface carries an **Az** or **Az + El** badge beside its name, so you can
+see at a glance which of your rotors can follow a satellite.
+
+**Rotator range (360° / 450°)** appears for the interfaces OpsLog drives itself.
+A 450° mast follows a pass straight through north instead of unwinding. It is
+deliberately absent for PstRotator: PstRotator knows which controller is on the
+other end and does its own overlap, and two programs each deciding to go the
+long way round is how an antenna unwinds mid-pass.
 
 ### SPID / AlfaSpid
 
