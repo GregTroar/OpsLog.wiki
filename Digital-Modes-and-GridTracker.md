@@ -178,6 +178,56 @@ two programs on one unicast port.
 
 ---
 
+## Auto-call
+
+**Settings → DXHunter → Auto-call.** OpsLog answers the best station on the air
+by itself, without you clicking it. This keys your transmitter without asking.
+
+It answers **one station at a time**, never over a QSO already in progress, and
+it gives up on its own:
+
+| Brake | Default |
+| --- | --- |
+| Calls before giving up | 7 |
+| … if the callsign is on your watch list | 15 |
+| Its own transmit periods with no decode of it | 3 |
+| Series per station | 3 |
+| Rest between series, in the station's own overs | 1 |
+| Held on one station, whatever the counters say | 4 minutes |
+
+Every decision is written to the application log with its reason, and **Halt**
+stops it immediately.
+
+### Which station it picks
+
+In order of priority:
+
+1. Any callsign on your **watch list** — and among those, the same ladder as
+   below.
+2. A new **DXCC entity**
+3. A new **band** for the entity
+4. A new **mode** for the entity
+5. A new **slot** (band + mode never worked together)
+
+A real need comes before one that exists only because a QSL never came. A
+station **calling you** is answered whatever the log makes of it. A station in
+the middle of a QSO with somebody else is never called — it cannot answer.
+
+### The filters steer the transmitter
+
+With *Call only what the decodes list is showing* ticked — it is, by default —
+the filters above the FT decodes list apply to auto-call too: CQ only, LoTW
+only, the new-category chips, continents, the report threshold and the search
+box. **A station filtered off the screen is not called.** With the decodes list
+closed, auto-call is disarmed altogether.
+
+### When nothing is being called
+
+Tick *Log every decision*. It writes one line per period to the application
+log: what was on the air, why each station was refused, and what was decided.
+That is a line every fifteen seconds, so leave it off the rest of the time.
+
+---
 ## Related
 
 - [[Connections]] — every inbound and outbound row, and what each service does
