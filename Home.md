@@ -27,7 +27,8 @@ Developed by **F4BPO**.
 | Area | Pages |
 |------|-------|
 | Enter and manage QSOs | [[Logging Basics]] · [[Recent QSOs and Filters]] · [[Import and Export ADIF]] |
-| Control your radio | [[CAT Control]] · [[FlexRadio]] · [[Icom]] · [[Remote Icom over the Internet]] · [[Yaesu]] · [[Kenwood and Xiegu]] |
+| Control your radio | [[CAT Control]] · [[FlexRadio]] · [[Icom]] · [[Yaesu]] · [[Kenwood and Xiegu]] |
+| Operate from elsewhere | [[Remote Station]] (your radio at home, you anywhere) · [[Remote Icom over the Internet]] |
 | Chase DX | [[DX Cluster and Spots]] · [[Maps and Antennas]] |
 | Digital modes | [[Digital Modes and GridTracker]] · [[Connections]] |
 | Station hardware | [[Amplifiers and Switches]] · [[Audio and Keyers]] |
