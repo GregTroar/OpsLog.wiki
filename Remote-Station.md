@@ -169,6 +169,71 @@ crosses the internet, so a called CQ is never chopped by a bad connection.
 
 ---
 
+## The remote console
+
+A **Remote Console** tab appears at the operating position once you are
+connected. It is the station's radio: signal, power out, SWR, band, transmit
+power, NR, NB, monitor and AGC.
+
+It is **one** console for every radio, not the station's own panel sent down
+the wire. The station reduces whatever it has — Icom, FlexRadio, Yaesu,
+Elecraft/Kenwood or SunSDR — to the same set of controls, and converts each one
+back to its own radio when you move it. So it looks the same and works the same
+whichever radio is at the far end.
+
+You can also dock it in the Main view like the other consoles:
+**Preferences ▸ General ▸ Main view**.
+
+### Controls your radio has not got are greyed, not hidden
+
+The radios do not all do the same things, and the station says which its one
+can do. A control it cannot is still drawn, greyed, with the reason in the
+tooltip — a **missing** button would read as OpsLog being broken, where a
+greyed one tells you it is the radio.
+
+What is actually missing, per radio:
+
+| | monitor | NB level | NR level |
+|---|---|---|---|
+| **Icom** | yes | yes | yes |
+| **FlexRadio** | yes | yes | yes |
+| **Yaesu** | — | — | yes |
+| **Elecraft / Kenwood** | — | — | — |
+| **SunSDR (TCI)** | — | — | — |
+
+Those are the commands OpsLog has for each radio today, not what the radio can
+do from its own front panel. The ones marked — are on the list.
+
+### The S-meter reads what the station's own console reads
+
+It shows S-units, and it is not a guess made at your end. The radios report
+signal on scales that genuinely disagree: S9 is 47 on an Icom's scale, 50 on a
+Yaesu's, 6.5 raw on a K3 — and a SunSDR or a FlexRadio reports real dBm. The
+station sends the raw reading **together with its own scale**, so what you see
+is what the console next to the radio would show on the same signal.
+
+The transmit meters follow the same rule: **watts** and a true **SWR ratio**
+where the radio reports them, and a 0-100 bar where that is all it has — an
+Icom answers only a bar, and it never says how many watts that bar means.
+
+### Band buttons
+
+On an **Icom** or a **Yaesu** a band button recalls the radio's own band
+stacking register: you land on the frequency and mode you last used on that
+band, exactly as pressing the button on the front panel would. The other three
+have no band command, so OpsLog sends a frequency in the part of the band that
+matches the mode you are in.
+
+### Sliders on a slow link
+
+Dragging a slider does not send a command per pixel. The panel holds the last
+value for a tenth of a second and sends that one, so the radio does not work
+through a queue behind your hand and land where you were a second ago. The
+control shows where you put it straight away; if the radio refuses the value it
+drops back within a second or so.
+
+---
+
 ## What the link panel tells you
 
 It is under the settings on both ends, and it answers the questions that matter
@@ -286,12 +351,17 @@ came from. That file is the first place to look.
 
 ## What is not there yet
 
-**The rig console tabs** — the Icom, FlexRadio, Yaesu and Elecraft panels with
-their scopes, filters, notches and band-stacking registers — do **not** work
-over the link. They reach the radio through rig-specific calls that the remote
-connection does not carry yet, and OpsLog says so rather than pretending.
+**The station's own rig console tabs** — the full Icom, FlexRadio, Yaesu and
+Elecraft panels, with their scopes, notches, filter widths and every DSP
+setting the radio has — do **not** appear at the operating position. Use the
+Remote Console above instead: it carries the controls you reach for while
+operating, on any of the five radios. The rest stays at the station, where the
+radio is.
 
-Everything else does: the entry strip, the frequency and mode, PTT, split, the
+Not carried at all: the **panadapter and waterfall**. Spots you click still
+appear on the station's, but the picture does not come back.
+
+Everything else works: the entry strip, the frequency and mode, PTT, split, the
 DX cluster, double-clicking a spot, the band map, the awards, the logbook, the
 decoders following the mode, and spots you click appearing on the station's
 panadapter.

@@ -23,6 +23,21 @@ With the native backend connected, a console tab (and a Main-view pane) gives:
 - **SPLIT** places the transmit VFO up 1 kHz on CW/data, up 5 kHz on phone.
 - In CW the mic gain and VOX give way to a **CW card**: keyer speed, break-in
   and ZIN (zero-in).
+- **MONITOR** with its level — hearing your own transmit audio, which is how
+  you notice the mic gain is clipping before somebody tells you on the air.
+- **NB level**, in the rig's own 0-10 rather than a percentage.
+- **DNF** (automatic notch) and **NOTCH** (the manual one, with its
+  frequency), **CONTOUR** with its frequency, and in CW the **APF** with its
+  offset, -250 to +250 Hz around your pitch.
+- **Roofing filter** — 12 kHz / 3 kHz / 500 Hz / 300 Hz, whichever your rig
+  has fitted. This is the one that keeps a strong neighbour out of the
+  receiver rather than merely out of the audio.
+- **IF width**, as the rig's own index 0-23.
+
+  The index and not a figure in hertz, deliberately: what bandwidth each
+  step means depends on the mode *and* on the roofing filter fitted, and the
+  radio shows it on its own display. Putting a number here that might not be
+  the one the radio means would be worse than none.
 
 Sliders only respond to the mouse wheel after you click them, so scrolling the
 panel can't change the transmit power by accident.

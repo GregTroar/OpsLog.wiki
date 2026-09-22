@@ -58,6 +58,26 @@ Full console details: **[[Icom]]**.
 Enter the TCI host + port (default 40001). Gives freq / mode / PTT / split and,
 optionally, panorama spots.
 
+The **SunSDR console** tab (and Main-view pane) carries the transmit and
+receive chain:
+
+- Drive, tune drive, mic gain, and **MONITOR** with its level in the radio's
+  own dB (-60 is silence, 0 is full).
+- Volume, squelch in dBm, AGC with its **threshold** in dB, and the filter
+  edges.
+- **NB** with its **threshold and pulse duration**, **NR**, **ANF**, **NF**
+  (the notch module), **ANC** (adaptive noise cancellation, which lifts a
+  voice out of the noise), **BIN** (pseudo-stereo), and in CW **APF** and
+  **DSE** — the last places each signal between your ears by pitch, so several
+  stations inside one filter can be told apart.
+- **RX MUTE** silences this receiver alone; MUTE silences the whole output.
+- In a digital mode, the **DIGL/DIGU carrier offsets** (0-4000 Hz). These
+  decide where the passband sits, which is why a station can be tuned to the
+  right frequency and decode nothing.
+
+Everything here is state the radio pushes unasked, so unlike a serial console
+it costs nothing to leave open.
+
 ## Serial lines (DTR / RTS)
 
 Windows raises the DTR and RTS lines when a serial port opens, and some

@@ -16,6 +16,24 @@ network)** in Settings → CAT.
   useful errors: a port that opens but stays silent is distinguished from one
   sending data that never answers (the error quotes what arrived).
 
+### The console
+
+Shared with the Elecraft backend — a K3 speaks this dialect and the panel
+reads whatever answers. Beyond the meters, power, volume, filter and RIT/XIT:
+
+- **Monitor** — a level rather than a switch on these radios, where 0 is off.
+  The top of the scale is the radio's own: 60 on an Elecraft, 20 on a
+  TS-590SG.
+- **NB level** — 1-10 on a Kenwood, 0-21 on an Elecraft.
+- **NR level** — **Kenwood only**, 1-10.
+
+  An Elecraft has no noise-reduction command at all: it is a menu setting on
+  those radios, so the row is left out on a K3 rather than drawn dead.
+
+The two levels only appear while their switch is on, because both radios
+answer an error when asked for a level whose function is off — there would be
+nothing current to show.
+
 ## Xiegu (G90, X6100, X6200, X5105)
 
 These radios speak CI-V but with a **reduced command set** (no scope, no DSP
