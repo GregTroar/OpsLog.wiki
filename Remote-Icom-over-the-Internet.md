@@ -40,10 +40,59 @@ over the net — freq / mode / DSP / TX / RIT / CW / scope.
 
 ## Audio
 
-Network **audio** is a work in progress. For now, use the radio in **USB + a
-voice link** (e.g. Mumble) alongside the network CAT, or run OpsLog on the
-station PC via remote desktop. See [[Audio and Keyers]] for the USB-monitor
-option.
+Audio goes over the **radio's own link**, in both directions. No sound card, no
+virtual cable, no second voice application.
+
+There is one device name for all of it: in **Settings ▸ Audio**, choose
+**Radio (network audio)** instead of a Windows device.
+
+### Listening
+
+Set **From Radio** to *Radio (network audio)*. The stream then feeds:
+
+- your **speakers or headphones** — press *▶ Listen to radio* (the choice is
+  remembered, so an operator sitting next to the rig can leave it off and
+  still have everything below)
+- the **QSO recorder**
+- a **remote operating position**, if this PC is also sharing the radio — see
+  [[Remote Station]]
+
+### Talking
+
+Set **To Radio** to *Radio (network audio)* and pick your microphone as the
+**Recording** device. Then:
+
+- the **talk button** keys the rig and streams your microphone to it
+- the **voice keyer** plays its recorded messages into it
+
+Both go out on the radio's UDP stream. If keying fails, the audio route is not
+started — you never end up talking into a radio that is not transmitting.
+
+### WSJT-X and other digital programs
+
+This one **does** need a virtual audio cable, and the reason is worth knowing:
+WSJT-X writes to a Windows audio device, and the radio is not one. OpsLog
+cannot pretend to be a sound card — that takes a signed kernel driver — so the
+cable stands in for it. wfview asks the same of its users.
+
+1. Install a virtual audio cable.
+2. Set **WSJT-X's output** to the cable.
+3. Set **Digital input** (Settings ▸ Audio) to the cable's *recording* side.
+
+OpsLog then streams the cable to the rig **while PTT is held**, and not
+otherwise: a route left open would put the desktop's notification sounds on
+the air the moment anything else keyed the radio. WSJT-X keys through the CAT
+OpsLog shares, so OpsLog knows when to open it.
+
+For receive, point **WSJT-X's input** at a second cable and set **Listening**
+to it.
+
+### What is not carried
+
+If this PC shares the radio with a **remote operating position**, that position
+can now *hear* a network Icom but cannot *talk* through it: the outgoing half
+of that link still wants a real sound-card output. Everything above is about
+this PC and the radio.
 
 ## Troubleshooting
 

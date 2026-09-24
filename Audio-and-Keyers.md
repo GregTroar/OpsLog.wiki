@@ -66,8 +66,17 @@ pitch / level, locks onto the FlexRadio CW pitch automatically, and clicking a
 decoded word fills the callsign. Clean-to-moderate signals decode solidly;
 weak-signal pileups remain CW Skimmer territory.
 
-## RX audio monitor (USB rigs)
+## RX audio monitor
 
-Settings → Audio → **Listen to radio** pipes the rig's received audio (its "USB
-Audio CODEC" input) through your speakers — the level applies live as you drag
-it. **Talk to radio** keys PTT and pipes your mic to the rig's audio input.
+Settings → Audio → **Listen to radio** pipes the rig's received audio through
+your speakers — the level applies live as you drag it. **Talk to radio** keys
+PTT and pipes your mic to the rig's audio input.
+
+Which device to name depends on how the radio is connected:
+
+- **USB rig** — its "USB Audio CODEC" input and output.
+- **Icom over Ethernet, or a SunSDR over TCI** — choose **Radio (network
+  audio)**. There is no sound card in the path at all: the audio travels on the
+  radio's own link, in both directions, and the same two buttons drive it. See
+  [[Remote Icom over the Internet]] for the full setup, including what WSJT-X
+  needs.

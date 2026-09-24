@@ -169,6 +169,60 @@ crosses the internet, so a called CQ is never chopped by a bad connection.
 
 ---
 
+## The four audio devices
+
+There is no separate audio setup for the remote link: it uses the devices
+**Settings ▸ Audio** already names, the same ones the voice keyer and the QSO
+recorder use.
+
+| Where | Field | What it is |
+|---|---|---|
+| **Station** | From Radio | what the operating position hears |
+| **Station** | To Radio | where the position's microphone is played |
+| **Position** | Listening | your headphones |
+| **Position** | Recording | your microphone |
+
+On a **FlexRadio**, From Radio is `DAX RX 1` and To Radio is `DAX TX`, with
+SmartSDR running on the station. At the position a USB headset is Recording
+(its microphone) and Listening (its earpieces).
+
+You do **not** need to press *▶ Listen to radio*. That button is a local
+monitor — it plays From Radio through the Listening device **of the same
+machine** — and has nothing to do with the link. The audio flows as soon as
+the link is up and the four fields are set.
+
+### A radio with no sound card
+
+An **IC-7610 over Ethernet** or a **SunSDR over TCI** hands OpsLog its audio
+directly, with no sound card anywhere in the path. For those, set From Radio
+to **Radio (network audio)** — the same choice the QSO recorder uses. No
+virtual cable is needed.
+
+Transmit audio to such a radio is not carried yet: To Radio still wants a
+real output device. On an Icom that means the USB codec or a cable into the
+rear input.
+
+### When there is no sound at all
+
+The audio goes over **UDP**, on the same port number as the control link,
+which is TCP. So the CAT can work perfectly while there is no sound — if you
+forwarded the port for TCP only, that is exactly what you get. There is no
+fallback onto the control link.
+
+The log names the ordinary causes:
+
+```
+remote: no From-radio device set (Settings ▸ Audio) — the position will hear nothing
+remote: no Listening device set (Settings ▸ Audio) — no receive audio
+remote: the operating position is at 192.168.1.20:52104 — receive audio can flow
+```
+
+That last line is the one to look for: until the position has announced
+itself the station does not know where to send, and says so only once. If it
+never appears, no datagram is reaching the station.
+
+---
+
 ## The remote console
 
 A **Remote Console** tab appears at the operating position once you are
