@@ -19,6 +19,11 @@ save. Fields: callsign, RST tx/rx, name, QTH, grid, band, mode, TX/RX frequency
 - A green **NEW** badge appears on the County field (Info / F2) when the US
   county has never been worked.
 - **ESC** clears the callsign (and stops CW).
+- **F1–F5** select the five tabs of the details panel — Stats, Info, Awards,
+  Me, Extended — as the tab labels show. **While the CW keyer or the voice
+  keyer is running**, F1–F12 send your macros instead, and the tabs move to
+  **Ctrl+F1 … Ctrl+F5**. The labels keep reading F1–F5 either way, so the
+  panel does not change size when you switch a keyer on.
 - The frequency readout is **scroll-tunable**: roll the wheel over the
   hundreds / tens / units-of-kHz digit and the rig follows.
 
