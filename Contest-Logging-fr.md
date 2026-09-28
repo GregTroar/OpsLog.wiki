@@ -32,6 +32,7 @@ corriger un champ de contest sur beaucoup de QSO d'un coup — par exemple poser
 ## Le plan de bande en contest
 
 Un contest ne respecte pas le plan de bande : un week-end RTTY remplit les
-segments phonie. Si le mode suit la fréquence, OpsLog te ramènerait sans cesse
-en SSB à chaque tour de VFO — il y a une case à décocher pour ça dans
+segments phonie. C'est pour ça que « le mode suit la fréquence » est désactivé
+par défaut : activé, OpsLog te ramènerait sans cesse en SSB à chaque tour de VFO.
+Si tu l'as activé, décoche-le pour le week-end, dans
 **Réglages → Plan de bande**. Voir [Pilotage CAT](CAT-Control-fr).

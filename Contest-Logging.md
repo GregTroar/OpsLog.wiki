@@ -29,6 +29,7 @@ imported batch.
 ## The band plan during a contest
 
 A contest does not respect the band plan: an RTTY weekend fills the phone
-segments. With the mode following the frequency, OpsLog would pull you back to
-SSB at every turn of the VFO — there is a switch to turn that off in
-**Settings → Band plan**. See [[CAT Control]].
+segments. This is why “the mode follows the frequency” is off by default: with it
+on, OpsLog would pull you back to SSB at every turn of the VFO. If you have
+switched it on, switch it off for the weekend, in **Settings → Band plan**.
+See [[CAT Control]].

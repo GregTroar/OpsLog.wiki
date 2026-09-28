@@ -89,18 +89,22 @@ tape — ici ou dans la case *Bords de bande*, qui écrit la même valeur.
 
 ### Le mode suit la fréquence
 
-Par défaut, arriver dans un segment change le mode — dans OpsLog **et sur la
-radio**. Un segment qui nomme un mode est suivi (arriver sur un segment SSTV
-passe en SSTV, même depuis un autre mode numérique) ; les libellés de famille
-**DATA** et **SSB** laissent ton propre choix tranquille, donc du RTTY dans un
-segment DATA et de l'AM dans un segment phonie ne sont pas touchés.
+**Cette option est désactivée sauf si tu l'actives.** Activée, arriver dans un
+segment change le mode — dans OpsLog **et sur la radio**. Un segment qui nomme
+un mode est suivi (arriver sur un segment SSTV passe en SSTV, même depuis un
+autre mode numérique) ; les libellés de famille **DATA** et **SSB** laissent ton
+propre choix tranquille, donc du RTTY dans un segment DATA et de l'AM dans un
+segment phonie ne sont pas touchés.
 
 La même option couvre aussi les **fréquences d'appel** numériques — 14.074 FT8,
 14.080 FT4 et les autres.
 
-> **À désactiver en contest.** Un contest RTTY ou numérique déborde largement de
-> ses segments, et le plan te ramènerait en SSB à chaque tour de VFO. L'option
-> est la première chose du panneau Plan de bande.
+> **Pourquoi elle est désactivée par défaut.** Le plan a un avis sur TOUTE la
+> bande, pas seulement sur les fréquences d'appel : l'activer change ce que fait
+> le VFO, et un segment que le plan appelle DATA met la radio en DATA — sous
+> 7.100, c'est tout le segment. C'est aussi la mauvaise chose en contest, qui
+> déborde largement de ses segments. L'option est la première chose du panneau
+> Plan de bande.
 
 ## Modes numériques en USB
 

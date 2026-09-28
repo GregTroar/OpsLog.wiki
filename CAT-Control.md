@@ -79,18 +79,20 @@ in the *Band edges* box, which writes the same value.
 
 ### Mode follows the frequency
 
-By default, tuning into a segment switches the mode — in OpsLog **and on the
-radio**. A segment that names a mode is followed (arriving on an SSTV segment
-switches to SSTV, even from another data mode); the family labels **DATA** and
-**SSB** leave your own choice alone, so RTTY in a DATA segment and AM in a phone
-segment are untouched.
+**This is off unless you switch it on.** With it on, tuning into a segment
+switches the mode — in OpsLog **and on the radio**. A segment that names a mode
+is followed (arriving on an SSTV segment switches to SSTV, even from another
+data mode); the family labels **DATA** and **SSB** leave your own choice alone,
+so RTTY in a DATA segment and AM in a phone segment are untouched.
 
 The same switch also covers the digital **calling frequencies** — 14.074 FT8,
 14.080 FT4 and the rest.
 
-> **Turn it off for a contest.** An RTTY or digital contest spreads well outside
-> its segments, and the plan would keep pulling you back to SSB at every turn of
-> the dial. The switch is the first thing in the Band plan panel.
+> **Why it is off by default.** The plan has a view on the WHOLE band, not only
+> on the calling frequencies, so switching it on changes what the dial does: a
+> segment the plan calls DATA puts the radio into DATA, and below 7.100 that is
+> the whole segment. It is also the wrong thing during a contest, which spreads
+> well outside its segments. The switch is the first thing in the Band plan panel.
 
 ## Digital modes as USB
 
