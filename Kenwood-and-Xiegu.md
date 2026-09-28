@@ -16,6 +16,29 @@ network)** in Settings → CAT.
   useful errors: a port that opens but stays silent is distinguished from one
   sending data that never answers (the error quotes what arrived).
 
+### What to send for a data mode
+
+There is **no single command that fits every rig in this family**, so it is a
+setting (*Data mode command*) rather than a guess:
+
+| Rig | Pick |
+|-----|------|
+| Elecraft K3 / K4 | **DATA (MD6)** — this is what they want. |
+| TS-590SG / TS-990S | **USB**, or safest **Leave unchanged**: on these the data mode is a *modifier* of USB, set on the radio itself. |
+
+> Do not send MD6 to a plain Kenwood (TS-590 / TS-990) — it lands on FSK/RTTY.
+
+### The radio's own RJ45
+
+The **network** option above is a serial bridge carrying the same CAT commands
+over TCP. The radio's built-in LAN port is a different thing: KNS/ARCP is a
+session with its own framing and login, not the CAT byte stream in a socket, so
+it has to be implemented per radio and against a real one. **Not supported yet**
+— use USB or a serial-to-Ethernet bridge.
+
+It is also not Hamlib. Port 4532 is `rigctld`, another protocol again, and it is
+the one OpsLog itself *serves* under **Share CAT**.
+
 ### The console
 
 Shared with the Elecraft backend — a K3 speaks this dialect and the panel
@@ -25,10 +48,11 @@ reads whatever answers. Beyond the meters, power, volume, filter and RIT/XIT:
   The top of the scale is the radio's own: 60 on an Elecraft, 20 on a
   TS-590SG.
 - **NB level** — 1-10 on a Kenwood, 0-21 on an Elecraft.
-- **NR level** — **Kenwood only**, 1-10.
+- **NR level** — **Kenwood and K4**, 1-10.
 
-  An Elecraft has no noise-reduction command at all: it is a menu setting on
-  those radios, so the row is left out on a K3 rather than drawn dead.
+  A **K3** has no noise-reduction command at all: it is a menu setting on that
+  radio, so the row is left out rather than drawn dead. A **K4** does have one —
+  in fact two, LMS and SSNR — and OpsLog does not offer them yet.
 
 The two levels only appear while their switch is on, because both radios
 answer an error when asked for a level whose function is off — there would be

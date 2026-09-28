@@ -53,3 +53,9 @@ it works over the remote link too. See [[Audio and Keyers]].
 - If the **scope is blank on a single-scope rig run at a non-default CI-V
   address**, OpsLog now detects the model from the CI-V ID, not the configured
   address, so it decodes single-scope frames correctly.
+
+## Band stack registers
+
+A band button recalls **where you last were on that band, with its mode** —
+exactly like the radio's own band key. Press the same band again to step through
+its three registers.

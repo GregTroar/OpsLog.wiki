@@ -1,0 +1,199 @@
+# Pilotage CAT
+
+> 🇬🇧 [CAT Control](CAT-Control)
+
+OpsLog a **huit backends CAT** (Réglages → CAT). Chacun se reconnecte tout seul
+et se connecte *sans bloquer*, donc une radio éteinte ne fige jamais
+l'application. Les backends sont nommés d'après **la façon dont on atteint la
+radio** :
+
+| Backend | Pour quoi |
+|---------|-----------|
+| **OmniRig** | Toute radio gérée par OmniRig (Rig 1 / Rig 2, échange à chaud). |
+| **FlexRadio (API)** | FlexRadio 6000/8000 par l'API TCP. → [FlexRadio](FlexRadio-fr) |
+| **Yaesu (USB)** | Famille FTDX10 / FTDX101, série direct — sans OmniRig. → [Yaesu](Yaesu-fr) |
+| **Kenwood (USB, réseau)** | TS-590 / TS-890 / TS-990 / TS-2000 (les Elecraft K3/K4 parlent le même dialecte), en série ou par un pont série `hôte:port`. → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
+| **Xiegu (USB)** | G90 / X6100 / X6200 / X5105 — du CI-V avec leur jeu de commandes réduit. → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
+| **Icom (CI-V USB)** | N'importe quel Icom en USB. → [Icom](Icom-fr) |
+| **Icom (CI-V réseau)** | Le serveur LAN/internet intégré d'un Icom, en remplacement de RS-BA1. → [Icom distant par internet](Remote-Icom-over-the-Internet-fr) |
+| **TCI** | SunSDR / ExpertSDR2 et tout serveur TCI (WebSocket). |
+
+Une fois connecté, fréquence / bande / mode suivent la radio, cliquer un spot du
+cluster accorde la radio, et (sur Flex) les spots du cluster peuvent être
+poussés sur le panadapter.
+
+## Plusieurs radios
+
+Réglages → CAT contient une **configuration distincte par radio**, et tout ce
+qui se trouve dans le panneau sous le sélecteur appartient à la radio
+sélectionnée là. On passe de l'une à l'autre par le **bouton CAT de la barre
+d'état** : le journal, l'indicatif et le reste de la station ne bougent pas —
+seule la radio change.
+
+Chaque radio peut porter son propre **MY_RIG**, inscrit sur chaque QSO fait avec
+elle. C'est une autre question que la station par bande des *Conditions de
+trafic* : celle-là dit ce que tu prévoyais d'utiliser, celle-ci dit quelle radio
+émet. Laisser vide conserve l'ancien comportement.
+
+Si la case maîtresse **CAT activé** est décochée, rien de ce qui est en dessous
+ne se connecte — la radio, l'adresse et un détecteur qui a trouvé le poste par
+son nom peuvent tous être justes, ça ne montera pas pour autant. OpsLog le dit
+en haut du panneau.
+
+## Partager la radio avec WSJT-X / JTDX / MSHV (rigctld)
+
+Un backend natif tient le port série de la radio de façon **exclusive** —
+OpsLog peut donc servir sa liaison radio aux autres logiciels à la place :
+**Réglages → CAT → Partager le CAT**. Dans WSJT-X / JTDX / MSHV / Log4OM,
+choisis le modèle **Hamlib NET rigctl** sur `127.0.0.1:4532`. Fonctionne avec
+tous les backends et les deux dialectes de commandes Hamlib.
+
+OpsLog peut aussi servir du **TCI** sur `127.0.0.1:40001` pour les logiciels qui
+le parlent. Une mise en garde : si ton propre backend CAT *est* en TCI,
+ExpertSDR écoute probablement déjà sur 40001 sur ce PC — donne un autre port au
+serveur, ou partage en Hamlib. OpsLog signale le conflit.
+
+> Ne fais jamais pointer deux logiciels sur le même port COM. Si un autre
+> carnet ou WSJT-X ouvre directement le port de la radio pendant qu'OpsLog le
+> tient, tu récoltes des erreurs « port occupé », des trames CI-V corrompues et
+> un comportement erratique. Un seul maître — OpsLog — et tous les autres par le
+> port rigctl partagé.
+
+## Émettre depuis le clavier
+
+Une **touche PTT** peut être attribuée : quand OpsLog a le focus, cette touche
+met l'émetteur en l'air — maintenue par défaut (relâcher pour arrêter), ou
+verrouillée si tu choisis le mode bascule. Elle utilise la méthode PTT de
+**Audio → PTT** (CAT / RTS / DTR), avec repli sur la manipulation par CAT.
+
+Prends une touche que tu ne tapes jamais en journalisant — *Pause*, *Arrêt
+défil.*, ou une pédale mappée dessus. OpsLog l'intercepte, donc elle n'atterrit
+jamais dans un champ.
+
+## Le plan de bande, et le mode qui suit la fréquence
+
+**Réglages → Plan de bande** contient la table qui décide à quel mode appartient
+une fréquence : le fond des cartes de bande, le mode affiché pour un spot du
+cluster, et le mode dans lequel la radio est mise quand tu cliques dessus. À
+corriger pour ton pays ou ta classe de licence.
+
+Une bande est une **liste de limites** : chaque ligne porte un mode et la
+fréquence à laquelle il *commence*, et court jusqu'au début de la suivante. La
+colonne « jusqu'à » est donc normalement le « de » de la ligne d'après, affichée
+parce que c'est ainsi qu'on lit un plan de bande — déplacer une limite n'en
+déplace qu'une, et une ligne ne peut pas en masquer une autre.
+
+La **dernière ligne fait exception** : sa fin est le bord supérieur de la bande,
+un vrai nombre sans ligne suivante d'où le tirer, donc c'est un champ qui se
+tape — ici ou dans la case *Bords de bande*, qui écrit la même valeur.
+
+### Le mode suit la fréquence
+
+Par défaut, arriver dans un segment change le mode — dans OpsLog **et sur la
+radio**. Un segment qui nomme un mode est suivi (arriver sur un segment SSTV
+passe en SSTV, même depuis un autre mode numérique) ; les libellés de famille
+**DATA** et **SSB** laissent ton propre choix tranquille, donc du RTTY dans un
+segment DATA et de l'AM dans un segment phonie ne sont pas touchés.
+
+La même option couvre aussi les **fréquences d'appel** numériques — 14.074 FT8,
+14.080 FT4 et les autres.
+
+> **À désactiver en contest.** Un contest RTTY ou numérique déborde largement de
+> ses segments, et le plan te ramènerait en SSB à chaque tour de VFO. L'option
+> est la première chose du panneau Plan de bande.
+
+## Modes numériques en USB
+
+Sur certaines radios, la couche CAT traduit « numérique » par RTTY/FSK, ce qui
+n'est pas là où vit le FT8. **Envoyer les modes numériques en USB** place le
+transceiver en USB au lieu de demander le mode par son nom. Le QSO reste logué
+en FT8 (ou FT4, PSK…) — seule la radio entend USB.
+
+## OmniRig
+
+Choisis **Rig 1** ou **Rig 2** (les deux emplacements d'OmniRig). Configure le
+vrai port COM et le débit dans les réglages d'OmniRig lui-même.
+
+- **VFO à lire** — certains fichiers de radio OmniRig déclarent le mauvais VFO
+  actif (un fichier IC-7610 déclarait le VFO B). Si la fréquence paraît figée ou
+  suit le mauvais VFO, force **A** ou **B** ici.
+- **La CW est en CW-R** — OmniRig a deux modes CW, et rien ne dit lequel un
+  fichier de radio appelle CW tout court : certains fichiers Icom associent
+  `PM_CW_U` à CW, d'autres à CW-R. Coche ceci et OpsLog demande l'autre. Appliqué
+  aussitôt ; la radio n'a pas besoin de se reconnecter.
+- **Délai CAT** — monte-le au-dessus de 0 si ta radio perd des commandes
+  envoyées coup sur coup (certains anciens Kenwood et Yaesu le font).
+- **Mode numérique par défaut** — OmniRig ne rapporte jamais qu'un `DIG`
+  générique. Voici le mode précis qu'OpsLog affichera, et loguera, quand il en
+  verra un.
+- OpsLog et OmniRig doivent tourner au **même niveau de privilège** — l'un
+  élevé (« en administrateur ») et l'autre non ne se voient pas ; OpsLog détecte
+  et nomme ce cas.
+
+## Icom CI-V (USB)
+
+- **Modèle de radio** — choisis ton modèle dans la liste ; il règle la bonne
+  **adresse CI-V** automatiquement (ou choisis *Autre* et tape l'adresse en
+  hexadécimal).
+- Le **port COM** et le **débit** doivent correspondre à la radio (mets *CI-V USB
+  Echo Back* sur **OFF** sur le poste).
+- Le choix du modèle adapte aussi la console (par exemple les pas
+  d'atténuateur : 20 dB sur un IC-7300, 6/12/18 dB sur un IC-7610/7800).
+
+Détails complets de la console : **[Icom](Icom-fr)**.
+
+## TCI
+
+Saisis l'hôte et le port TCI (40001 par défaut). Donne fréquence / mode / PTT /
+split et, en option, les spots du panorama.
+
+L'onglet **console SunSDR** (et le volet de la vue principale) porte les chaînes
+d'émission et de réception :
+
+- Drive, tune drive, gain micro, et **MONITOR** avec son niveau dans les dB de
+  la radio (-60 est le silence, 0 le maximum).
+- Volume, squelch en dBm, AGC avec son **seuil** en dB, et les bords du filtre.
+- **NB** avec son **seuil et sa durée d'impulsion**, **NR**, **ANF**, **NF** (le
+  module de notch), **ANC** (réduction de bruit adaptative, qui fait ressortir
+  une voix du bruit), **BIN** (pseudo-stéréo), et en CW **APF** et **DSE** — ce
+  dernier place chaque signal entre les deux oreilles selon sa tonalité, de
+  sorte que plusieurs stations dans un même filtre se distinguent.
+- **RX MUTE** coupe ce récepteur seul ; MUTE coupe toute la sortie.
+- En mode numérique, les **décalages de porteuse DIGL/DIGU** (0-4000 Hz). Ils
+  décident où se place la bande passante, ce qui explique qu'une station puisse
+  être accordée sur la bonne fréquence et ne rien décoder.
+
+Tout ici est un état que la radio pousse sans qu'on demande, donc contrairement
+à une console série, la laisser ouverte ne coûte rien.
+
+## Lignes série (DTR / RTS)
+
+Windows lève les lignes DTR et RTS à l'ouverture d'un port série, et certaines
+interfaces lisent l'une d'elles comme le **PTT** — la radio passe en émission
+dès qu'OpsLog se connecte. D'autres ont besoin que ces lignes soient **hautes**
+pour fonctionner du tout. Donc :
+
+- **Xiegu** baisse toujours les deux à la connexion (un G90 derrière un DE-19
+  passait en émission à l'ouverture), et a un réglage pour la ligne qui manipule
+  la radio.
+- **Yaesu et Kenwood** ont une option (désactivée par défaut) pour baisser les
+  deux lignes à la connexion — à n'activer que si ton interface émet dès
+  qu'OpsLog ouvre le port.
+- **Icom CI-V** les a toujours baissées.
+
+## Trace du protocole
+
+Réglages → CAT peut journaliser le **protocole brut** (chaque trame CI-V, ou
+chaque commande Kenwood, en hexadécimal ou en texte) dans le journal de
+diagnostic — inestimable pour signaler une radio qui répond de travers. La case
+indique si la trace tourne réellement.
+
+## Notes
+
+- Le **sous-mode numérique** (FT4 ou FT8) est déduit de la fréquence.
+- Une radio qui annonce LSB ou USB sélectionne **SSB** dans le formulaire.
+- Les **antennes RX/TX Flex par bande** peuvent être configurées et sont
+  appliquées automatiquement au changement de bande (Réglages → CAT →
+  FlexRadio).
+- Split, RIT/XIT et les autres fonctions propres à une radio sont exposées sur
+  l'onglet de contrôle de chaque backend, là où c'est pris en charge.

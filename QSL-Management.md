@@ -76,13 +76,75 @@ yourself in the QSL Manager.
 | **ClubLog** | ✔ (batched ADIF) | — |
 | **HRDLog** | ✔ | — |
 | **POTA** | hunter-log sync | ✔ (park tags) |
+| **HamQTH** | ✔ (whole log) | — |
+| **Cloudlog / Wavelog** | ✔ | — |
+| **HAMLOG.online** | — (see below) | ✔ (from a file) |
 | **Paper** | — | set sent/received + via |
+
+### Per service, the things that bite
+
+**LoTW.** Upload goes through **TQSL**, ARRL's signer — set its path and your
+station location in Settings.
+
+- *Force the station callsign* overrides `STATION_CALLSIGN` at sign time, so one
+  certificate can sign several calls (F4BPO, F4BPO/P, TM2Q). Pick the matching
+  Station Location with it.
+- *Upload unsent QSOs at close* signs and uploads, in **one TQSL batch**, every
+  QSO whose LoTW sent-status is one of those you list — imported QSOs included.
+  Uploaded ones become `Y` and are not re-sent. The list **must include your
+  default sent status** from Confirmations, or nothing is ever picked up.
+- *All callsigns* on download fetches the confirmations of every call on the
+  account. A QSO made as F4BPO/P or TM2Q is confirmed at LoTW but never reaches
+  an F4BPO profile without it.
+- *Station details* (grid, state, county) as well as the confirmation makes LoTW
+  about **ten times slower** to build the report — two minutes against twenty on
+  the same account — and marking a confirmation needs none of it. It is forced
+  on when you add the QSOs not found, which have no other source for those
+  fields.
+
+**HamQTH** has no partial upload. Sending your log sends **the whole thing in
+one file, and it REPLACES what is on the site** — anything on HamQTH that is not
+in your OpsLog log is gone. OpsLog asks before doing it.
+
+**Cloudlog / Wavelog** are self-hosted, so give the address of **your** instance
+(an IP is fine on a LAN). The API key is made under *Account → API Keys* and must
+be **read/write**; the station ID is the number of the station location the QSOs
+are filed under, from the *Station Locations* page. The server rejects duplicates,
+so re-sending a QSO is harmless.
+
+**POTA** updates your QSOs with the park reference from your pota.app **hunter
+log**. It needs a session token: log in at pota.app, open the browser DevTools →
+*Network*, click any `api.pota.app` request, and copy the whole `Authorization`
+header value. The token expires after a while — copy it again if the sync fails.
+Then run the sync from the QSL Manager tab, where unmatched QSOs can be seen and
+fixed.
+
+**HAMLOG.online** no longer issues API keys, so uploading is not possible.
+Confirmations can still be imported from a file: export your log as ADIF from
+their site, then read it in *QSL Manager → HAMLOG.online → Import confirmations*.
+They are stamped on QSOs already in the log — **nothing is ever added**. What the
+import could not attach can be written out as its own ADIF: each of those is a
+contact HAMLOG.online believes it holds and this log does not confirm — a minute
+of drift, a portable call, a band written differently, or a QSO genuinely
+missing.
+
+**HRDLog** can also publish your **live frequency, mode and rig** on the site
+while the radio is readable, refreshed every two minutes. It needs the callsign
+and upload code.
+
+**Deleting remotely.** There is an option to withdraw a QSO from the services
+when you delete it here. QRZ.com can only delete records **OpsLog uploaded
+itself**; older ones have to be removed on the website.
 
 ## Uploading
 
 Pick a service, find the QSOs (by callsign or a filter), select and upload.
 **Bulk edit field** (right-click in Recent QSOs) flips a batch's upload status to
 *Requested* first, if you gate uploads that way.
+
+Automatic upload on a new QSO is per service, and so is its **timing**:
+immediately, or after a 1–2 minute delay so a mis-logged QSO can still be fixed
+before it leaves.
 
 ## Downloading confirmations
 

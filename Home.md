@@ -1,5 +1,7 @@
 # OpsLog
 
+> 🇫🇷 Cette page en français : **[Accueil](Home-fr)**
+
 A modern, fast ham-radio logger for **Windows** — Log4OM-style entry, real-time
 CAT for **OmniRig**, native **FlexRadio/SmartSDR**, **Icom CI-V** (USB *and*
 remote-over-internet, replacing RS-BA1), **Yaesu**, **Kenwood**, **Xiegu** and

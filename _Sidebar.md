@@ -1,5 +1,7 @@
 ### OpsLog Wiki
 
+🇬🇧 English · 🇫🇷 [Français](Home-fr)
+
 **Start here**
 - [[Home]]
 - [[Installation]]
@@ -23,6 +25,8 @@
 **Operating**
 - [[DX Cluster and Spots]]
 - [[Maps and Antennas]]
+- [[Propagation MUF Map]]
+- [[Satellites]]
 - [[Amplifiers and Switches]]
 - [[Audio and Keyers]]
 - [[Contest Logging]]
@@ -40,3 +44,50 @@
 - [[Settings and Data]]
 - [[Security]]
 - [[Troubleshooting]]
+
+---
+
+### Wiki OpsLog — français
+
+**Commencer ici**
+- [Accueil](Home-fr)
+- [Installation](Installation-fr)
+- [Prise en main](Getting-Started-fr)
+
+**Journal**
+- [Bases du log](Logging-Basics-fr)
+- [QSO récents et filtres](Recent-QSOs-and-Filters-fr)
+- [Import et export ADIF](Import-and-Export-ADIF-fr)
+- [Profils et bases de données](Profiles-and-Databases-fr)
+
+**Pilotage radio (CAT)**
+- [Pilotage CAT](CAT-Control-fr)
+- [FlexRadio](FlexRadio-fr)
+- [Icom](Icom-fr)
+- [Station distante](Remote-Station-fr)
+- [Icom distant par internet](Remote-Icom-over-the-Internet-fr)
+- [Yaesu](Yaesu-fr)
+- [Kenwood et Xiegu](Kenwood-and-Xiegu-fr)
+
+**Trafic**
+- [Cluster DX et spots](DX-Cluster-and-Spots-fr)
+- [Cartes et antennes](Maps-and-Antennas-fr)
+- [Propagation (carte MUF)](Propagation-MUF-Map-fr)
+- [Satellites](Satellites-fr)
+- [Amplis et commutateurs](Amplifiers-and-Switches-fr)
+- [Audio et manipulateurs](Audio-and-Keyers-fr)
+- [Contest](Contest-Logging-fr)
+- [Net Control](Net-Control-fr)
+- [Multi-opérateur en direct](Multi-Operator-Live-Status-fr)
+- [Connexions](Connections-fr)
+- [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr)
+
+**QSL et diplômes**
+- [Diplômes](Awards-fr)
+- [Gestion des QSL](QSL-Management-fr)
+- [Créateur de cartes QSL](QSL-Card-Designer-fr)
+
+**Référence**
+- [Réglages et données](Settings-and-Data-fr)
+- [Sécurité](Security-fr)
+- [Dépannage](Troubleshooting-fr)

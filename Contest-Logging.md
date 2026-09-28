@@ -25,3 +25,10 @@ to ADIF. See [[Import and Export ADIF]].
 Use **Bulk edit field** (right-click in Recent QSOs) to fix a contest field
 across many QSOs at once — e.g. set `CONTEST_ID` or an exchange string on an
 imported batch.
+
+## The band plan during a contest
+
+A contest does not respect the band plan: an RTTY weekend fills the phone
+segments. With the mode following the frequency, OpsLog would pull you back to
+SSB at every turn of the VFO — there is a switch to turn that off in
+**Settings → Band plan**. See [[CAT Control]].

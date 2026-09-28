@@ -28,12 +28,45 @@ Where the controls appear:
   format of the Tuner Genius widget. With several amplifiers configured, a
   dropdown on the icon picks which one it shows — or **All**.
 
+### Two amplifiers on one combiner
+
+Tick the ones that **share a combiner**, and ON, OFF and OPERATE act on all of
+them at once. That is the point: one left in STANDBY would be feeding power into
+a single input of the combiner. An amplifier left unticked keeps its own buttons,
+and every amplifier keeps its own meters either way.
+
+### Reaching a PowerGenius XL remotely
+
+The **password** field is PowerGenius XL only, and only needed from outside the
+local network: the amplifier then announces `AUTH` and rejects every command with
+*Unauthorized* until you log in. Leave it blank on the LAN.
+
 ### Band-follow (amp on a second COM port)
 
 An ACOM or SPE that normally polls the radio for its frequency can follow
 OpsLog instead: OpsLog answers the amp's polls **as a Kenwood rig** on a second
 COM port (Settings → Amplifier → frequency port). Useful when the real radio's
 CAT port is already taken by OpsLog itself.
+
+Set the amplifier to the **Kenwood command set** (set 5 on an ACOM) at the same
+baud rate, and put it in **OPERATE** — in standby it acknowledges but does not
+change band.
+
+- An amplifier that **polls** (ACOM) needs nothing more.
+- One that only **listens** to the radio's CAT line hears nothing unless you
+  also switch on the unprompted send.
+
+An **Elecraft KPA** instead takes the band number **on the link already open**,
+with no second serial port at all. Turn that off if the amplifier is wired
+straight to the radio and takes its band from there.
+
+### Powering an amplifier on through a network bridge
+
+Switching on drives the amplifier's remote-on input. Over a serial-to-network
+bridge, OpsLog drops and redials the connection, which takes the bridge's
+RTS/DTR lines down and back up — so it works if the bridge drives those lines
+from the TCP connection, as `ser2net` does by default. The log says whether the
+amplifier answered.
 
 ## Tuner Genius XL (4O3A)
 
@@ -68,9 +101,28 @@ Control:
   CGI. Give its IP address and pick the relay count; the **relay password** and
   **session ID** fields are only needed if you enabled them on the board's own
   web page — a factory board needs neither.
-- **Denkovi** USB (4/8 relays, FT245) and generic **CH340 / LCUS** USB-serial
-  boards.
+- **Denkovi** USB (4/8 relays, FT245). Driven over **FTDI bit-bang, not the COM
+  port** — so you pick the board's *serial number* (e.g. `DAE0006K`), not a
+  port, and the **FTDI D2XX driver** has to be installed. It will show a COM
+  port anyway; that port is not the way in.
+- Generic **CH340 / LCUS** USB-serial boards, using the `A0` command protocol.
+  If yours does not switch, send the model and its command set.
 - **HTTP relay (home-made / generic)** — see below.
+
+### Reaching a board from outside the house
+
+For a LAN board, **Host** is just its IP. To reach it from elsewhere, put a
+**full URL** there instead — `https://relay.yourdomain.com` — pointing at a
+reverse proxy (Nginx Proxy Manager or similar) that fronts the board's HTTP
+port.
+
+That changes what the **"accept an unverifiable certificate"** option is for:
+
+- A board on your own network signs its own certificate, which nothing can
+  verify — so the option has to be **on** for it to work at all.
+- A board reached over the internet through a proxy has a **real** certificate,
+  and checking it is exactly what protects the link. Leave the option **off**
+  there.
 
 ### HTTP relay (home-made / generic)
 

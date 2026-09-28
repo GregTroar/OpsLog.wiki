@@ -152,3 +152,16 @@ As you type a callsign, the worked-before grid shows prior contacts with that
 **entity**, arranged by band/mode slot, so you instantly see what's new (new
 DXCC / new band / new slot) versus already worked. Its right-click menu offers
 the same bulk edit and export as the main grid.
+
+## Searching by callsign
+
+A plain word matches the **start** of a callsign: `4S` finds 4S7AB.
+
+| Pattern | Matches |
+|---|---|
+| `4S` | starts with 4S |
+| `*4S` | ends with 4S |
+| `*4S*` | contains 4S anywhere |
+| `F?BPO` | F4BPO — `?` is exactly one character |
+
+`*` stands for any run of characters, `?` for exactly one.

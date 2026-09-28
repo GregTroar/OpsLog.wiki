@@ -22,8 +22,24 @@ In the radio's **Network** menu:
 Settings → CAT → backend **Icom CI-V (network / remote)**:
 
 - **Host** — the radio's IP or hostname.
-- **User / Password** — the Network User1 credentials.
+- **User / Password** — the Network User1 credentials, as set in the radio's
+  **Network** menu.
 - **Rig model / CI-V address** — pick the model.
+- **Ports** — leave them empty unless you changed them on the radio. Empty
+  means Icom's factory **50001 / 50002 / 50003**.
+
+Close **RS-BA1** and the **Remote Utility** before connecting: this backend
+talks to the radio's own LAN server directly and replaces them. A radio in
+standby is powered on automatically.
+
+Two switches worth knowing:
+
+- **Listen to the stream** — untick it to keep the audio silent. Recordings
+  and the voice keyer still work. It is the same switch as the speaker button
+  on the Icom console.
+- **Play the received audio** (the 50003 stream, through your Listening device)
+  is **experimental**: the audio framing is still pending verification against
+  a real radio. Leave it off if control misbehaves.
 
 Save. OpsLog logs in, obtains a session **token** (auto-renewed so control never
 drops after ~2 minutes), opens the **CI-V tunnel**, and the whole console works

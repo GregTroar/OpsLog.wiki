@@ -1,0 +1,287 @@
+# Amplis et commutateurs
+
+> 🇬🇧 [Amplifiers and Switches](Amplifiers-and-Switches)
+
+## Les amplificateurs
+
+Réglages → **Amplificateur** est une **liste** : configure plusieurs amplis
+(deux SPE en parallèle, par exemple), chacun avec son nom et sa connexion.
+Marques :
+
+- **SPE Expert** (1.3K / 1.5K / 2K) — série USB ou pont RS232-Ethernet.
+  OPERATE/STANDBY, ON/OFF, niveau de puissance bas/moyen/haut, état en direct.
+  Allumer et éteindre l'amplificateur passe par les lignes de télécommande, donc
+  cela demande la connexion **USB (ou RS-232)**, pas un pont réseau — le bouton
+  ON fonctionne même quand l'ampli est éteint et n'annonce rien.
+- **ACOM** (500S / 600S / 700S / 1200S / 2020S) — série ou pont.
+  OPERATE/STANDBY/OFF, puissance / ROS / température PA / bande / ventilation en
+  direct. L'allumage fonctionne en série quand le câble raccorde les broches
+  DTR/RTS.
+- **PowerGenius XL** (4O3A) — TCP direct. Operate/Standby, affichage des
+  défauts, et un sélecteur de **mode de ventilation** (Standard / Contest /
+  Broadcast).
+
+Où apparaissent les contrôles :
+
+- Une **carte d'amplificateur** dans le panneau FlexRadio et dans **Station
+  Control** : OPERATE/STANDBY, ON/OFF, niveau de puissance, barre de puissance
+  de sortie et mesures en direct FWD / courant drain / température. Plusieurs
+  amplis → une carte chacun.
+- Une **pastille d'état par ampli** dans la barre du bas : vert ON AIR =
+  OPERATE, orange = STANDBY, rouge = hors ligne. Cliquer dessus bascule
+  OPERATE/STANDBY.
+- Un **widget ancré** (icône flamme, à côté des manipulateurs) : Operate,
+  allumage ON/OFF, le niveau de puissance SPE et les watts / ROS / température en
+  direct, dans le format en colonne étroite du widget Tuner Genius. Avec
+  plusieurs amplificateurs configurés, une liste sur l'icône choisit celui qui
+  est affiché — ou **Tous**.
+
+### Deux amplificateurs sur un combiner
+
+Coche ceux qui **partagent un combiner**, et ON, OFF et OPERATE agissent sur
+tous à la fois. C'est bien l'intérêt : un ampli resté en STANDBY alimenterait
+une seule entrée du combiner. Un amplificateur non coché garde ses propres
+boutons, et chaque amplificateur garde ses mesures dans les deux cas.
+
+### Joindre un PowerGenius XL à distance
+
+Le champ **mot de passe** ne concerne que le PowerGenius XL, et seulement depuis
+l'extérieur du réseau local : l'amplificateur annonce alors `AUTH` et refuse
+chaque commande avec *Unauthorized* tant qu'on ne s'est pas identifié.
+Laisse-le vide sur le LAN.
+
+### Suivi de bande (ampli sur un second port COM)
+
+Un ACOM ou un SPE qui interroge normalement la radio pour connaître sa fréquence
+peut suivre OpsLog à la place : OpsLog répond aux interrogations de l'ampli **en
+se faisant passer pour une radio Kenwood** sur un second port COM
+(Réglages → Amplificateur → port de fréquence). Utile quand le port CAT de la
+vraie radio est déjà pris par OpsLog lui-même.
+
+Règle l'amplificateur sur le **jeu de commandes Kenwood** (le jeu 5 sur un
+ACOM) à la même vitesse, et mets-le en **OPERATE** — en veille il acquitte mais
+ne change pas de bande.
+
+- Un amplificateur qui **interroge** (ACOM) n'a besoin de rien de plus.
+- Un amplificateur qui se contente d'**écouter** la liaison CAT de la radio
+  n'entend rien tant que tu n'as pas aussi activé l'envoi spontané.
+
+Un **Elecraft KPA** prend au contraire le numéro de bande **sur la liaison déjà
+ouverte**, sans aucun second port série. Désactive cela si l'amplificateur est
+câblé directement à la radio et prend sa bande de là.
+
+### Allumer un amplificateur à travers un pont réseau
+
+L'allumage actionne l'entrée de télécommande de l'amplificateur. Sur un pont
+série-réseau, OpsLog coupe puis rétablit la connexion, ce qui fait descendre puis
+remonter les lignes RTS/DTR du pont — donc cela marche si le pont pilote ces
+lignes depuis la connexion TCP, comme `ser2net` le fait par défaut. Le journal
+dit si l'amplificateur a répondu.
+
+## Tuner Genius XL (4O3A)
+
+Réglages → Tuner Genius (IP seulement ; port fixé à 9010). **ROS et puissance
+directe** en direct avec maintien de crête, **Accord / Bypass /
+Operate-Standby**, et les deux canaux A/B (source, fréquence, antenne) affichés
+et sélectionnables au clic. Disponible en widget ancré, en carte dans le panneau
+FlexRadio et en carte dans Station Control. TCP direct — utilise l'une des
+connexions du boîtier.
+
+## Commutateur d'antennes Antenna Genius (4O3A)
+
+En TCP / GSCP — un widget ancré de **commutation d'antennes A/B** :
+
+- Une ligne par antenne configurée, avec un bouton **Port A** et un bouton
+  **Port B**.
+- Les couleurs : vert = sélectionnée sur le port A, bleu = sélectionnée sur le
+  port B, rouge (pulsant) = ce port est en émission. Cliquer un port sélectionné
+  le désélectionne (→ Aucune).
+- **Filtre de bande** (icône entonnoir) : n'affiche que les antennes configurées
+  pour la bande courante. Les antennes dont le masque de bande est inconnu sont
+  toujours affichées.
+
+Configure l'hôte et le mot de passe dans Réglages → Antenna Genius.
+
+---
+
+## Cartes de relais (Station Control)
+
+Des cartes de relais pour commuter antennes et accessoires, avec des boutons
+nommés dans Station Control :
+
+- **WebSwitch 1216H** (5 relais, LAN) et **KMTronic** 8 relais WEB (LAN, avec
+  authentification HTTP en option).
+- **Dingtian IOT relay** (2 à 32 relais, LAN ou WiFi), piloté par son CGI HTTP.
+  Donne son adresse IP et choisis le nombre de relais ; les champs **mot de passe
+  relais** et **identifiant de session** ne sont nécessaires que si tu les as
+  activés sur la page web de la carte — une carte d'usine n'a besoin ni de l'un
+  ni de l'autre.
+- **Denkovi** USB (4/8 relais, FT245). Piloté en **FTDI bit-bang, pas par le
+  port COM** — tu choisis donc le *numéro de série* de la carte (`DAE0006K`, par
+  exemple), pas un port, et le **driver FTDI D2XX** doit être installé. Elle
+  affichera quand même un port COM ; ce port n'est pas la voie d'entrée.
+- Les cartes USB-série génériques **CH340 / LCUS**, au protocole de commandes
+  `A0`. Si la tienne ne commute pas, envoie le modèle et son jeu de commandes.
+- **Relais HTTP (fait maison / générique)** — voir plus bas.
+
+### Joindre une carte depuis l'extérieur de la maison
+
+Pour une carte du LAN, l'**hôte** est simplement son IP. Pour la joindre
+d'ailleurs, mets-y plutôt une **URL complète** — `https://relais.tondomaine.com`
+— pointant vers un reverse proxy (Nginx Proxy Manager ou similaire) qui expose le
+port HTTP de la carte.
+
+Cela change ce à quoi sert l'option **« accepter un certificat non
+vérifiable »** :
+
+- Une carte sur ton propre réseau signe elle-même son certificat, que rien ne
+  peut vérifier — l'option doit donc être **activée** pour que ça fonctionne du
+  tout.
+- Une carte atteinte par internet à travers un proxy a un **vrai** certificat, et
+  le vérifier est exactement ce qui protège la liaison. Laisse l'option
+  **désactivée** là.
+
+### Relais HTTP (fait maison / générique)
+
+Pour tout boîtier qui commute sur une simple requête HTTP GET : un ESP8266 avec
+une page web, un Shelly, un Sonoff sous firmware tiers, une carte qro.cz, un
+commutateur maison. Choisis le nombre de relais, nomme-les, et donne les
+adresses.
+
+Il n'y a **pas de champ hôte et pas de test de connexion**. Ce type d'appareil
+n'a pas d'adresse propre — chaque relais porte sa propre URL complète, et ils
+n'ont même pas besoin d'être sur le même boîtier. Rien n'est relu non plus :
+OpsLog se souvient de ce qu'il a commandé, donc après un redémarrage chaque
+relais géré est recommandé une fois.
+
+**Deux façons de donner les adresses**, et tu peux les mélanger.
+
+**A — une URL par relais.** La raison d'être de ce type : un commutateur fait
+main a souvent des adresses qui n'ont rien en commun entre les voies.
+
+| Relais | URL ON | URL OFF |
+|---|---|---|
+| 1 | `http://192.168.1.9/FF0101` | `http://192.168.1.9/FF0100` |
+| 2 | `http://192.168.1.9/relay2/on` | `http://192.168.1.9/relay2/off` |
+
+**B — un modèle pour toute la carte**, avec le numéro de relais inséré :
+
+```
+Modèle ON  :  http://192.168.1.9/relay?n={relay}&state=on
+Modèle OFF :  http://192.168.1.9/relay?n={relay}&state=off
+```
+
+#### Les substitutions
+
+| Dans une URL ou un modèle | Devient |
+|---|---|
+| `{relay}` | le numéro de relais, à partir de 1 |
+| `{relay-1}` | le numéro de relais compté **à partir de zéro** — pour les cartes dont les voies sont 0, 1, 2… |
+| `{value}` | **le libellé de ce relais**, depuis la ligne *Libellés des relais* en dessous |
+
+`http` peut être omis — il est supposé. `https` fonctionne et est utilisé tel que
+tapé.
+
+`{value}` est pour un commutateur adressé par nom d'antenne plutôt que par
+numéro de voie. Nomme le relais 1 **Ant1**, et :
+
+```
+URL ON du relais 1 :   http://10.10.10.100/relay?on={value}
+Envoyé :               http://10.10.10.100/relay?on=Ant1
+```
+
+Renomme l'antenne et l'adresse la suit — le nom sur le bouton et le nom sur le
+fil ne peuvent pas diverger, parce que c'est le même texte. Un libellé avec un
+espace ou un accent est encodé en pourcentage automatiquement. Un relais dont
+l'URL utilise `{value}` **doit avoir un libellé** ; l'éditeur t'avertit pendant
+que tu tapes.
+
+Une URL par relais l'emporte toujours sur le modèle, donc tu peux écrire un
+modèle pour les sept voies ordinaires et une URL complète pour celle qui sort du
+lot.
+
+### Commutation manuelle
+
+Chaque relais est un bouton dans **Station Control** — clique pour basculer. La
+carte HTTP générique n'est jamais grisée (il n'y a pas de connexion à attendre) ;
+les autres types sont activés dès que la carte répond.
+
+---
+
+## Contrôle automatique des relais
+
+Réglages → **Contrôle automatique des relais** commute les relais selon la
+fréquence ou la bande, l'équivalent du contrôle automatique de PstRotator. Chaque
+relais de chaque carte configurée reçoit une règle :
+
+| Mode | Signification |
+|---|---|
+| **Désactivé** | OpsLog ne touche jamais ce relais. |
+| **Bande** | ON tant que la bande courante est une de celles que tu coches. |
+| **Fréquence** | ON tant que la fréquence est à l'intérieur d'une plage en kHz que tu saisis. |
+
+Exemple — un commutateur d'antennes trois voies sur une carte KMTronic :
+
+| Relais | Libellé | Mode | Réglage |
+|---|---|---|---|
+| 1 | Beam 20-10 | Bande | 20m, 17m, 15m, 12m, 10m |
+| 2 | Dipôle 40 m | Bande | 40m |
+| 3 | V inversé 80 m | Bande | 80m, 160m |
+| 4 | Préampli 6 m | Fréquence | 50000 – 54000 kHz |
+
+Les règles à connaître :
+
+- Un relais n'est commuté que s'il n'est **pas déjà** dans la position voulue. À
+  la première évaluation après le lancement, OpsLog lit l'état réel des cartes,
+  donc un relais déjà correct est laissé tranquille au lieu de claquer.
+- Une fréquence ou une bande **inconnue** ne change rien. Quand le CAT se
+  déconnecte, la fréquence lit zéro, et traiter cela comme « hors plage »
+  couperait tous les relais.
+- Les règles suivent **ta radio**. Changer de bande dans le bandeau de saisie
+  pilote la radio, la radio répond, et les relais suivent. **Sans connexion
+  CAT**, le sélecteur de bande lui-même est le changement de bande, et les relais
+  suivent cela — sauf si le verrou 🔒 de bande ou de fréquence est mis, ce qui
+  signifie que la saisie est volontairement découplée de la radio (on enregistre
+  un vieux contact) et qu'aucun matériel ne doit bouger.
+
+Pour un commutateur piloté par une URL ou un message UDP plutôt que par une carte
+de relais, voir [Connexions](Connections-fr).
+
+---
+
+## Alimentation de laboratoire
+
+Réglages → **Alimentation**. Une alimentation programmable sur un port série qui
+parle **Modbus RTU** — BSIDE, Wanptek et les autres alimentations qui utilisent
+les codes fonction 03 et 06.
+
+Donne le port COM. Les deux autres champs sont les réglages d'usine et ne
+demandent à être changés que si tu les as changés sur l'alimentation :
+**9600 bauds**, **adresse Modbus 1** (8 bits de données, sans parité, 1 bit de
+stop).
+
+Une carte apparaît dans **Station Control** : un bouton **Sortie** marche/arrêt,
+les volts / ampères / watts mesurés, et — en petits caractères — la tension et le
+courant sur lesquels l'alimentation est *réglée*. C'est ce rapprochement qui est
+utile : `13,80 V réglés` à côté de `0,020 A` dit d'un coup d'œil que
+l'alimentation est allumée et que la radio ne consomme rien.
+
+> **OpsLog n'écrit jamais que la marche/arrêt de la sortie.** La table de
+> registres de l'alimentation expose aussi les consignes de tension et de
+> courant et les trois seuils de protection, et aucun d'eux n'appartient à un
+> carnet de trafic — une mauvaise valeur là, c'est 30 V là où une radio attendait
+> 13,8. Ils sont lus et affichés, jamais modifiés. Règle-les sur la face avant de
+> l'alimentation.
+
+Si la protection s'est déclenchée, la carte le dit avec le mot d'état de
+l'alimentation.
+
+---
+
+## Station Control
+
+L'onglet Station Control est un tableau de bord de panneaux à largeur fixe qui
+se replient pour remplir la fenêtre — amplificateur(s), coupleur, relais, rotor,
+alimentation, Ultrabeam… Glisse un panneau par la poignée de son bord gauche
+pour réorganiser ; l'ordre est mémorisé. Un sélecteur de nombre de colonnes
+(Auto / 1–6) limite combien tiennent côte à côte.

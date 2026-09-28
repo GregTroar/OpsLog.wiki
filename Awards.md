@@ -143,6 +143,68 @@ drop off the list. This is how you close the gaps a matcher can't fill on its ow
   **replaces** what the matcher found, so a correction survives the next
   recompute.
 
+## Awards with no ADIF field of their own
+
+Some awards have no field anywhere in ADIF to match on — **WWBOTA** is the usual
+example. Set the match field to *none*: nothing is then detected automatically,
+and the award counts only the references **you** assign to a contact yourself,
+from the QSO's reference editor.
+
+## When two references fit the same contact
+
+A reference list can contain two entries that share a description — two DOKs both
+called *Gießen*. Picking one at random would write the wrong one into the log, so
+there is an option to **assign none** in that case and list the contact under
+*missing references* instead, for you to settle by hand.
+
+## A reference that did not always exist
+
+Each reference can carry a **Valid from / Valid to** window: a QSO only counts
+for it if the contact was made inside that window. Leave both empty for a
+reference that has always existed, or to fall back on the award's own dates.
+
+Changing a reference's **code** renumbers it — everything else about it is kept,
+and the log is refreshed against the new number.
+
+## Confirmations OpsLog has no column for
+
+A **custom confirmation source** lets an award count something OpsLog does not
+store in a column of its own. Name any QSO field or ADIF tag:
+
+- `APP_OPSLOG_QSL_RCVD` — a card received through OpsLog.
+- a tag a club's list stamped onto your QSOs on import.
+
+Leave the **value** empty and *any* non-empty content confirms — which is what
+you want for the OpsLog marker, because it stores a date rather than `Y`/`N`.
+Give a comma-separated list to require one of those values instead. A custom
+source that names no field confirms nothing.
+
+## Sharing an award
+
+Every award you create is saved as **JSON in the awards folder**, automatically.
+
+- **To share one**: send that file. The editor shows the folder, and marks an
+  award as yours rather than shipped.
+- **To receive one**: *Import*. Nothing of yours is replaced unless you say so —
+  **Import as a copy** installs theirs alongside yours, so you can compare the
+  two before deleting either.
+
+### Shipping one in OpsLog itself
+
+For the maintainer: *Export as catalog file* writes the award with the version
+beside it, to be pasted over `internal/award/catalog/<code>.json`. A new release
+then carries it to everybody — copies nobody has edited upgrade themselves,
+edited ones are offered the update.
+
+> Tick **built-in** before shipping an award in the catalog. Left off, a
+> *Reset to defaults* on the user's machine **deletes** it — even though you
+> shipped it.
+
+## DXCC Challenge
+
+One point per entity per band, confirmed, on **ten** bands. 60 m is not one of
+them, which is why the Challenge total is lower than the row above it.
+
 ## Reference lists & display
 
 - **Import reference lists** for totals and names.
@@ -166,6 +228,26 @@ eQSL confirmations (see [[QSL Management]]).
 
 ---
 
+## RDA — Russian districts
+
+A database of Russian callsigns is **built into OpsLog**, with nothing to
+download: each callsign with the district it operates from and, for those that
+moved, the **dated periods** it operated from each one.
+
+**Backfill** goes through every contact with a Russian entity and assigns its RDA
+reference, using the district the station was in **on the day of the contact**.
+
+For a callsign the database has no history for, OpsLog can assume the current
+district. That is true for the great majority — the database records a history
+precisely for the callsigns that moved — but it is an **assumption, not a dated
+fact**, so it is a choice you make rather than the default.
+
+Where two sources disagree, the comparison list lets you settle each one. The
+district you choose is written into the contact — into `CNTY` **and** as its
+award reference — so the contact then counts for that district, and the row
+leaves the list.
+
+
 ## US counties (CQ USA-CA)
 
 A county award needs a county on every US QSO, and most logs do not have one:
@@ -188,6 +270,9 @@ With it downloaded:
   counties already in the log — see the Connecticut note below. Contacts
   outside the US, and callsigns the database does not hold, are left alone.
   The entry only appears once the database is downloaded.
+- A **backfill** pass fills county and grid for US QSOs already in the log
+  that are missing them. Existing values are kept — only blanks are filled,
+  which is what makes it safe to run on the whole log.
 
 ### Connecticut
 

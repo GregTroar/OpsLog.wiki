@@ -67,8 +67,37 @@ Pick one group and one port and give the **same pair** to every program.
 | Outgoing interfaces | tick your **LAN/Wi-Fi adapter** *and* **loopback** |
 | Accept UDP requests | ✔ ticked |
 
-*Outgoing interfaces* matters and is easy to miss: with only the LAN adapter
-ticked, programs on the same PC may never see the traffic. Tick loopback too.
+*Outgoing interfaces* matters and is easy to miss, in **both** directions: with
+only the LAN adapter ticked, programs on the same PC may never see the traffic —
+and with only loopback ticked, nothing ever leaves the machine. Tick both.
+
+### On another PC on the network
+
+This is what multicast is for, and it works: point OpsLog on the second machine
+at the **same group and the same port**, and its inbound row receives the same
+decodes. OpsLog binds to `0.0.0.0` and joins the group on **every interface that
+is up and multicast-capable**, and the log says how many it managed:
+
+```
+udp: [WSJT-X] listening on multicast 239.255.0.1:2237 on 2 interface(s)
+```
+
+Four things decide whether it arrives:
+
+- **The sender's outgoing interfaces** must include the LAN adapter, per above.
+  Loopback alone never leaves the PC running WSJT-X.
+- **The same subnet.** Multicast does not cross a router unless the router is
+  configured to carry it, which a domestic one is not.
+- **The firewall on the receiving PC** has to let OpsLog receive UDP on that
+  port.
+- **Wired beats Wi-Fi.** Access points handle multicast unevenly, and that is
+  the usual reason it works on one machine and not another with identical
+  settings.
+
+What crosses is the **decodes and the logging**. Anything that acts on the radio
+does not travel with them: the second OpsLog has no rig unless you give it one —
+the shared CAT port is `127.0.0.1`, local by definition. For a station where the
+radio is on the other machine, see [[Remote Station]].
 
 *Accept UDP requests* is what lets OpsLog answer a station for you and clear
 the DX call. Without it OpsLog still hears everything, but can only watch.
@@ -198,6 +227,14 @@ it gives up on its own:
 Every decision is written to the application log with its reason, and **Halt**
 stops it immediately.
 
+**Call only these**: one or more callsigns, or one per line with wildcards
+(`4S7*`, `*/P`), and nothing else is answered. A watched station is answered
+ahead of the criteria below. Leave it empty to call whatever the log needs.
+
+**Answering mid-exchange** works on **MSHV only** — WSJT-X and JTDX drop that
+reply unsent. It puts you in the station's list of callers instead of waiting
+for a CQ, which is how a pile-up is worked by hand.
+
 ### Which station it picks
 
 In order of priority:
@@ -226,6 +263,60 @@ closed, auto-call is disarmed altogether.
 Tick *Log every decision*. It writes one line per period to the application
 log: what was on the air, why each station was refused, and what was decided.
 That is a line every fifteen seconds, so leave it off the rest of the time.
+
+## "Can he hear me?" — the PSK Reporter panel
+
+Beside the FT decodes, a panel answers the question you actually have while
+calling a station: **is he decoding me at all?**
+
+Switch on PSK Reporter analysis in **Settings → DXHunter**. The panel then
+follows whichever station you are working — a click on a decode, or the DX call
+the digital program reports — and shows:
+
+- **reports about you** received in the last ten minutes. The feed is alive even
+  when the counters are zero, which is how you tell "nobody hears me" from
+  "nothing is connected".
+- **his pile-up**: the unique stations *he* decoded in the last two minutes. That
+  is as close as you can get to the queue you are calling into — stations he
+  decoded earlier have probably moved on.
+- **who near you he is hearing**, so you can tell a dead path from a crowded one.
+- **the callers**: stations in your own decodes calling him, with, in brackets,
+  how many of them he has decoded — those are the ones actually reaching him.
+- **where his passband is free**, for choosing an offset that is not on top of
+  somebody else.
+
+Each row reads *decoded by him N seconds ago at D dB*, and its offset is where
+the signal landed in **his** passband, not necessarily where the station was
+calling.
+
+On the **FT map**, the same feed draws the stations reporting *your* own
+transmissions as dashed lines, alongside what you decode. It watches a single
+topic — your callsign — so it costs almost nothing.
+
+## Chase New — what is on the air near you
+
+A panel listing the stations **being decoded near you** that are new against your
+log: a new entity, band, mode, slot, prefix or square. Digital modes only, since
+it is built from the PSK Reporter feed.
+
+**Bands** here decides only what the panel *lists* — not what your station can
+work, which stays *Modes & bands* and still applies underneath. A band switched
+off here is dropped as it arrives, so it stops taking up a place in the list.
+
+### When is a square still NEW?
+
+The grid-square scope decides when a square stops counting as new, and narrower
+means more squares to chase:
+
+| Scope | Demand |
+|---|---|
+| per band **and** exact mode | the most demanding |
+| per band, any digital mode | in between |
+| any band, any digital mode | the least |
+
+**Chasing unconfirmed as well** keeps a square wanted until a QSL, LoTW or eQSL
+confirmation arrives — until then it is still missing from the award, whatever
+the log says.
 
 ---
 ## Related

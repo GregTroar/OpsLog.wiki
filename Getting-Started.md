@@ -18,8 +18,9 @@ and set your **per-band rig and antenna** in **Settings → Operating conditions
 > station fields from my profile"** — OpsLog then backfills the *empty* `MY_*`
 > fields (grid, rig, antenna, address, city, state, county, SOTA/POTA…) plus
 > **Operator** and **Owner callsign** from your active profile, so even a bare
-> ADIF comes in fully described. Existing values are kept; only
-> `STATION_CALLSIGN` is left untouched (so a mixed-call log isn't re-routed).
+> ADIF comes in fully described. Existing values are kept, and
+> `STATION_CALLSIGN` is filled only where the record carries none — one that
+> names its own station keeps it, so a multi-op log isn't re-routed.
 > See [[Import and Export ADIF]].
 
 ## 2. (Optional) Connect a radio
@@ -55,7 +56,8 @@ Press **Enter** in any text field to **log** the QSO. The contact drops into
   See [[Recent QSOs and Filters]].
 - **Worked-before matrix** — as you type a call, see if/when you worked that
   entity, per band/mode slot.
-- **Main view** — two configurable panes (Settings → General → *Main view*): a
+- **Main view** — a configurable grid of panes, up to 2 rows x 5 columns
+  (Settings → General → *Main view*): a
   great-circle map, the cluster, the FlexRadio or Icom console, Net control, and
   more. See [[Maps and Antennas]].
 

@@ -2,11 +2,30 @@
 
 ## Main view
 
-The Main view is **two configurable panes** (per profile, Settings → General →
-*Main view*), with a **draggable divider** between them (double-click it to
-even them out). Choose from: great-circle map, locator (street) map, the
-cluster grid, the worked-before grid, recent QSOs, the **FlexRadio** controls,
-the **Icom** or **Yaesu** console, or the **Net control** panel.
+The Main view is a **configurable grid of panes** — up to **2 rows by 5
+columns** — set per profile in Settings → General → *Main view*. The dividers
+are **draggable** (double-click one to even that row or column out), and every
+cell takes its own pane:
+
+the great-circle map, the locator (street) map, the FT decodes map, the
+propagation (MUF) map, the cluster grid, the worked-before grid, recent QSOs,
+the watch list, the FT decodes list, the **FlexRadio** controls, the **Icom**,
+**Yaesu**, **Elecraft/Kenwood**, **SunSDR (TCI)** or **remote** console, or the
+**Net control** panel.
+
+Empty cells close up: ask for 2 × 3 and fill four panes and you get 2 × 2
+rather than two dead quarters of screen.
+
+### Named layouts
+
+An arrangement can be **named and switched from the status bar** — an "FT8" that
+fills the screen with decodes and the cluster, an "SSB" with the map and the
+worked-before grid. A layout holds which pane is in each cell, the grid, and
+where the dividers sit; nothing else, so the station, the logbook and the
+settings are untouched by switching.
+
+A dot on the chip means the view has been changed since that layout was saved,
+and the arrow beside a layout overwrites it with what is on screen.
 
 ## Great-circle map
 
@@ -87,6 +106,46 @@ when you click a spot, with three modes — **Normal**, **180° reverse**,
 - **SteppIR — Tunable range** (Settings → Hardware → Antenna, default
   13–54 MHz): outside it OpsLog leaves the antenna and the TX interlock
   completely alone, so tuning to 30 m on a 20 m–6 m SteppIR does nothing.
+  Lower the bottom edge (e.g. to 6) for a SteppIR with the 40 m option.
+
+### How the controller is wired
+
+A **SteppIR controller is RS-232 serial**, on the **DATA OUT** DB9 port.
+
+- **Serial** — a USB↔RS-232 (FTDI) adapter, which appears as a COM port.
+- **Network** — a serial-to-Ethernet bridge, exactly as for the Ultrabeam.
+
+### Tracking: every change, or step by step
+
+**Follow every frequency change** gives the best resonance, but the motors run
+constantly — and on a SteppIR every move blocks transmit while the elements
+travel. The stepped modes retune only when the frequency has moved by more than
+the chosen step (25 / 50 / 100 kHz), or only on a band change.
+
+### Retract and calibrate
+
+- **Retract** homes the elements into the hubs — the storage position, for a
+  gale or for the winter. The next time the antenna is tuned it comes back out
+  on its own.
+- **Calibrate** (SteppIR) drives every element to its end stop so the
+  controller re-learns where zero is. This is the cure for an antenna that
+  tunes to the wrong length: after a power cut mid-move, after the elements
+  were pushed by hand, after a motor slipped.
+
+  It takes several minutes and the antenna is unusable until it finishes, so
+  not during a contest.
+
+### Recovering a wedged controller
+
+Some controllers lock up and only come back when their power is pulled — which
+nobody can do from another town. If the controller is plugged into one of your
+**relay boards** ([[Amplifiers and Switches]]), OpsLog can power-cycle it.
+
+> This switches mains power with nobody watching. **Check the relay number
+> twice** — the wrong one cuts your amplifier or your radio.
+
+It never fires while you are transmitting, and after the last attempt it stops
+trying until the controller answers again.
 
 Related hardware: [[Amplifiers and Switches]] (Antenna Genius switch, Tuner
 Genius, relays).

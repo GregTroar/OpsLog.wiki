@@ -1,0 +1,134 @@
+# Cluster DX et spots
+
+> 🇬🇧 [DX Cluster and Spots](DX-Cluster-and-Spots)
+
+## Les serveurs
+
+Ajoute plusieurs serveurs cluster (Réglages). Ils se reconnectent tout seuls ;
+l'un est le **maître**, utilisé pour envoyer les commandes. Un nœud silencieux
+n'est pas traité comme un nœud mort — le silence conserve sa session, son
+identification et ses filtres. L'onglet Cluster et le volet cluster de la vue
+principale partagent le même flux en direct.
+
+## La barre latérale de filtres
+
+Une **barre latérale de filtres** qui s'affiche ou se masque (partagée par
+l'onglet Cluster et le volet principal) :
+
+- Recherche par **indicatif**, **masquer les travaillés**, **grouper les
+  doublons**.
+- Filtrage par **bande / mode / statut / source**, plus les pastilles **NOUVEAU
+  POTA** et **NOUVEAU COMTÉ**.
+
+## Statut par spot et accord
+
+Chaque spot est coloré selon son **statut** par rapport à ton journal :
+
+- **nouveau** (entité jamais travaillée), **nouvelle bande**, **nouveau mode**,
+  **nouveau créneau**, **travaillé**.
+- Réglages → Général → **Grouper les modes numériques en un seul (façon DXCC)**
+  fait compter FT8/FT4/RTTY/PSK comme un unique mode Digital pour la couleur et
+  les badges de la matrice, comme le DXCC les compte.
+
+Clique un spot pour **accorder la radio** (l'indicatif est mis dans le bandeau
+de saisie). Une **carte de bande** multi-bande montre des bandeaux façon
+panadapter par bande — ses sous-bandes CW / data / phonie utilisent leurs
+propres teintes vérifiées pour le daltonisme, et **Ctrl+↑ / Ctrl+↓** saute au
+spot suivant au-dessus ou en dessous de la fréquence courante et l'accorde.
+
+Les spots **POTA** sont étiquetés avec leur référence de parc (via
+`api.pota.app`).
+
+La matrice de bandes du bandeau de saisie peut aussi afficher le **rang ClubLog
+Most Wanted** (Réglages → Général) : une pastille `MW #rang` à côté du nom de
+l'entité, personnalisée pour ton indicatif, rafraîchie chaque jour.
+
+## Envoyer un spot
+
+Utilise la fenêtre **Envoyer un spot** pour annoncer un spot DX sur le cluster
+maître : indicatif + fréquence + un message. La fréquence prend par défaut la
+**fréquence CAT en direct** (pleine résolution, y compris sous le kHz).
+
+## Alertes sur les spots
+
+**Outils → Gestion des alertes** — des règles d'alerte façon Log4OM sur
+**indicatif / pays / bande / mode / spotteur**, avec notification **sonore**,
+**visuelle** et par **e-mail**. Les alertes actives apparaissent comme une
+discrète cloche dans le bandeau de saisie ; clique dessus pour la liste.
+
+## La watchlist
+
+Les indicatifs que tu chasses, avec les spots de chacun en dessous et ce que
+chaque spot vaut pour toi.
+
+- Une entrée nue correspond **exactement** à cet indicatif.
+- Termine-la par `*` pour une **famille** : `VK9*` attrape tous les VK9…,
+  `RI0SP*` les formes portables de l'expédition.
+- **Ajout auto comme contest** : tout indicatif spotté *contenant* un texte que
+  tu donnes rejoint la watchlist tout seul, en entrée contest. Vide la désactive,
+  et les entrées déjà collectées restent.
+- Une **station contest** est jugée sur la **journée UTC** courante — à 00:00
+  UTC chaque créneau redevient à faire.
+
+## Ouvertures de bande
+
+Sur 10, 12, 6, 4 et 2 m, OpsLog peut guetter une ouverture. L'activer ajoute les
+deux nœuds **RBN** et souscrit au flux **PSK Reporter** : la détection a besoin
+de bien plus d'oreilles qu'un cluster seul ne peut en fournir.
+
+La **distance de proximité** est le réglage qui compte. Un report ne prouve
+*ton* trajet que s'il a été collecté près de chez toi, donc :
+
+- Plus petit est plus local, mais laisse moins de récepteurs à l'écoute — trop
+  petit, la veille n'a plus rien à observer.
+- **300 km** emprunte les oreilles de toute une région, et convient à l'HF.
+- **100 km** convient au 2 m, où un conduit est étroit.
+- Là où les stations sont très dispersées — VK, ZL, une bonne partie de
+  l'Amérique du Nord — **1000 à 2000 km** sont parfois nécessaires pour trouver
+  le moindre récepteur.
+
+Une ouverture détectée reste à l'écran sous forme de badge clignotant dans la
+barre d'état, au lieu de passer dans une notification fugace, et s'éteint
+d'elle-même quand les spots cessent d'arriver.
+
+## Marquer une station là où tu l'as entendue
+
+Si tu laisses un indicatif dans le champ de saisie et que tu bouges ensuite le
+VFO de plus de 400 Hz, OpsLog marque cette station **là où tu l'as entendue** —
+sur la carte de bande et sur le panadapter, dans sa propre couleur — et vide le
+champ. Ce n'est **jamais envoyé à un cluster** : c'est une note pour toi-même à
+propos d'une station devant laquelle tu es passé.
+
+## Références POTA sur les spots
+
+Les spots sont étiquetés avec la référence de parc venue de pota.app, dans une
+colonne POTA verte, avec un badge **NOUVEAU POTA** pour un parc que tu n'as pas
+travaillé. Désactive-le et le badge, le filtre et la colonne disparaissent — un
+spot qui est à la fois nouvelle bande et nouveau parc n'affiche alors que
+*NOUVELLE BANDE*.
+
+## Sources de spots externes
+
+Un paquet UDP d'indicatif distant **DXHunter** remplit l'indicatif, et quand il
+porte `<FREQ>` et `<MODE>` il accorde aussi le backend CAT actif. Voir
+[Réglages et données](Settings-and-Data-fr) pour la configuration UDP.
+
+Voir aussi : [Cartes et antennes](Maps-and-Antennas-fr) pour tourner la beam
+vers un spot.
+
+## Quand la liste paraît vide
+
+Si des spots arrivent et qu'aucun ne s'affiche, le panneau le dit, nomme les
+filtres responsables et propose un bouton pour les effacer tous. Les deux plus
+faciles à oublier sont les **verrous de bande et de mode** (🔒), parce qu'ils
+suivent la radio plutôt qu'un clic — avec la radio sur 20 m SSB et les deux
+verrouillés, cent spots sur d'autres bandes n'affichent rien.
+
+Les sélections de filtres sont mémorisées entre les sessions ; une installation
+neuve démarre sans aucun.
+
+## Spotter
+
+Quand tu envoies un spot, le commentaire porte le mode puis les **références de
+diplômes que tu as attribuées** à ce contact — celles qui sont sur le QSO, pas
+celles qu'OpsLog calculerait pour lui.

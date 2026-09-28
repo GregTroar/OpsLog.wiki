@@ -1,0 +1,100 @@
+# Yaesu (CAT natif)
+
+> 🇬🇧 [Yaesu](Yaesu)
+
+Un backend natif parle à un **FTDX10 / FTDX101** (et proches parents)
+directement par le port USB/série de la radio — sans OmniRig. Choisis **Yaesu
+(USB)** dans Réglages → CAT : port COM et débit (38400 par défaut sur
+FTDX10/101).
+
+Fréquence, mode, VFO A/B (MAIN/SUB sur le 101), split et PTT sont couverts, et
+OpsLog **suit le VFO sur lequel tu es réellement** — la fréquence affichée, la
+fréquence enregistrée et le VFO qu'un spot du cluster accorde. Le split est
+déduit de celui des VFO qui émet, donc du simplex sur le récepteur SUB n'est pas
+présenté comme du split.
+
+## Les postes plus anciens : le CAT binaire cinq octets
+
+Les Yaesu modernes prennent des commandes ASCII (`FA`, `MD0`, `VS`). Trois
+familles ne le font pas, et OpsLog a un backend distinct pour chacune — d'où le
+fait que **le modèle que tu choisis doit être celui que tu possèdes** :
+
+**FT-817 / FT-857 / FT-897** — le CAT binaire cinq octets de Yaesu.
+
+- Règle le menu **CAT RATE** de la radio sur la même vitesse qu'ici.
+- Le port s'ouvre avec **deux bits de stop**, ce que ces radios attendent.
+- **Le split n'est pas relu** : sur ces modèles il vit en EEPROM, et OpsLog ne
+  le devinera pas.
+
+**FT-1000MP** et **FT-1000 / FT-1000D** — les mêmes trames de cinq octets, des
+commandes entièrement différentes, et les deux annoncent leur fréquence **dans
+des unités différentes**. Aucune commande ne permet de demander à la radio
+laquelle elle est, donc :
+
+> Choisir le mauvais des deux fausse toutes les fréquences d'un facteur **1,6**.
+> Si tes fréquences sont fausses de cet ordre, c'est pour ça.
+
+Le CAT RATE et les deux bits de stop s'appliquent aussi ici. Le split peut être
+réglé mais n'est pas relu.
+
+## Bande latérale en RTTY
+
+L'ADIF n'enregistre que *RTTY*, et la radio a les deux bandes latérales. OpsLog
+règle **RTTY-L** par défaut, la convention ancienne ; une option permet
+**RTTY-U** si ton interface FSK ou ton décodeur veut la supérieure.
+
+## La console Yaesu
+
+Avec le backend natif connecté, un onglet de console (et un volet de la vue
+principale) donne :
+
+- **Mesures S / PO / ROS** — la puissance en watts sur une courbe relevée contre
+  l'afficheur de la radio, le ROS en tant que rapport, avec maintien de crête
+  pour qu'elles restent lisibles entre deux mots de CW ou deux syllabes de SSB.
+- **Boutons de bande et de mode** — CW, RTTY, DIGI et PSK affichent leur bande
+  latérale ; reclique le bouton actif pour la changer.
+- AF / HF / squelch, AGC, IPO–AMP1–AMP2, atténuateur 6/12/18 dB, NB, DNR, filtre
+  étroit, puissance, gain micro, VOX, split et **accord ATU**.
+- **SPLIT** place le VFO d'émission 1 kHz plus haut en CW/data, 5 kHz plus haut
+  en phonie.
+- En CW, le gain micro et le VOX cèdent la place à une **carte CW** : vitesse du
+  keyer, break-in et ZIN (mise à zéro).
+- **MONITOR** avec son niveau — entendre son propre audio d'émission, c'est
+  ainsi qu'on remarque que le gain micro écrête avant que quelqu'un ne le dise à
+  l'antenne.
+- **Niveau NB**, dans le 0-10 de la radio plutôt qu'en pourcentage.
+- **DNF** (notch automatique) et **NOTCH** (le manuel, avec sa fréquence),
+  **CONTOUR** avec sa fréquence, et en CW l'**APF** avec son décalage, de -250 à
+  +250 Hz autour de ta tonalité.
+- **Filtre de toit** — 12 kHz / 3 kHz / 500 Hz / 300 Hz, selon ce dont ta radio
+  est équipée. C'est celui qui garde un voisin puissant hors du récepteur, et pas
+  seulement hors de l'audio.
+- **Largeur FI**, sous l'index 0-23 propre à la radio.
+
+  L'index et non un chiffre en hertz, volontairement : la bande passante que
+  représente chaque pas dépend du mode *et* du filtre de toit installé, et la
+  radio l'affiche elle-même. Mettre ici un nombre qui ne serait peut-être pas
+  celui que la radio entend serait pire que rien.
+
+Les curseurs ne répondent à la molette qu'après un clic, pour qu'un défilement
+du panneau ne change pas la puissance d'émission par accident.
+
+## La CW avec le keyer de la radio
+
+Un moteur CW envoie tes macros avec le keyer interne de la radio (commande CAT
+`KY`) — sans WinKeyer, sans second câble. Choisis **Yaesu (keyer radio)** dans
+Réglages → Manipulateur CW.
+
+- Fonctionne sur la famille **FTDX101 / FT-991A / FT-710**.
+- Un **FTDX10 ne l'accepte pas** (`KY` est refusé, `DAKY` n'aide pas) — OpsLog
+  le dit et renvoie vers le **keyer série DTR** sur le second port COM de la
+  radio (le moteur CW *Port série*), qui fonctionne. Voir
+  [Audio et manipulateurs](Audio-and-Keyers-fr).
+- La vitesse CW est un réglage unique partout : le curseur de la console, le
+  panneau CW et la face avant de la radio restent d'accord.
+
+## Notes
+
+- Un Yaesu éteint est signalé comme tel (ouvrir le port n'est pas « connecté »).
+- Si ton interface passe en émission dès qu'OpsLog se connecte, active l'option
+  **baisser DTR/RTS à la connexion** — voir [Pilotage CAT](CAT-Control-fr).

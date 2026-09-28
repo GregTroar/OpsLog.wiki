@@ -18,6 +18,22 @@ are named by **how the radio is reached**:
 Once connected, frequency / band / mode follow the radio, clicking a cluster
 spot tunes the rig, and (for Flex) cluster spots can be pushed to the panadapter.
 
+## More than one radio
+
+Settings → CAT holds a **separate configuration per radio**, and everything in
+the panel below the selector belongs to the radio selected there. Switch between
+them from the **CAT button in the status bar**: the logbook, the callsign and the
+rest of the station stay exactly as they are — only the radio changes.
+
+Each radio can carry its own **MY_RIG**, written onto every QSO made with it.
+That is a different question from the per-band station in *Operating conditions*:
+that one says what you planned to use, this one says which radio is keying.
+Leaving it empty keeps the old behaviour.
+
+If the master **CAT enabled** box is unticked, nothing below it connects — the
+radio, the address and a detector that found the rig by name can all be right and
+it still will not come up. OpsLog says so at the top of the panel.
+
 ## Sharing the rig with WSJT-X / JTDX / MSHV (rigctld)
 
 A native backend holds the radio's serial port **exclusively** — so OpsLog can
@@ -25,10 +41,63 @@ serve its rig connection to other programs instead: **Settings → CAT → Share
 CAT**. In WSJT-X / JTDX / MSHV / Log4OM pick rig model **Hamlib NET rigctl** at
 `127.0.0.1:4532`. Works with every backend and both Hamlib command dialects.
 
+OpsLog can also serve **TCI** on `127.0.0.1:40001` for programs that speak it.
+One warning: if your own CAT backend *is* TCI, ExpertSDR is probably already
+listening on 40001 on that PC — give the server another port, or share over
+Hamlib instead. OpsLog flags the clash.
+
 > Never point two programs at the same COM port. If another logger or WSJT-X
 > opens the rig's port directly while OpsLog holds it, you get "port busy"
 > errors, garbled CI-V frames and erratic rig behaviour. One master — OpsLog —
 > and everyone else through the shared rigctl port.
+
+## Transmitting from the keyboard
+
+A **PTT key** can be assigned: while OpsLog has the focus, that key keys the
+transmitter — held down by default (release to stop), or latched if you choose
+toggle mode. It uses the **Audio → PTT** method (CAT / RTS / DTR) and falls back
+to CAT keying.
+
+Pick a key you never type while logging — *Pause*, *ScrollLock*, or a footswitch
+mapped to one. OpsLog swallows the key, so it never lands in a field.
+
+## The band plan, and the mode following the frequency
+
+**Settings → Band plan** holds the table that decides which mode a frequency
+belongs to: the shading on the band maps, the mode shown for a cluster spot, and
+the mode the radio is switched to when you click one. Correct it for your country
+or your licence class.
+
+A band is a **list of boundaries**: each row carries a mode and the frequency it
+*starts* at, and runs until the next row starts. So the "to" column is normally
+the next row's "from", shown because that is how a band plan is read — move one
+edge and you move exactly one edge, and a row cannot shadow another.
+
+The **last row is the exception**: its end is the band's upper edge, a real
+number with no next row to come from, so it is a field you can type in — here or
+in the *Band edges* box, which writes the same value.
+
+### Mode follows the frequency
+
+By default, tuning into a segment switches the mode — in OpsLog **and on the
+radio**. A segment that names a mode is followed (arriving on an SSTV segment
+switches to SSTV, even from another data mode); the family labels **DATA** and
+**SSB** leave your own choice alone, so RTTY in a DATA segment and AM in a phone
+segment are untouched.
+
+The same switch also covers the digital **calling frequencies** — 14.074 FT8,
+14.080 FT4 and the rest.
+
+> **Turn it off for a contest.** An RTTY or digital contest spreads well outside
+> its segments, and the plan would keep pulling you back to SSB at every turn of
+> the dial. The switch is the first thing in the Band plan panel.
+
+## Digital modes as USB
+
+Some rigs' CAT layer resolves "digital" to RTTY/FSK, which is not where FT8
+lives. **Send digital modes as USB** puts the transceiver in USB instead of
+asking for the mode by name. The QSO is still logged as FT8 (or FT4, PSK…) —
+only the radio is told USB.
 
 ## OmniRig
 
@@ -38,6 +107,14 @@ port / baud in OmniRig's own settings.
 - **VFO to read** — some OmniRig rig files declare the wrong active VFO (an
   IC-7610 file declared VFO B). If the frequency looks frozen or follows the
   wrong VFO, force **A** or **B** here.
+- **CW is CW-R** — OmniRig has two CW modes, and nothing says which one a rig
+  file calls plain CW: some Icom files map `PM_CW_U` to CW, others to CW-R.
+  Tick this and OpsLog asks for the other one. It applies at once; the radio
+  does not have to reconnect.
+- **CAT delay** — raise it above 0 if your rig drops commands sent
+  back-to-back (some older Kenwood and Yaesu do).
+- **Default digital mode** — OmniRig only ever reports a generic `DIG`. This is
+  the specific mode OpsLog will show, and log, when it sees one.
 - OpsLog and OmniRig must run at the **same privilege level** — one elevated
   ("as administrator") and not the other cannot see each other; OpsLog detects
   and names this case.

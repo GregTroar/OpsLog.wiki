@@ -27,6 +27,23 @@ save. Fields: callsign, RST tx/rx, name, QTH, grid, band, mode, TX/RX frequency
 - The frequency readout is **scroll-tunable**: roll the wheel over the
   hundreds / tens / units-of-kHz digit and the rig follows.
 
+### Callbook lookup options
+
+Settings → Lookup takes a **Primary** provider and an optional **Failsafe**,
+consulted only when the Primary finds nothing or errors. *Test* checks the
+credentials without saving them.
+
+- Set **both to none** during a contest to skip the network entirely.
+- **Successful lookups are cached** locally, so the same callsign is not fetched
+  twice; the TTL is how long before a fresh query. With the cache off, every
+  callsign is fetched each time it is typed — slower, and it counts against a
+  QRZ.com daily quota.
+- **Nickname** logs the name the operator goes by on the air rather than their
+  registered first and last name, falling back to the full name when none is
+  published. QRZ.com only: HamQTH already does this.
+- **Show the photo** beside the worked-before matrix may noticeably slow lookups
+  on a busy contest day.
+
 ## Super Check Partial / N+1
 
 Enable in Settings → General (downloads the community MASTER.SCP list). As you
@@ -67,7 +84,35 @@ same day or same minute) and lets you pick which to delete.
   slot as you type.
 - Award references are detected **live** as you enter a call — including from
   the QTH, name, comment or grid you typed (see [[Awards]]).
-- The callsign in the top bar is the **station switcher**: click it to change
-  profile.
+- The pill in the top bar is the **station switcher**: click it to change
+  profile. It is labelled with the active profile's **name**, because every
+  profile of one operator carries the same callsign; the callsign and the
+  locator are in its tooltip.
+
+## Manual entry — logging from paper
+
+**Manual entry** holds the frequency, the band, the mode and both times, so you
+can type a contact off a sheet of paper while the radio stays where it is. Switch
+it off and everything follows the rig again.
+
+## The widget strip, in your own order
+
+The row of widgets beside the entry form — rotor, keyers, antenna switch,
+amplifier, watch list and the rest — is reorderable: drag to rearrange it.
+
+A widget you have switched **off keeps its place** and comes back where you left
+it. The widgets travel as **one group**, so QSO entry and the F1-F5 panel go
+before or after them rather than in among them.
+
+## When the shared logbook stops answering
+
+On a MySQL logbook, a contact logged while the database is unreachable is
+**saved to a local file** instead, and nothing is lost: it joins the logbook
+automatically as soon as the database answers again, whether it came from the
+entry form or over UDP.
+
+One thing to know while that is happening: **worked-before does not include
+those QSOs**. They are not in the logbook yet, so a station you have just worked
+can still show as new.
 
 See also: [[Recent QSOs and Filters]] · [[Import and Export ADIF]]

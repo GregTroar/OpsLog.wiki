@@ -59,3 +59,40 @@ reopens on the screen it was closed on.
   diagnostic logs straight to the developer.
 - **Anonymous usage telemetry** — a once-a-day heartbeat (random install ID +
   version + OS; no callsign or QSO data). Opt out in Preferences.
+- **LoTW user list** — downloads ARRL's public list of LoTW users and their
+  last-upload date, which is what puts the colour-coded LoTW badge beside a
+  callsign: green under a week, amber one to four weeks, red over thirty days.
+- **Web publish** — writes your log as a file for a website: a standalone HTML
+  page or a CSV, kept locally and optionally uploaded by FTP. It is refreshed
+  when you log a QSO and, if you set an interval, on a timer.
+- **Folder sync** — point every OpsLog at the **same** folder, one your PCs
+  already synchronise (Seafile, OneDrive, Dropbox, a NAS share). Each machine
+  writes what it logs there and reads the others'. The databases themselves are
+  never shared, so this is not a substitute for the MySQL logbook
+  ([[Profiles and Databases]]).
+- **QSL sent via** — older OpsLog versions, and many ADIF imports, stored the
+  *sending method* (bureau, direct, electronic) in the field where the QSL
+  **manager** belongs. OpsLog offers once to move those to the proper
+  `QSL_SENT_VIA` field.
+
+## Bands and modes: your lists, everywhere
+
+Two list editors decide what the rest of the interface offers.
+
+- **Bands** — pick the ones you actually use. The entry strip, the band-slot
+  grid and the band-map switcher only show what is in the right-hand column, and
+  the order there is the display order.
+- **Modes** — the same, and anywhere the interface shows a mode picker it
+  iterates that column. Selecting a mode in the entry form also fills **RST
+  sent/received** from the defaults set here, unless you have already typed
+  something.
+- **RST lists** — the choices offered in the entry form's RST dropdowns, per
+  mode family. One value per line (or space-separated); the first is the top of
+  the list.
+
+## Default confirmation statuses
+
+The QSL / eQSL / LoTW / upload status every QSO starts with — for one typed in
+by hand and for one auto-logged over UDP from WSJT-X, JTDX or MSHV alike. Leave a
+field blank to keep that column empty on the QSO. See [[QSL Management]], which
+explains why *sent = Yes* means a QSO is never uploaded.

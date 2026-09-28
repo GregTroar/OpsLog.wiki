@@ -9,6 +9,35 @@ OpsLog **follows the VFO you are actually on** — the displayed frequency, the
 logged frequency and the VFO a cluster spot tunes. Split is worked out from
 which VFO transmits, so simplex on the SUB receiver is not shown as split.
 
+## The older sets: five-byte binary CAT
+
+Modern Yaesus take ASCII commands (`FA`, `MD0`, `VS`). Three families do not, and
+OpsLog has a separate backend for each — which is why **the model you pick has to
+be the one you own**:
+
+**FT-817 / FT-857 / FT-897** — Yaesu's five-byte binary CAT.
+
+- Set the rig's **CAT RATE** menu to the same speed as the setting here.
+- The port opens with **two stop bits**, which is what these radios expect.
+- **Split is not read back**: on these models it lives in EEPROM, and OpsLog
+  will not guess at it.
+
+**FT-1000MP** and **FT-1000 / FT-1000D** — the same five-byte frames, completely
+different commands, and the two report their frequency **in different units**.
+There is no command to ask the radio which it is, so:
+
+> Choosing the wrong one of these two reads every frequency out by a factor of
+> **1.6**. If your frequencies are wrong by roughly that much, this is why.
+
+CAT RATE and the two stop bits apply here as well. Split can be set but is not
+read back.
+
+## RTTY sideband
+
+ADIF records only *RTTY*, and the rig has both sidebands. OpsLog sets **RTTY-L**
+by default, the older convention; there is a switch for **RTTY-U** if your FSK
+controller or decoder wants the upper one.
+
 ## The Yaesu console
 
 With the native backend connected, a console tab (and a Main-view pane) gives:

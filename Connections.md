@@ -84,6 +84,21 @@ would be repeating that mistake.
 > If every program involved can do **multicast**, prefer that: each one gets its
 > own copy and no relay is needed. See [[Digital Modes and GridTracker]].
 
+### PstRotator: which tracker to select
+
+For the **PstRotator frequency** row, set PstRotatorAz's tracker to
+**DXLog.net** — that is the format OpsLog sends, and its default port is
+**12040**. The **N1MM RadioInfo** row is read by PstRotator's *N1MM* tracker
+instead, and by a good many other tools. Either works; pick one and set the
+matching tracker.
+
+### Colouring the decoder's own window
+
+OpsLog can colour callsigns **inside WSJT-X's / JTDX's own Band Activity
+window**, from your log: a watch-list member, a new DXCC, a new band for its
+entity, a new US state. It is applied live as the decodes arrive, and the
+colours are yours to choose (Connections → highlighting).
+
 ### Which one for another logger?
 
 If a logger says it accepts "WSJT-X UDP", it wants the **WSJT-X logged QSO**
@@ -127,7 +142,15 @@ wants the number and nothing else.
 ### 3. Choose the transport
 
 - **UDP** — a datagram to an address and port. You choose the line ending.
-- **URL** — an HTTP GET. Values are URL-encoded automatically.
+- **URL** — an HTTP GET. Values are URL-encoded automatically. Credentials may
+  be written in as `http://user:pass@host/…`; they are stored exactly as typed,
+  so keep that to your own network.
+
+> For an antenna switch or a relay board, **Station Control → relays** is the
+> better tool: it holds the state, reads the boards back at startup, and does not
+> re-switch every time you tune inside a band. A home-made switch is the
+> *HTTP relay* type there — see [[Amplifiers and Switches]]. Custom messages are
+> for everything that is not a relay.
 
 ### Examples
 

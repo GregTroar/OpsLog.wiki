@@ -35,11 +35,24 @@ as a QSO already in the logbook. Pick how they are treated:
 - **Fill my station fields from my profile** *(off by default)* — backfill empty
   `MY_*` fields (grid, rig, antenna, address, city, state, county, SOTA/POTA ref,
   TX power…) plus Operator and Owner callsign from the active profile. Existing
-  values are kept; only `STATION_CALLSIGN` is left untouched so a mixed-call log
-  isn't re-routed. It **also** stamps your default confirmation statuses (paper
+  values are kept. `STATION_CALLSIGN` is filled too, but **only where the record
+  carries none** — one that names its own station keeps it, so a multi-op log is
+  not re-routed. It **also** stamps your default confirmation statuses (paper
   QSL, LoTW, eQSL, Club Log, HRDLog, QRZ.com — sent & received) on QSOs the file
   leaves empty. Enable when importing **your own** log; leave off for someone
   else's.
+
+- **Upload to external services** *(off by default)* — sends the imported
+  contacts to every service you have configured: QRZ, Club Log, HRDLog, eQSL,
+  Cloudlog/Wavelog, HamQTH. **Never LoTW**, which stays manual from the QSL
+  manager. This is the only option here that reaches outside the machine, which
+  is why it is off and its description is coloured.
+
+  Once ticked, OpsLog shows what it will cost for *this* file: the services that
+  accept only **one contact per request** are named with a rough duration —
+  several thousand contacts is an hour, not a minute — and the ones that send in
+  batches are listed separately. It runs in the background and reports progress
+  in the log.
 
 ### Field remapping (move fields on import)
 

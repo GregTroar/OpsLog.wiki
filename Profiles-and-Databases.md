@@ -6,8 +6,10 @@ Every setting in OpsLog is **per-profile**: station identity, CAT, lookup, QSL
 defaults, awards display, antennas, and which logbook to use. Create one profile
 per callsign / station / event.
 
-The **callsign in the top bar is the station switcher** — click it and pick a
-profile. Managing profiles is at the bottom of that list (and in Settings).
+The **pill in the top bar is the station switcher** — click it and pick a
+profile. It shows the active profile's **name**, not its callsign: every profile
+of one operator has the same callsign, so the name is the only thing that tells
+"Main" from "Remote". The callsign and the locator are in the tooltip. Managing profiles is at the bottom of that list (and in Settings).
 
 ## Two separate databases
 
@@ -51,6 +53,11 @@ This is also what powers [[Multi-Operator Live Status]].
 Optional **database + ADIF backup at shutdown** (Settings → Backup). Regardless,
 copying the `data/` folder backs up your settings and local logbook. See
 [[Settings and Data]].
+
+By default each exit **overwrites the day's** backup file. **Keep all** instead
+writes a separate `opslog-YYYY-MM-DD-HHMMSS.db` every time, so several exits in
+one day are several files. Rotation still keeps only the newest N — raise that
+number if you want more history.
 
 ## What follows the active profile
 
