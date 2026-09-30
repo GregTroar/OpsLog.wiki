@@ -289,9 +289,14 @@ Each row reads *decoded by him N seconds ago at D dB*, and its offset is where
 the signal landed in **his** passband, not necessarily where the station was
 calling.
 
-On the **FT map**, the same feed draws the stations reporting *your* own
-transmissions as dashed lines, alongside what you decode. It watches a single
+On the **FT map**, the same feed marks the stations reporting *your* own
+transmissions with diamonds, alongside what you decode. It watches a single
 topic — your callsign — so it costs almost nothing.
+
+Only the band you are **on**: change band and the marks for the one you have
+left go, because they answer a question about a band the radio is no longer on.
+Come back to it and the reports still inside the fifteen-minute window are there
+again. With no CAT, and so no band to compare against, every report is shown.
 
 ## Chase New — what is on the air near you
 

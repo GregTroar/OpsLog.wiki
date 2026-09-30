@@ -313,9 +313,15 @@ Chaque ligne se lit *décodée par lui il y a N secondes à D dB*, et son décal
 est l'endroit où le signal est tombé dans **sa** bande passante, pas forcément là
 où la station appelait.
 
-Sur la **carte FT**, le même flux trace les stations qui rapportent *tes* propres
-émissions en pointillés, à côté de ce que tu décodes. Il ne surveille qu'un seul
-topic — ton indicatif — donc cela ne coûte presque rien.
+Sur la **carte FT**, le même flux marque les stations qui rapportent *tes*
+propres émissions par des losanges, à côté de ce que tu décodes. Il ne surveille
+qu'un seul topic — ton indicatif — donc cela ne coûte presque rien.
+
+Uniquement la bande sur laquelle tu **es** : change de bande et les marques de
+celle que tu quittes disparaissent, puisqu'elles répondent sur une bande où la
+radio n'est plus. Reviens dessus et les rapports encore dans la fenêtre de
+quinze minutes sont de nouveau là. Sans CAT, donc sans bande à comparer, tous
+les rapports sont affichés.
 
 ## Chase New — ce qui est à l'antenne près de chez toi
 

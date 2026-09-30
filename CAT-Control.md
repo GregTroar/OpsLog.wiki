@@ -88,6 +88,11 @@ so RTTY in a DATA segment and AM in a phone segment are untouched.
 The same switch also covers the digital **calling frequencies** — 14.074 FT8,
 14.080 FT4 and the rest.
 
+**A mode you choose by hand wins.** Pick FT8 in an SSB segment and the plan
+stops having an opinion until the VFO reaches a stretch that says something
+else — so the mode stays, and the per-band TX power follows the mode you are
+actually in rather than the segment you are sitting in.
+
 > **Why it is off by default.** The plan has a view on the WHOLE band, not only
 > on the calling frequencies, so switching it on changes what the dial does: a
 > segment the plan calls DATA puts the radio into DATA, and below 7.100 that is

@@ -99,6 +99,11 @@ segment phonie ne sont pas touchés.
 La même option couvre aussi les **fréquences d'appel** numériques — 14.074 FT8,
 14.080 FT4 et les autres.
 
+**Un mode choisi à la main gagne.** Prends FT8 dans un segment SSB et le plan
+n'a plus d'avis jusqu'à ce que le VFO atteigne une portion qui dit autre chose —
+le mode reste donc en place, et la puissance TX par bande suit le mode dans
+lequel tu es réellement plutôt que le segment où tu te trouves.
+
 > **Pourquoi elle est désactivée par défaut.** Le plan a un avis sur TOUTE la
 > bande, pas seulement sur les fréquences d'appel : l'activer change ce que fait
 > le VFO, et un segment que le plan appelle DATA met la radio en DATA — sous
