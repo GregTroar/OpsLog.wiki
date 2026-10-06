@@ -7,6 +7,10 @@ directement par le port USB/série de la radio — sans OmniRig. Choisis **Yaesu
 (USB)** dans Réglages → CAT : port COM et débit (38400 par défaut sur
 FTDX10/101).
 
+Le **FTX-1 Field / Optima** est aussi dans la liste des modèles : même CAT
+ASCII, et OpsLog envoie le chiffre MAIN/SUB qu'exige sa commande de bande et
+qu'aucun autre Yaesu n'utilise.
+
 Fréquence, mode, VFO A/B (MAIN/SUB sur le 101), split et PTT sont couverts, et
 OpsLog **suit le VFO sur lequel tu es réellement** — la fréquence affichée, la
 fréquence enregistrée et le VFO qu'un spot du cluster accorde. Le split est

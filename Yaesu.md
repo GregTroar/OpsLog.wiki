@@ -4,6 +4,10 @@ A native backend talks to an **FTDX10 / FTDX101** (and close relatives) directly
 over the rig's USB/serial port — no OmniRig. Pick **Yaesu (USB)** in
 Settings → CAT: COM port + baud (FTDX10/101 default 38400).
 
+The **FTX-1 Field / Optima** is on the model list as well: the same ASCII CAT,
+and OpsLog sends the MAIN/SUB digit its band command needs and that no other
+Yaesu uses.
+
 Frequency, mode, VFO A/B (MAIN/SUB on the 101), split and PTT are covered, and
 OpsLog **follows the VFO you are actually on** — the displayed frequency, the
 logged frequency and the VFO a cluster spot tunes. Split is worked out from
