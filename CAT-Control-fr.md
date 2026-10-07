@@ -139,6 +139,38 @@ vrai port COM et le débit dans les réglages d'OmniRig lui-même.
   élevé (« en administrateur ») et l'autre non ne se voient pas ; OpsLog détecte
   et nomme ce cas.
 
+## FLRig
+
+FLRig est le programme de pilotage de W1HKJ : il tient le port série, connaît
+une centaine de radios, et publie une interface XML-RPC que d'autres programmes
+interrogent. Choisis **FLRig (any rig)** et OpsLog devient l'un d'eux.
+
+**FLRig s'installe, se configure et se lance hors d'OpsLog.** OpsLog ne le
+lance pas, n'écrit pas ses fichiers et n'a pas d'avis sur la radio posée sur le
+bureau : règle la radio, le port COM et la vitesse dans FLRig, vérifie que FLRig
+bouge bien le VFO, et seulement ensuite pointe OpsLog dessus. Si FLRig ne tourne
+pas, le lien s'affiche simplement comme coupé.
+
+- **Adresse FLRig** — `127.0.0.1`, sauf si FLRig tourne sur une autre machine.
+- **Port** — `12345`, la valeur par défaut de FLRig. À changer seulement si tu
+  l'as changée dans FLRig.
+- **Mode numérique par défaut** — le mode sous lequel un QSO numérique est
+  logué, comme ailleurs.
+
+Ce qu'OpsLog demande à FLRig : la fréquence, le mode, le PTT et le split ; il
+règle les trois premiers. Les modes sont les **noms de la radio elle-même**, lus
+dans FLRig à la connexion (`USB-D` sur un IC-7300, `DATA-USB` sur un FT-991,
+`DIG` sur un FT-817) et mis en correspondance avec ce que tu demandes — rien
+n'est traduit par une table qui serait fausse pour la radio suivante. Une radio
+sans position data reçoit USB ou LSB pour le FT8, ce que tu ferais à la main.
+
+Pourquoi plutôt qu'un backend natif : pour une radio dont OpsLog n'a pas le
+backend, et pour une station qui fait déjà tourner FLRig pour fldigi — le
+fichier radio, le PTT et la vitesse sont déjà bons, et configurer un second
+chemin de pilotage pour la même radio, c'est l'occasion de se tromper deux fois.
+Quand OpsLog a un backend natif pour ta radio, préfère-le : il parle à la radio
+directement, sans second programme sur le chemin.
+
 ## Icom CI-V (USB)
 
 - **Modèle de radio** — choisis ton modèle dans la liste ; il règle la bonne

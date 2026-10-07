@@ -126,6 +126,38 @@ port / baud in OmniRig's own settings.
   ("as administrator") and not the other cannot see each other; OpsLog detects
   and names this case.
 
+## FLRig
+
+FLRig is W1HKJ's rig-control program: it owns the serial port, knows a hundred
+radios, and publishes an XML-RPC interface other programs talk to. Pick **FLRig
+(any rig)** and OpsLog becomes one of those programs.
+
+**FLRig is installed, configured and started outside OpsLog.** OpsLog does not
+launch it, does not write its files and has no opinion about which rig is on
+the desk: set the radio, the COM port and the baud rate in FLRig itself, check
+that FLRig moves the VFO, and only then point OpsLog at it. If FLRig is not
+running, the link simply shows as down.
+
+- **FLRig host** — `127.0.0.1` unless FLRig runs on another machine.
+- **Port** — `12345`, FLRig's own default. Change it only if you changed it in
+  FLRig (its *Config → Xcvr select → …* / command-line `--xmlrpc-server-port`).
+- **Default digital mode** — the mode a digital QSO is logged as, as everywhere
+  else.
+
+What OpsLog asks FLRig for: the frequency, the mode, PTT and split, and it sets
+the first three. Modes are the **radio's own names** read from FLRig at
+connection (`USB-D` on an IC-7300, `DATA-USB` on an FT-991, `DIG` on an FT-817)
+and matched to what you ask for, so nothing has to be translated through a
+table that would be wrong for the next radio. A rig with no data position gets
+plain USB or LSB for FT8, which is what you would do by hand.
+
+Why use it rather than a native backend: for a radio OpsLog has no backend for,
+and for a station already running FLRig for fldigi — the rig file, the PTT and
+the baud rate are already right, and configuring a second control path for the
+same radio is a chance to get it wrong twice. Where OpsLog does have a native
+backend for your radio, prefer it: it talks to the rig directly, with no second
+program in the path.
+
 ## Icom CI-V (USB)
 
 - **Rig model** — pick your model from the dropdown; it sets the correct **CI-V
