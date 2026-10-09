@@ -363,6 +363,32 @@ the address it dials is public, local or virtual.
 This also gets you encryption twice over and removes the open port entirely,
 which is the better answer for most people.
 
+### What a tunnel reaches, and what it does not
+
+An overlay network carries IP, so it reaches anything that speaks IP: a
+FlexRadio, an Icom over its network port, SunSDR over TCI, a serial-to-Ethernet
+bridge, the Antenna / Power / Tuner Genius boxes, a shared CAT link, and a
+MySQL logbook. Put the overlay address in the field where the local one would
+go and nothing else changes.
+
+A radio on **USB or serial** is not reachable that way — there is no IP in a
+serial cable. That is what this page is about: OpsLog at the shack holds the
+radio and OpsLog at the position operates it, and THAT link is what crosses the
+tunnel. So a serial radio is remote-controlled over Tailscale perfectly well;
+it just goes through the station, not through the radio.
+
+### One setting a tunnel needs: the MTU
+
+A tunnel carries less in one packet than a local network — Tailscale's path is
+1280 bytes, WireGuard's about the same, a company VPN often less. A FlexRadio
+sizes its meter, panadapter and audio datagrams for a local network and they no
+longer fit, while the control link works perfectly, because that is TCP and TCP
+fragments. The symptom is a radio that answers every command with meters that
+never move.
+
+**Settings → CAT → FlexRadio → Network MTU**: 1200 for Tailscale or WireGuard.
+Leave it empty on a local network, where the radio's own default is right.
+
 ---
 
 ## Sound quality, and why

@@ -41,7 +41,19 @@ serve its rig connection to other programs instead: **Settings → CAT → Share
 CAT**. In WSJT-X / JTDX / MSHV / Log4OM pick rig model **Hamlib NET rigctl** at
 `127.0.0.1:4532`. Works with every backend and both Hamlib command dialects.
 
-OpsLog can also serve **TCI** on `127.0.0.1:40001` for programs that speak it.
+OpsLog can also serve **TCI** on `127.0.0.1:40001` for programs that speak it
+— and that includes WSJT-X Improved and JTDX, which have a TCI client of
+their own, as well as anything driven through Hamlib own TCI backend.
+
+**Worth trying when "Fake It" fights your radio.** TCI carries split natively,
+so a client using it asks for real split instead of shifting the dial up for
+the transmission and back down afterwards. That matters because a radio
+refuses a frequency change for a tenth of a second at the end of an over,
+while the PA settles — which is exactly when Fake It puts the dial back. An
+IC-7760 shared over Hamlib answered "command rejected by the rig while setting
+frequency" every few overs for that reason. OpsLog retries a refused write
+now, on both servers, but not asking for it at all is better still.
+
 One warning: if your own CAT backend *is* TCI, ExpertSDR is probably already
 listening on 40001 on that PC — give the server another port, or share over
 Hamlib instead. OpsLog flags the clash.

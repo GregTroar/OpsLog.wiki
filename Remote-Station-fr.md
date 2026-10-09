@@ -375,6 +375,30 @@ Tu peux ne pas le vouloir, et tu peux ne pas le pouvoir — beaucoup de connexio
 sont derrière un NAT d'opérateur, où la redirection de port n'existe tout
 simplement pas.
 
+### Ce qu’un tunnel atteint, et ce qu’il n’atteint pas
+
+Un réseau overlay transporte de l’IP, donc il atteint tout ce qui parle IP : un
+FlexRadio, un Icom par son port réseau, un SunSDR en TCI, un pont série-Ethernet,
+les boîtiers Antenna / Power / Tuner Genius, un CAT partagé, un journal MySQL. Mets
+l’adresse overlay là où irait l’adresse locale, rien d’autre ne change.
+
+Une radio en **USB ou en série**, non : il n’y a pas d’IP dans un câble série. C’est
+justement l’objet de cette page : OpsLog tient la radio au shack, OpsLog l’exploite
+au poste, et c’est CE lien-là qui traverse le tunnel. Une radio série se pilote
+donc très bien par Tailscale ; elle passe par la station, pas par la radio.
+
+### Un réglage qu’un tunnel exige : le MTU
+
+Un tunnel transporte moins dans un paquet qu’un réseau local — 1280 octets pour
+Tailscale, à peu près autant pour WireGuard, souvent moins pour un VPN
+d’entreprise. Un FlexRadio dimensionne ses datagrammes de mesures, de panadapter
+et d’audio pour un réseau local et ils ne passent plus, alors que la liaison de
+commande fonctionne parfaitement puisque c’est du TCP et que le TCP se fragmente.
+Le symptôme : une radio qui répond à tout, avec des mesures qui ne bougent jamais.
+
+**Réglages → CAT → FlexRadio → MTU réseau** : 1200 pour Tailscale ou WireGuard.
+Laisse vide en réseau local, où le défaut de la radio est le bon.
+
 Installe un réseau overlay comme **Tailscale** ou **ZeroTier** sur les deux
 machines et mets l'adresse *overlay* dans le champ **Adresse de la station** au
 lieu d'une adresse publique. Rien d'autre ne change : OpsLog ne sait pas et ne se

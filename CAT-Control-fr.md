@@ -49,7 +49,20 @@ choisis le modèle **Hamlib NET rigctl** sur `127.0.0.1:4532`. Fonctionne avec
 tous les backends et les deux dialectes de commandes Hamlib.
 
 OpsLog peut aussi servir du **TCI** sur `127.0.0.1:40001` pour les logiciels qui
-le parlent. Une mise en garde : si ton propre backend CAT *est* en TCI,
+le parlent — et cela inclut WSJT-X Improved et JTDX, qui ont leur propre client
+TCI, ainsi que tout ce qui passe par le backend TCI de Hamlib.
+
+**à essayer quand le « Fake It » se bat avec ta radio.** Le TCI transporte le
+split nativement : un client qui l’utilise demande un vrai split au lieu de
+décaler le VFO vers le haut pour émettre puis de le redescendre. Or une radio
+refuse un changement de fréquence pendant un dixième de seconde en fin
+d’émission, le temps que le PA retombe — soit précisément le moment où le Fake
+It remet le VFO en place. Un IC-7760 partagé en Hamlib répondait « command
+rejected by the rig while setting frequency » toutes les quelques émissions
+pour cette raison. OpsLog réessaie désormais une écriture refusée, sur les deux
+serveurs, mais ne pas la demander du tout vaut encore mieux.
+
+Une mise en garde : si ton propre backend CAT *est* en TCI,
 ExpertSDR écoute probablement déjà sur 40001 sur ce PC — donne un autre port au
 serveur, ou partage en Hamlib. OpsLog signale le conflit.
 
