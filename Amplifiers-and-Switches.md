@@ -109,6 +109,8 @@ Control:
   port anyway; that port is not the way in.
 - Generic **CH340 / LCUS** USB-serial boards, using the `A0` command protocol.
   If yours does not switch, send the model and its command set.
+- **USB relay (custom commands)** — any USB-serial board, its own frames
+  typed in. See below.
 - **HTTP relay (home-made / generic)** — see below.
 
 ### Reaching a board from outside the house
@@ -125,6 +127,34 @@ That changes what the **"accept an unverifiable certificate"** option is for:
 - A board reached over the internet through a proxy has a **real** certificate,
   and checking it is exactly what protects the link. Leave the option **off**
   there.
+
+### USB relay (custom commands)
+
+For any board on a COM port whose frames you know. The unbranded eight-channel
+boards sold for a few euros answer to whatever their firmware was given, and no
+two of them agree — so rather than a driver per purchase, you give OpsLog the
+bytes. Pick the COM port, the baud rate (9600 on nearly all of them) and the
+number of channels, then type the ON and OFF frame of each relay.
+
+| Relay | ON command | OFF command |
+|---|---|---|
+| 1 | `0A01` | `0A00` |
+| 2 | `0A02` | `0A00` |
+| 3 | `0A04` | `0A00` |
+| 4 | `0A08` | `0A00` |
+
+**Hex or text.** `0A01`, `0a 01`, `0x0A,0x01` and `A0 01 01 A2` are all read as
+bytes — spaces, commas, colons and `0x` are ignored. Anything that is not pure
+hex is sent as text, with `\r`, `\n`, `\t` and `\xNN` understood: `ON1\r`. To send text
+that happens to look like hex, quote it: `"ABBA"`.
+
+**One frame often carries the whole board.** In the table above the second byte
+is a bitmask, so `0A00` means "every relay off" and is the OFF command of all of
+them. That is the right answer for an antenna switch, where one way is live at a
+time.
+
+Nothing is read back, as on every board of this kind: the panel shows what was
+sent, and the **Test** button only checks that the COM port opens.
 
 ### HTTP relay (home-made / generic)
 

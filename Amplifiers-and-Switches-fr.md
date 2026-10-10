@@ -122,6 +122,8 @@ nommés dans Station Control :
   affichera quand même un port COM ; ce port n'est pas la voie d'entrée.
 - Les cartes USB-série génériques **CH340 / LCUS**, au protocole de commandes
   `A0`. Si la tienne ne commute pas, envoie le modèle et son jeu de commandes.
+- **Relais USB (commandes libres)** — n'importe quelle carte USB-série, ses
+  trames saisies à la main. Voir plus bas.
 - **Relais HTTP (fait maison / générique)** — voir plus bas.
 
 ### Joindre une carte depuis l'extérieur de la maison
@@ -140,6 +142,36 @@ vérifiable »** :
 - Une carte atteinte par internet à travers un proxy a un **vrai** certificat, et
   le vérifier est exactement ce qui protège la liaison. Laisse l'option
   **désactivée** là.
+
+### Relais USB (commandes libres)
+
+Pour toute carte sur un port COM dont tu connais les trames. Les cartes 8 canaux
+sans marque à quelques euros répondent à ce que leur firmware a reçu ce jour-là,
+et aucune ne s'accorde avec une autre — plutôt qu'un pilote par achat, tu donnes
+les octets à OpsLog. Choisis le port COM, le débit (9600 sur la quasi-totalité) et
+le nombre de voies, puis saisis la trame ON et OFF de chaque relais.
+
+| Relais | Commande ON | Commande OFF |
+|---|---|---|
+| 1 | `0A01` | `0A00` |
+| 2 | `0A02` | `0A00` |
+| 3 | `0A04` | `0A00` |
+| 4 | `0A08` | `0A00` |
+
+**Hexa ou texte.** `0A01`, `0a 01`, `0x0A,0x01` et `A0 01 01 A2` sont tous lus
+comme des octets — espaces, virgules, deux-points et `0x` sont ignorés. Ce qui
+n'est pas de l'hexa pur part en texte, avec `\r`, `\n`, `\t` et `\xNN` reconnus :
+`ON1\r`. Pour envoyer un texte qui ressemble à de l'hexa, mets-le entre
+guillemets : `"ABBA"`.
+
+**Une seule trame porte souvent toute la carte.** Dans le tableau ci-dessus le
+deuxième octet est un masque de bits : `0A00` veut dire « tous les relais
+ouverts » et sert donc de commande OFF à tous. C'est la bonne réponse pour un
+commutateur d'antennes, où une seule voie est active à la fois.
+
+Rien n'est relu, comme sur toutes les cartes de ce genre : le panneau montre ce
+qui a été envoyé, et le bouton **Tester** vérifie seulement que le port COM
+s'ouvre.
 
 ### Relais HTTP (fait maison / générique)
 
