@@ -46,6 +46,55 @@ credentials without saving them.
 - **Show the photo** beside the worked-before matrix may noticeably slow lookups
   on a busy contest day.
 
+## The band/mode matrix (Stats, F1)
+
+Type a callsign and the Stats tab answers one question: **what do I still need
+from this station and from its entity?**
+
+The header is two lines. The first carries the badges — the entity, its
+[ClubLog Most Wanted](DX-Cluster-and-Spots) rank, DX MARATHON, NEW BAND / NEW
+MODE / NEW SLOT — and the second the counts: *so many QSOs with this entity, so
+many with this call*. They are two lines because the badges come and go and the
+counts must not be pushed off the row by them.
+
+The grid below is your bands across and three mode rows down: **PH** (phone),
+**CW**, **DIG** (digital). Click a cell to list the contacts behind it.
+
+### What a colour means
+
+Hover any cell and it says so in words. The key:
+
+| Cell | Meaning |
+|------|---------|
+| **Green, bright** | this **callsign** is confirmed on this band and mode |
+| **Green, soft** | this **callsign** is worked here, not confirmed |
+| **Blue/violet, bright** | the **entity** is confirmed here, by another station |
+| **Blue/violet, soft** | the **entity** is worked here, not confirmed |
+| **Empty** | nothing worked on this band and mode |
+| **Ringed** | the band and mode the entry strip is on right now |
+
+Two small marks sit on top of a cell: a **dot** means this callsign was worked
+here, and the **L** means the confirmation is on LoTW.
+
+"Confirmed" means whichever sources you ticked in **Settings → DX Cluster →
+confirmation sources** — an operator who does not count eQSL says so there, and
+the matrix follows.
+
+The colours themselves are yours: **Settings → Appearance**.
+
+### DX MARATHON
+
+With the [DX Marathon](Awards#the-cq-dx-marathon) switch on (Settings →
+Awards), the entity half of this panel answers over the **current year**
+instead of over the whole log. An entity in your log since 2019 and not worked
+since then shows as a **new one**, because that is what it is for an award that
+starts again every 1 January — and the MARATHON badge says why the verdict
+changed.
+
+The per-callsign figure is left alone: *I have worked this station before* is
+true whatever you are chasing, and it is what you want to know before calling a
+dupe.
+
 ## Super Check Partial / N+1
 
 Enable in Settings → General (downloads the community MASTER.SCP list). As you

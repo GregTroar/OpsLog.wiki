@@ -53,6 +53,39 @@ interrompt une macro en cours. `<LOGQSO>` dans une macro enregistre le contact
 exactement à cet endroit. L'**appel automatique** répète un CQ avec la pause que
 tu règles, mesurée *après* le message.
 
+### Deux jeux de macros : courant et concours
+
+Chaque touche F porte **deux messages**. L'éditeur de macros a trois colonnes :
+le libellé, le texte **Normal** et le texte **Concours**.
+
+Pendant une session de concours (l'interrupteur *Actif* de l'onglet Contest),
+chaque touche envoie son texte **Concours**. Le reste du temps, elle envoie le
+normal. Rien à ressaisir au début du concours, rien à remettre en place après.
+
+**Une case concours vide veut dire « pas de version spéciale pour celle-ci »**,
+pas « n'envoie rien ». Remplis les trois qui changent vraiment — le CQ, le
+report, le TU — et laisse les neuf autres : elles continuent d'envoyer ce
+qu'elles ont toujours envoyé.
+
+Un couple typique :
+
+| | Normal | Concours |
+|---|--------|----------|
+| **F1** | `CQ CQ DE <MY_CALL> <MY_CALL> K` | `CQ TEST <MY_CALL>` |
+| **F2** | `<CALL> UR <STX> <STX> BK` | `<CALL> <STX>` |
+| **F3** | `BK 73 TU <LOGQSO>` | `TU <MY_CALL> <LOGQSO>` |
+
+Cela vaut pour tout ce qui déclenche une macro : le panneau du manipulateur, la
+carte de station, les touches F1 à F12, l'ESM ci-dessous et la boucle d'appel
+automatique. Une case remplie pour le concours seulement apparaît pendant le
+concours et reste cachée en dehors.
+
+Deux variables sont faites pour ça : **`<CONT_TX>`**, c'est l'échange que tu
+envoies sur ce contact — le numéro de série courant, à trois chiffres comme il
+part, ou ton échange fixe — et **`<CONT_RX>`**, ce que tu as saisi dans Rcv.
+`<CONT_TX>` est la même chaîne que la case Snt du bandeau de saisie : le Morse et
+l'écran ne peuvent pas annoncer deux numéros différents.
+
 ### ESM — Entrée envoie le message
 
 À la façon de N1MM, pour la CW (Réglages → Manipulateur CW). Avec le keyer

@@ -36,3 +36,12 @@ segments phonie. C'est pour ça que « le mode suit la fréquence » est désact
 par défaut : activé, OpsLog te ramènerait sans cesse en SSB à chaque tour de VFO.
 Si tu l'as activé, décoche-le pour le week-end, dans
 **Réglages → Plan de bande**. Voir [Pilotage CAT](CAT-Control-fr).
+
+## Tes macros CW changent toutes seules
+
+Chaque touche F porte un second message pour les concours, et c'est lui qui
+part pendant que la session ci-dessus est **Active** : « CQ TEST » au lieu d'un
+CQ tranquille, un numéro de série au lieu d'un nom et d'un QTH. Rien à ressaisir le
+samedi matin, rien à remettre le dimanche soir. Une case concours vide garde le
+message normal de la touche : seules les deux ou trois qui changent sont à
+remplir. Voir [Audio et manipulateurs](Audio-and-Keyers-fr).

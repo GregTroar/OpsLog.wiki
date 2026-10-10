@@ -46,6 +46,38 @@ the log — it switches itself off at the next start.
 running macro. `<LOGQSO>` inside a macro logs the contact at that exact point.
 **Auto-call** repeats a CQ with the gap you set measured *after* the message.
 
+### Two sets of macros: everyday and contest
+
+Each F-key holds **two messages**. The macro editor has three columns: the
+label, the **Normal** text, and the **Contest** text.
+
+While a contest session is running (the Contest tab's *Active* switch), every
+key sends its **Contest** text. The rest of the time it sends the normal one.
+Nothing is retyped at the start of a contest, and nothing has to be put back
+afterwards.
+
+**An empty contest box means "no special version of this one"**, not "send
+nothing". Fill in the three that actually differ — the CQ, the report, the TU
+— and leave the other nine alone: they go on sending what they always sent.
+
+A typical pair:
+
+| | Normal | Contest |
+|---|--------|---------|
+| **F1** | `CQ CQ DE <MY_CALL> <MY_CALL> K` | `CQ TEST <MY_CALL>` |
+| **F2** | `<CALL> UR <STX> <STX> BK` | `<CALL> <STX>` |
+| **F3** | `BK 73 TU <LOGQSO>` | `TU <MY_CALL> <LOGQSO>` |
+
+This applies to everything that fires a macro: the keyer panel, the station
+card, the F1-F12 keys, ESM below, and the auto-call loop. A slot filled in for
+contests only appears during the contest and is hidden outside it.
+
+Two variables are for these: **`<CONT_TX>`** is the exchange you are sending
+this contact — the running serial, three digits as it goes out, or your fixed
+exchange — and **`<CONT_RX>`** is what you typed in Rcv. `<CONT_TX>` is the same
+string as the read-only Snt box in the entry strip, so the Morse and the screen
+cannot say different numbers.
+
 ### ESM — Enter Sends Message
 
 N1MM-style, for CW (Settings → CW Keyer). With the keyer on, **Enter** fires a

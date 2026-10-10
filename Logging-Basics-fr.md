@@ -51,6 +51,57 @@ vérifie les identifiants sans les enregistrer.
 - **Afficher la photo** à côté de la matrice « déjà contacté » peut ralentir
   nettement les recherches un jour de contest chargé.
 
+## La matrice bande/mode (Stats, F1)
+
+Saisis un indicatif et l'onglet Stats répond à une seule question : **que me
+manque-t-il avec cette station et avec son entité ?**
+
+L'en-tête tient sur deux lignes. La première porte les pastilles — l'entité,
+son rang [ClubLog Most Wanted](DX-Cluster-and-Spots-fr), DX MARATHON, NEW BAND
+/ NEW MODE / NEW SLOT — et la seconde les décomptes : *tant de QSO avec cette
+entité, tant avec cet indicatif*. Deux lignes parce que les pastilles vont et
+viennent, et que les décomptes ne doivent pas se faire pousser hors de la ligne
+par elles.
+
+La grille en dessous, c'est tes bandes en colonnes et trois lignes de mode :
+**PH** (phonie), **CW**, **DIG** (numérique). Clique une case pour lister les
+contacts qu'il y a derrière.
+
+### Ce que veut dire une couleur
+
+Survole n'importe quelle case et elle te le dit en toutes lettres. La clé :
+
+| Case | Signification |
+|------|---------------|
+| **Vert vif** | cet **indicatif** est confirmé sur cette bande et ce mode |
+| **Vert doux** | cet **indicatif** est contacté ici, pas confirmé |
+| **Bleu/violet vif** | l'**entité** est confirmée ici, par une autre station |
+| **Bleu/violet doux** | l'**entité** est contactée ici, pas confirmée |
+| **Vide** | rien de contacté sur cette bande et ce mode |
+| **Encadrée** | la bande et le mode sur lesquels est la saisie en ce moment |
+
+Deux petites marques se posent sur une case : un **point** veut dire que cet
+indicatif-là a été contacté ici, et le **L** que la confirmation est sur LoTW.
+
+« Confirmé » veut dire les sources que tu as cochées dans **Réglages → Cluster
+DX → sources de confirmation** : un opérateur qui ne compte pas eQSL le dit là,
+et la matrice suit.
+
+Les couleurs elles-mêmes sont les tiennes : **Réglages → Apparence**.
+
+### DX MARATHON
+
+Avec l'interrupteur [DX Marathon](Awards-fr#le-cq-dx-marathon) activé (Réglages
+→ Diplômes), la moitié *entité* de ce panneau répond sur l'**année en cours**
+au lieu de tout le journal. Un pays dans ton log depuis 2019 et plus contacté
+depuis apparaît comme un **nouveau**, parce que c'est ce qu'il est pour un
+diplôme qui redémarre chaque 1er janvier — et la pastille MARATHON dit pourquoi
+le verdict a changé.
+
+Le décompte par indicatif, lui, n'est pas touché : *je l'ai déjà travaillé*
+reste vrai quoi que tu chasses, et c'est ce qu'on veut savoir avant d'appeler
+un doublon.
+
 ## Super Check Partial / N+1
 
 À activer dans Réglages → Général (télécharge la liste communautaire

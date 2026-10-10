@@ -18,6 +18,74 @@ behind a cell — and stacks with the worked/confirmed filter, so "worked on CW
 but not confirmed on CW" is one click. Reference lists sort by reference or by
 description.
 
+## A period: this year, last year, or two dates
+
+Beside the mode filter there is a **period**: **All**, **This year**, **Last
+year**, or **Period** with two dates of your own. It answers the question a
+lifetime total cannot — *how many entities did I work, and confirm, in that
+window* — for any award, not only the yearly ones.
+
+It is not a filter on the rows. The award is **recomputed over that period**,
+so the counts, the band matrix, the reference list, the per-band pills and the
+contacts behind each cell all describe the same set of contacts. A count for
+2026 above a matrix covering twenty years would be worse than no filter at all.
+
+The dates are **inclusive at both ends** and in **UTC** — the same day the QSO
+is stamped with. A contact at 23:30 local on 31 December may well be a
+1 January contact, and it is counted as one.
+
+Either box of a custom period can be left empty: a *from* with no *to* is
+"everything since the club started". Typed backwards, they are swapped rather
+than handing you an empty award.
+
+## The CQ DX Marathon
+
+The [CQ DX Marathon](https://dxmarathon.com/) runs from **00:00 UTC on
+1 January to 23:59 UTC on 31 December** and starts again every year. One point
+per **DXCC entity** worked plus one point per **CQ zone**, each counting once
+whatever the band and whatever the mode, and **no QSL is required**.
+
+**It is not a separate award here, it is a period.** Read DXCC over *This year*
+and that is your entity score; read WAZ over *This year* and that is your zone
+score; the total is the two added together. The award carries a **DX MARATHON**
+badge while the period is on the current year, so you can see which question
+is being answered.
+
+OpsLog did ship two awards for it, DXMAR and DXMARZ. They were DXCC and WAZ
+with a flag on, and nothing more; they are gone, and so are their rows in your
+list.
+
+### The switch
+
+**Settings → Awards → DX Marathon.** With it on, the **whole application**
+judges "new" on the current year:
+
+- the entity badge and the band/mode matrix in the entry strip — an entity in
+  the log since 2019 and not worked since reads as a **new one**;
+- the cluster colours, by the same rule;
+- a **MARATHON** badge says why the verdict changed.
+
+Off by default, because for everybody else DXCC is a lifetime count and always
+was. The per-callsign figures are never windowed: *I have worked this station
+before* is true whatever you are chasing.
+
+> The four Marathon classes — Unlimited, Limited, Formula 100W, Formula
+> Unlimited — differ by power and antenna, not by what counts. OpsLog counts;
+> which class you enter is your own declaration.
+
+### An award of your own that restarts every year
+
+Any award you write can carry **Restarts every 1 January**, in the award editor
+beside *Valid from* / *Valid to*. A club challenge scored over the year is the
+usual case: the awards panel then opens it on the current year instead of on a
+lifetime total that means nothing for it.
+
+It is **not** a third date. *Valid from* and *Valid to* bound the award itself
+and the engine enforces them everywhere; this flag says the award has no end,
+only a year — so it sets the period the panel opens on and leaves the picker
+free to go back, which is the only way "what did I score last year" can be
+answered at all.
+
 ## How matching works
 
 An award scans a **QSO field** (state, QTH, address, notes, …) for a reference,

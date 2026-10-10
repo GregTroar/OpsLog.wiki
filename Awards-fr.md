@@ -18,6 +18,78 @@ et les contacts derrière une case — et se cumule avec le filtre
 contacté/confirmé, si bien que « contacté en CW mais pas confirmé en CW » est un
 seul clic. Les listes de références se trient par référence ou par description.
 
+## Une période : cette année, l'année dernière, ou deux dates
+
+À côté du filtre de mode, il y a une **période** : **Tout**, **Cette année**,
+**Année dernière**, ou **Période** avec deux dates à toi. Elle répond à la
+question qu'un total à vie ne peut pas traiter — *combien d'entités ai-je
+contactées, et confirmées, dans cette fenêtre* — et pour n'importe quel
+diplôme, pas seulement les annuels.
+
+Ce n'est pas un filtre sur les lignes. Le diplôme est **recalculé sur cette
+période** : les compteurs, la matrice des bandes, la liste des références, les
+pastilles par bande et les contacts derrière chaque case décrivent tous le même
+ensemble de contacts. Un compteur 2026 au-dessus d'une matrice couvrant vingt
+ans serait pire que pas de filtre du tout.
+
+Les dates sont **incluses aux deux bouts** et en **UTC** — le jour dont le QSO
+porte la date. Un contact à 23 h 30 locales le 31 décembre peut très bien être
+un contact du 1er janvier, et il est compté comme tel.
+
+Chaque case d'une période personnalisée peut rester vide : un *du* sans *au*,
+c'est « tout depuis la création du club ». Saisies à l'envers, elles sont
+échangées plutôt que de te rendre un diplôme vide.
+
+## Le CQ DX Marathon
+
+Le [CQ DX Marathon](https://dxmarathon.com/) court du **1er janvier 00:00 UTC
+au 31 décembre 23:59 UTC** et redémarre chaque année. Un point par **entité
+DXCC** contactée plus un point par **zone CQ**, chacune comptant une seule fois
+quelle que soit la bande et quel que soit le mode, et **aucune QSL n'est
+exigée**.
+
+**Ce n'est pas un diplôme à part ici, c'est une période.** Lis DXCC sur
+*Cette année* et c'est ton score d'entités ; lis WAZ sur *Cette année* et c'est
+ton score de zones ; le total est la somme des deux. Le diplôme porte une
+pastille **DX MARATHON** tant que la période est sur l'année en cours, pour
+qu'on voie à quelle question on répond.
+
+OpsLog a bien livré deux diplômes pour ça, DXMAR et DXMARZ. C'étaient DXCC et
+WAZ avec un drapeau, rien de plus ; ils ont disparu, et leurs lignes dans ta
+liste avec eux.
+
+### L'interrupteur
+
+**Réglages → Diplômes → DX Marathon.** Activé, c'est **toute l'application**
+qui juge « nouveau » sur l'année en cours :
+
+- la pastille d'entité et la matrice bande/mode dans la saisie — un pays au
+  journal depuis 2019 et plus contacté depuis apparaît comme un **nouveau** ;
+- les couleurs du cluster, selon la même règle ;
+- une pastille **MARATHON** dit pourquoi le verdict a changé.
+
+Désactivé par défaut, parce que pour tous les autres le DXCC est un compte à
+vie et l'a toujours été. Les décomptes par indicatif ne sont jamais fenêtrés :
+*je l'ai déjà travaillé* reste vrai quoi que tu chasses.
+
+> Les quatre classes du Marathon — Unlimited, Limited, Formula 100W, Formula
+> Unlimited — diffèrent par la puissance et les antennes, pas par ce qui
+> compte. OpsLog compte ; la classe dans laquelle tu t'inscris est ta
+> déclaration.
+
+### Un diplôme à toi qui redémarre chaque année
+
+N'importe quel diplôme que tu écris peut porter **Redémarre chaque 1er
+janvier**, dans l'éditeur, à côté de *Valide du* / *Valide au*. Un challenge de
+club compté sur l'année est le cas courant : le panneau l'ouvre alors sur
+l'année en cours plutôt que sur un total à vie qui ne veut rien dire pour lui.
+
+Ce n'est **pas** une troisième date. *Valide du* et *Valide au* bornent le
+diplôme lui-même et le moteur les applique partout ; cet indicateur dit que le
+diplôme n'a pas de fin, seulement une année — il pose donc la période
+d'ouverture et laisse le sélecteur libre de revenir en arrière, seule façon de
+pouvoir répondre à « qu'est-ce que j'ai fait l'an dernier ».
+
 ## Comment fonctionne la reconnaissance
 
 Un diplôme parcourt un **champ de QSO** (état, QTH, adresse, notes…) à la
