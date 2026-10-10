@@ -1,46 +1,101 @@
 # Installation
 
-> 🇬🇧 [Installation](Installation)
+> 🇬🇧 This page in English: **[Installation](Installation)**
 
-OpsLog est un seul exécutable Windows — pas d'installeur, aucun runtime à
-ajouter. Du Go pur et un WebView2 embarqué (présent d'origine sur Windows
-10/11).
+OpsLog tourne sur **Windows, Linux et macOS**, et sur chacun c'est une seule
+application autonome : pas d'installeur à dérouler, aucun runtime à ajouter,
+rien d'écrit en dehors de son propre dossier. Du Go pur, avec le moteur web du
+système pour l'interface.
 
-## Télécharger et lancer
+Choisis ta plateforme ci-dessous. Les différences entre les trois, en un
+tableau, sont sur **[Windows, Linux et macOS](Platforms-fr)**.
 
-1. Récupère le dernier `OpsLog.exe` sur la page **Releases** du projet.
-2. Mets-le dans son propre dossier (il créera un dossier `data/` à côté de lui).
-3. Double-clique pour lancer. Au premier démarrage tu choisis une **langue**
-   (anglais / français) et OpsLog crée sa base locale.
+## Windows
 
-> **Où sont mes données ?** Un dossier `data/` est créé à côté de l'exécutable :
-> il contient la configuration SQLite et le journal local, les modèles de QSL,
-> les enregistrements et les sauvegardes. Garde l'exe et `data/` ensemble, ou
-> sauvegarde `data/`. Voir [Réglages et données](Settings-and-Data-fr).
+1. Récupère le dernier **`OpsLog.exe`** sur la page **Releases** du projet.
+2. Mets-le dans son propre dossier — il créera un dossier `data/` à côté de lui.
+3. Double-clique pour lancer.
+
+C'est WebView2 qui dessine l'interface, et il est livré avec Windows 10 et 11.
+Sur une machine plus ancienne, installe le *WebView2 Evergreen Runtime* de
+Microsoft, gratuit.
+
+## Linux
+
+Le `.deb` sur Debian ou Ubuntu, le binaire simple ailleurs :
+
+```bash
+sudo apt install ./opslog_<version>_amd64.deb      # /usr/bin/opslog + entrée de menu
+
+chmod +x OpsLog-linux-amd64 && ./OpsLog-linux-amd64   # ou lance-le tel quel
+```
+
+Puis, une fois : mets-toi dans le groupe **`dialout`** pour qu'OpsLog puisse
+ouvrir le port série de la radio (`sudo usermod -aG dialout $USER`, puis
+déconnexion / reconnexion). PulseAudio ou PipeWire sert au keyer vocal, à
+l'enregistreur et au décodeur CW ; `tqsl` de ton gestionnaire de paquets sert
+aux envois LoTW.
+
+Plus de détails : **[Windows, Linux et macOS](Platforms-fr)**, et
+`BUILDING-LINUX.md` dans le dépôt pour compiler toi-même.
+
+## macOS
+
+Apple Silicon, depuis la **0.51.0**.
+
+1. Télécharge **`OpsLog-macos-arm64.zip`** et décompresse-le.
+2. Glisse **OpsLog.app** dans `/Applications`.
+3. **Clic droit puis Ouvrir** — pas un double-clic.
+
+La troisième étape, c'est Gatekeeper : l'application n'est pas signée par un
+développeur Apple enregistré, donc un simple double-clic ne propose que de la
+mettre à la corbeille. Clic droit → **Ouvrir** propose un bouton Ouvrir, une
+fois, et ne redemande plus rien.
+
+Réponds **oui** à la demande d'accès au micro la première fois que quelque chose
+enregistre — sur un Mac, une application qui enregistre sans l'autorisation est
+arrêtée net. Les ports série sont les entrées `/dev/cu.…`, jamais les jumelles
+`/dev/tty.…`.
+
+Plus de détails : **[Windows, Linux et macOS](Platforms-fr)**, et
+`BUILDING-MACOS.md` dans le dépôt.
+
+## Premier lancement
+
+Quelle que soit la plateforme : tu choisis une **langue** (anglais / français) et
+OpsLog crée sa base locale.
+
+> **Où sont mes données ?** Un dossier `data/` contient tout — la configuration
+> SQLite, le journal local, les modèles de QSL, les enregistrements, les
+> sauvegardes et le log de diagnostic. Sur Windows et Linux il est **à côté du
+> programme** (le dossier entier se recopie donc sur un autre disque ou un autre
+> PC) ; si cet endroit est en lecture seule, et toujours sur macOS, il va dans
+> la bibliothèque de l'utilisateur. Le chemin exact est écrit dans le log au
+> démarrage. Voir [Réglages et données](Settings-and-Data-fr) et
+> [Windows, Linux et macOS](Platforms-fr).
 
 ## Compiler depuis les sources (développeurs)
 
 OpsLog est construit avec **Wails v2.11**.
 
 ```bash
-# Dev — rechargement à chaud Vite ; méthodes Go accessibles sur http://localhost:34115
-wails dev
-
-# Build de production → build/bin/OpsLog.exe
-wails build
-
-# Régénérer les liaisons Go↔TS après avoir changé une méthode App exportée
-wails generate module
+wails dev               # rechargement à chaud ; méthodes Go sur http://localhost:34115
+wails build             # build de production → build/bin/
+wails generate module   # après avoir changé une méthode App exportée
 ```
 
-Prérequis : Go, Node.js et le CLI Wails (`~/go/bin/wails.exe`). Aucun CGO ni
-chaîne d'outils C n'est nécessaire.
+Prérequis : Go, Node.js et le CLI Wails. Le build Windows ne demande **ni CGO ni
+chaîne d'outils C** et se compile depuis Linux. Les builds **Linux et macOS** se
+lient au moteur web du système : chacun doit donc être compilé sur sa propre
+plateforme — `BUILDING-LINUX.md` et `BUILDING-MACOS.md` donnent les listes de
+dépendances.
 
 ## Liste de contrôle du premier lancement
 
 - **Réglages → Général** — langue, thème et les volets de la vue principale.
 - **Réglages → Station** — ton indicatif, ton locator, ton nom (utilisés pour
-  les recherches, les diplômes, les cartes QSL et la carte).
+  les recherches, les diplômes, les cartes QSL, la carte et les graphes de
+  propagation).
 - **Réglages → CAT** — connecter ta radio ([Pilotage CAT](CAT-Control-fr)).
 - **Réglages → Recherche** — identifiants QRZ.com / HamQTH pour la recherche
   d'indicatif.

@@ -1,5 +1,7 @@
 # Contest Logging
 
+> 🇫🇷 Cette page en français : **[Contest](Contest-Logging-fr)**
+
 **Contest tab.** Pick a contest and an exchange, and OpsLog handles the rest.
 
 ## Setup

@@ -1,5 +1,7 @@
 # Audio and Keyers
 
+> 🇫🇷 Cette page en français : **[Audio et manipulateurs](Audio-and-Keyers-fr)**
+
 ## CW keyer
 
 A CW keyer with **macros** on F-keys (F1–F9; empty slots are hidden). The keyer
@@ -132,6 +134,27 @@ cable** goes in between:
    the shared CAT link ([[CAT Control]]).
 4. For receive, point **WSJT-X's input** at a *second* cable and set
    **Listening** to it.
+
+## On Linux and macOS
+
+Every keyer engine and every audio feature on this page works on all three
+platforms — the WinKeyer, serial DTR/RTS keying, the rig keyers, the voice
+keyer, the QSO recorder, the CW decoder and the RX monitor. Two things read
+differently:
+
+- **The sound card** is WASAPI on Windows, **CoreAudio** on macOS and
+  **PulseAudio / PipeWire** on Linux. The device list is the system's own, and
+  the fixed 16 kHz mono format is the same everywhere. On Linux, without a sound
+  server running, the three audio features say they cannot reach it and
+  everything else works normally.
+- **"COM port"** means `/dev/ttyUSB0` or `/dev/ttyACM0` on Linux and
+  `/dev/cu.usbserial-…` on a Mac. On macOS, pick the **`cu.`** entry, never the
+  `tty.` twin. On Linux, be in the `dialout` group or every port says
+  *permission denied*.
+
+The first time anything records on a **Mac**, macOS asks for the microphone;
+answer yes, or find the switch later in System Settings → Privacy & Security →
+Microphone. See [[Platforms]].
 
 ## Rotor presets and the compact widget
 

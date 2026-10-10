@@ -1,5 +1,7 @@
 # Maps and Antennas
 
+> 🇫🇷 Cette page en français : **[Cartes et antennes](Maps-and-Antennas-fr)**
+
 ## Main view
 
 The Main view is a **configurable grid of panes** — up to **2 rows by 5

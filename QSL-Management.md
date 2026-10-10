@@ -1,5 +1,7 @@
 # QSL Management
 
+> 🇫🇷 Cette page en français : **[Gestion des QSL](QSL-Management-fr)**
+
 **Tools → QSL Manager.** Upload and download confirmations for the online QSL
 services, and manage paper QSL.
 

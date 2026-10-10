@@ -1,5 +1,7 @@
 # Amplifiers and Switches
 
+> 🇫🇷 Cette page en français : **[Amplis et commutateurs](Amplifiers-and-Switches-fr)**
+
 ## Amplifiers
 
 Settings → **Amplifier** is a **list**: configure several amps (e.g. two SPEs

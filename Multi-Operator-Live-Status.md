@@ -1,5 +1,7 @@
 # Multi-Operator Live Status
 
+> 🇫🇷 Cette page en français : **[Multi-opérateur en direct](Multi-Operator-Live-Status-fr)**
+
 For a **multi-op special-event call** on a shared MySQL logbook (e.g. TM74TFR),
 OpsLog can publish who is on the air, on which band/mode/frequency, as a live
 page you embed on the station's **QRZ.com** bio.

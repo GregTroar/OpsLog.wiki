@@ -1,5 +1,7 @@
 # Remote Icom over the Internet
 
+> 🇫🇷 Cette page en français : **[Icom distant par internet](Remote-Icom-over-the-Internet-fr)**
+
 OpsLog speaks the Icom radio's **built-in network protocol** directly, so it
 **replaces both the Icom Remote Utility and RS-BA1**. Radios with a LAN server —
 **IC-7610, IC-9700, IC-705, IC-7760, IC-905** — can be operated over the

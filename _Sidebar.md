@@ -5,12 +5,14 @@
 **Start here**
 - [[Home]]
 - [[Installation]]
+- [[Platforms]]
 - [[Getting Started]]
 
 **Logging**
 - [[Logging Basics]]
 - [[Recent QSOs and Filters]]
 - [[Import and Export ADIF]]
+- [[Statistics]]
 - [[Profiles and Databases]]
 
 **Radio control (CAT)**
@@ -25,6 +27,7 @@
 **Operating**
 - [[DX Cluster and Spots]]
 - [[Maps and Antennas]]
+- [[Voacap Prediction]]
 - [[Propagation MUF Map]]
 - [[Satellites]]
 - [[Amplifiers and Switches]]
@@ -52,12 +55,14 @@
 **Commencer ici**
 - [Accueil](Home-fr)
 - [Installation](Installation-fr)
+- [Windows, Linux et macOS](Platforms-fr)
 - [Prise en main](Getting-Started-fr)
 
 **Journal**
 - [Bases du log](Logging-Basics-fr)
 - [QSO récents et filtres](Recent-QSOs-and-Filters-fr)
 - [Import et export ADIF](Import-and-Export-ADIF-fr)
+- [Statistiques](Statistics-fr)
 - [Profils et bases de données](Profiles-and-Databases-fr)
 
 **Pilotage radio (CAT)**
@@ -72,6 +77,7 @@
 **Trafic**
 - [Cluster DX et spots](DX-Cluster-and-Spots-fr)
 - [Cartes et antennes](Maps-and-Antennas-fr)
+- [Prédiction Voacap](Voacap-Prediction-fr)
 - [Propagation (carte MUF)](Propagation-MUF-Map-fr)
 - [Satellites](Satellites-fr)
 - [Amplis et commutateurs](Amplifiers-and-Switches-fr)

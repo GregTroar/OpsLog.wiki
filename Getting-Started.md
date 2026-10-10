@@ -1,5 +1,7 @@
 # Getting Started
 
+> 🇫🇷 Cette page en français : **[Prise en main](Getting-Started-fr)**
+
 This walks you from a fresh install to your first logged QSO.
 
 ## 1. Set your station

@@ -1,5 +1,7 @@
 # Profiles and Databases
 
+> 🇫🇷 Cette page en français : **[Profils et bases de données](Profiles-and-Databases-fr)**
+
 ## Profiles
 
 Every setting in OpsLog is **per-profile**: station identity, CAT, lookup, QSL
@@ -41,10 +43,27 @@ credentials in the profile's database settings.
 - The database and tables are converted to **utf8mb4** on connect, so Cyrillic
   or Polish characters from a QRZ lookup store correctly even when the hosting
   panel created the database as latin1.
-- An FT8/MSHV QSO that cannot reach a laggy shared database is **parked and
-  re-logged automatically** once it recovers — no lost QSOs.
 - Switching to a profile whose MySQL is unreachable shows a clear warning
   instead of silently staying on the previous logbook.
+
+### When the shared database goes away
+
+A remote MySQL can disappear mid-session — the NAS reboots, the line drops, the
+host throttles. **No QSO is lost, and nothing has to be retyped.**
+
+A contact that cannot reach the database is written to a local emergency file
+instead, and the entry strip says so: *database unreachable — QSO saved
+locally*. A small box shows how many are waiting, with **Retry now** if you do
+not want to wait. It covers a QSO typed by hand and one arriving over UDP from
+WSJT-X, JTDX or MSHV alike.
+
+When the database answers again, the waiting contacts are **replayed
+automatically**, and the replay is safe to run twice: a QSO already in the
+logbook is not duplicated. The box empties and says how many were added.
+
+This is a safety net for an outage, not a synchronisation layer: two stations
+logging offline into the same shared database each keep their own queue, and
+both arrive when it comes back.
 
 This is also what powers [[Multi-Operator Live Status]].
 

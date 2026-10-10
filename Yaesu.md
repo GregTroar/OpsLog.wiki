@@ -1,5 +1,7 @@
 # Yaesu (native CAT)
 
+> 🇫🇷 Cette page en français : **[Yaesu (CAT natif)](Yaesu-fr)**
+
 A native backend talks to an **FTDX10 / FTDX101** (and close relatives) directly
 over the rig's USB/serial port — no OmniRig. Pick **Yaesu (USB)** in
 Settings → CAT: COM port + baud (FTDX10/101 default 38400).

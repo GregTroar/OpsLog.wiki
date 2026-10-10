@@ -1,5 +1,7 @@
 # Awards
 
+> 🇫🇷 Cette page en français : **[Diplômes](Awards-fr)**
+
 OpsLog has a flexible awards engine. Award **definitions** and reference lists are
 shared **globally** across profiles.
 

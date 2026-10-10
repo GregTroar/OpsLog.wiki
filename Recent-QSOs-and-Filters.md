@@ -1,5 +1,7 @@
 # Recent QSOs and Filters
 
+> 🇫🇷 Cette page en français : **[QSO récents et filtres](Recent-QSOs-and-Filters-fr)**
+
 ## The Recent QSOs grid
 
 The main log table. Double-click a row to edit; **right-click** for everything

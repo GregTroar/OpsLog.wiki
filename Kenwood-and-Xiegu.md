@@ -1,5 +1,7 @@
 # Kenwood and Xiegu (native CAT)
 
+> 🇫🇷 Cette page en français : **[Kenwood et Xiegu (CAT natif)](Kenwood-and-Xiegu-fr)**
+
 ## Kenwood (USB, network)
 
 A native backend talks straight to a **TS-590 / TS-890 / TS-990 / TS-2000**

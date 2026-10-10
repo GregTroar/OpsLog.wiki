@@ -1,5 +1,7 @@
 # Satellites
 
+> 🇫🇷 Cette page en français : **[Satellites](Satellites-fr)**
+
 OpsLog predicts passes, points an az/el mast at them, and corrects both sides of
 the link for Doppler while you work the bird.
 

@@ -2,21 +2,31 @@
 
 > 🇬🇧 [CAT Control](CAT-Control)
 
-OpsLog a **huit backends CAT** (Réglages → CAT). Chacun se reconnecte tout seul
+OpsLog a **douze backends CAT** (Réglages → CAT). Chacun se reconnecte tout seul
 et se connecte *sans bloquer*, donc une radio éteinte ne fige jamais
 l'application. Les backends sont nommés d'après **la façon dont on atteint la
 radio** :
 
 | Backend | Pour quoi |
 |---------|-----------|
-| **OmniRig** | Toute radio gérée par OmniRig (Rig 1 / Rig 2, échange à chaud). |
-| **FlexRadio (API)** | FlexRadio 6000/8000 par l'API TCP. → [FlexRadio](FlexRadio-fr) |
-| **Yaesu (USB)** | Famille FTDX10 / FTDX101, série direct — sans OmniRig. → [Yaesu](Yaesu-fr) |
-| **Kenwood (USB, réseau)** | TS-590 / TS-890 / TS-990 / TS-2000 (les Elecraft K3/K4 parlent le même dialecte), en série ou par un pont série `hôte:port`. → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
+| **OmniRig** | Toute radio gérée par OmniRig (Rig 1 / Rig 2, échange à chaud). **Windows seulement** → [Windows, Linux et macOS](Platforms-fr) |
+| **FLRig (toute radio)** | Le programme de pilotage de W1HKJ en XML-RPC — le recours pour une radio sans backend natif, et le bon choix sur une station qui le fait déjà tourner pour fldigi. |
+| **FlexRadio (API)** | FlexRadio 6000/8000 par l'API TCP, sur le LAN ou via **SmartLink**. → [FlexRadio](FlexRadio-fr) |
+| **Yaesu (USB)** | Les jeux ASCII modernes : FTDX10 / FTDX101 / FT-991 / FT-710 et apparentées, série direct — sans OmniRig. → [Yaesu](Yaesu-fr) |
+| **Yaesu FT-817/857/897** | Le CAT binaire cinq octets, FT-100 et les deux FT-847 compris. Un autre protocole, donc un autre backend. → [Yaesu](Yaesu-fr) |
+| **Yaesu famille FT-1000** | FT-1000, FT-1000D, FT-1000MP et Mark-V — les mêmes trames de cinq octets, encore un autre jeu de commandes. Choisis le bon modèle : le MP lit son VFO par pas de 1,6 Hz et le D par pas de 10 Hz. → [Yaesu](Yaesu-fr) |
+| **Kenwood (USB, réseau)** | TS-590 / TS-890 / TS-990 / TS-2000, en série ou par un pont série `hôte:port`. → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
+| **Elecraft (K3 / K4)** | Le même transport que Kenwood avec les spécificités Elecraft activées (DATA A, les mètres propres au K4 et son second réducteur de bruit). → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
 | **Xiegu (USB)** | G90 / X6100 / X6200 / X5105 — du CI-V avec leur jeu de commandes réduit. → [Kenwood et Xiegu](Kenwood-and-Xiegu-fr) |
 | **Icom (CI-V USB)** | N'importe quel Icom en USB. → [Icom](Icom-fr) |
 | **Icom (CI-V réseau)** | Le serveur LAN/internet intégré d'un Icom, en remplacement de RS-BA1. → [Icom distant par internet](Remote-Icom-over-the-Internet-fr) |
 | **TCI** | SunSDR / ExpertSDR2 et tout serveur TCI (WebSocket). |
+| **Station distante (OpsLog)** | La radio est sur un autre OpsLog, n'importe où sur internet — CAT et audio par une seule liaison chiffrée. → [Station distante](Remote-Station-fr) |
+
+Tous fonctionnent sur Windows, Linux et macOS **sauf OmniRig**, qui est de
+l'automation COM Windows. Les ports série s'appellent `COM3` sur Windows,
+`/dev/ttyUSB0` sur Linux et `/dev/cu.usbserial-…` sur un Mac ; OpsLog liste ce
+qu'il trouve.
 
 Une fois connecté, fréquence / bande / mode suivent la radio, cliquer un spot du
 cluster accorde la radio, et (sur Flex) les spots du cluster peuvent être

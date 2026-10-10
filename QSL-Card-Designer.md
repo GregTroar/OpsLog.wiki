@@ -1,5 +1,7 @@
 # QSL Card Designer
 
+> 🇫🇷 Cette page en français : **[Créateur de cartes QSL](QSL-Card-Designer-fr)**
+
 **Tools → QSL Card Designer…** turns a few photos into a polished eQSL card.
 
 ## Design flow

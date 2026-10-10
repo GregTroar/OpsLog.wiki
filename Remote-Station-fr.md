@@ -304,6 +304,43 @@ environ.
 
 ---
 
+## Les rotors et les amplis de la station
+
+La radio n'est pas la seule chose dans le shack. Depuis le poste d'exploitation
+tu peux aussi tourner les **antennes** de la station et piloter ses **amplis** —
+la même boussole et le même widget d'ampli qu'à la maison, les commandes partant
+dans la liaison au lieu d'un port local.
+
+Tu obtiens ce que la station a, et c'est **répliqué, pas réinventé** : deux
+pylônes te donnent le sélecteur Rotor 1 / Rotor 2, plusieurs amplis te donnent
+la même liste, et chaque commande atteint l'appareil configuré à la station.
+
+### La station autorise chaque famille, et rien n'est supposé
+
+**Réglages → CAT**, sous le secret partagé : deux cases, **toutes deux
+décochées jusqu'à ce que le propriétaire de la station les coche.** Tourner
+l'antenne de quelqu'un d'autre, ou mettre son ampli sur l'air, s'autorise et ne
+se suppose pas — un poste qui demande sans l'autorisation reçoit un refus qui
+nomme ce qui est refusé, plutôt qu'un silence.
+
+Les deux sont séparées exprès : un opérateur peut être tout à fait bienvenu pour
+tourner la beam et pas pour toucher au PA.
+
+### Si la liaison meurt en pleine rotation
+
+Une rotation lancée depuis le poste **s'arrête d'elle-même** quand la liaison se
+taît — c'est l'homme mort, pour qu'une antenne ne soit jamais laissée à tourner
+vers ses butées sans personne pour regarder.
+
+Une rotation lancée par l'opérateur **de la station** n'est pas touchée : elle
+est à lui, il est dans la pièce, et arrêter son pylône parce que l'internet d'un
+opérateur distant a hoqueté serait la mauvaise sorte de sécurité.
+
+Rien de tout cela ne met un émetteur en l'air. OPERATE ne donne pas d'excitation
+à l'ampli, et POWER est un relais secteur.
+
+---
+
 ## Ce que le panneau de liaison t'apprend
 
 Il est sous les réglages aux deux bouts, et il répond aux questions qui comptent

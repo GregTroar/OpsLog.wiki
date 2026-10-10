@@ -1,5 +1,7 @@
 # Import and Export ADIF
 
+> 🇫🇷 Cette page en français : **[Import et export ADIF](Import-and-Export-ADIF-fr)**
+
 OpsLog is **ADIF 3.1.7 compliant**: a full field dictionary, 30 promoted columns,
 a generic "extra fields" editor for anything not promoted, and standard/all
 export modes.

@@ -53,6 +53,10 @@ donc rien n'en est affirmé.
 
 ## Voir aussi
 
+- [Prédiction Voacap](Voacap-Prediction-fr) — l'autre moitié de la question. La
+  carte répond *où la bande est ouverte* ; le graphe Voacap prend UN trajet et
+  une station — ta puissance, tes antennes, ton bruit — et donne la bande
+  contre l'heure, avec un SNR et un S-mètre.
 - [Cartes et antennes](Maps-and-Antennas-fr) — la carte grand-cercle et le lobe
   d'antenne.
 - [Cluster DX et spots](DX-Cluster-and-Spots-fr) — les ouvertures de bande

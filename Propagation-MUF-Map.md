@@ -1,5 +1,7 @@
 # Propagation (MUF map)
 
+> 🇫🇷 Cette page en français : **[Propagation (carte MUF)](Propagation-MUF-Map-fr)**
+
 A world map of the **MUF** — the maximum usable frequency — built from the
 ionosonde network, with a verdict per band on the path between you and any point
 you click.
@@ -49,6 +51,10 @@ of that is modelled here, so nothing is claimed about it.
 
 ## See also
 
+- [[Voacap Prediction]] — the other half of the question. The map answers
+  *where is the band open*; the Voacap chart takes ONE path and one station —
+  your power, your antennas, your noise — and gives a band against the hour,
+  with an SNR and an S-meter.
 - [[Maps and Antennas]] — the great-circle map and the beam lobe.
 - [[DX Cluster and Spots]] — band openings detected from real reports rather
   than predicted.

@@ -50,10 +50,27 @@ de données du profil.
   les caractères cyrilliques ou polonais venus d'une recherche QRZ soient
   stockés correctement, même si le panneau d'hébergement a créé la base en
   latin1.
-- Un QSO FT8/MSHV qui n'arrive pas à joindre une base partagée lente est **mis
-  de côté et réenregistré automatiquement** au rétablissement — aucun QSO perdu.
 - Basculer sur un profil dont le MySQL est injoignable affiche un avertissement
   clair au lieu de rester silencieusement sur le journal précédent.
+
+### Quand la base partagée disparaît
+
+Un MySQL distant peut disparaître en pleine session — le NAS redémarre, la ligne
+tombe, l'hébergeur bride. **Aucun QSO n'est perdu, et rien n'est à ressaisir.**
+
+Un contact qui n'atteint pas la base est écrit dans un fichier de secours local,
+et le bandeau de saisie le dit : *base injoignable — QSO enregistré en local*.
+Une petite boîte indique combien attendent, avec **Réessayer maintenant** si tu
+ne veux pas attendre. Cela couvre aussi bien un QSO saisi à la main qu'un QSO
+arrivé en UDP depuis WSJT-X, JTDX ou MSHV.
+
+Quand la base répond de nouveau, les contacts en attente sont **rejoués
+automatiquement**, et le rejeu se relance sans danger : un QSO déjà présent dans
+le journal n'est pas dupliqué. La boîte se vide et annonce combien ont été ajoutés.
+
+C'est un filet de sécurité pour une coupure, pas une couche de synchronisation :
+deux stations qui journalisent hors ligne vers la même base gardent chacune sa
+file, et les deux arrivent au retour.
 
 C'est aussi ce qui alimente le
 [multi-opérateur en direct](Multi-Operator-Live-Status-fr).

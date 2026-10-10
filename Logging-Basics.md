@@ -1,5 +1,7 @@
 # Logging Basics
 
+> 🇫🇷 Cette page en français : **[Bases du log](Logging-Basics-fr)**
+
 ## The entry strip
 
 The entry strip logs a QSO from any `<input>` inside it — press **Enter** to

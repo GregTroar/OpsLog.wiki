@@ -1,8 +1,10 @@
 # Settings and Data
 
+> 🇫🇷 Cette page en français : **[Réglages et données](Settings-and-Data-fr)**
+
 ## Where everything lives
 
-A `data/` folder is created **next to `OpsLog.exe`**:
+A `data/` folder holds everything OpsLog writes:
 
 - **Settings database** (SQLite): settings, profiles, rigs/antennas, cluster
   nodes, lookup cache, award lists, QSL templates. Always local.
@@ -15,6 +17,23 @@ A `data/` folder is created **next to `OpsLog.exe`**:
 Paths are stored **relative to the folder**, so the whole OpsLog directory can
 move to another drive or PC. Back up your setup by copying `data/`. See
 [[Profiles and Databases]] for local-vs-MySQL logbooks.
+
+### Where that folder is
+
+| | |
+|---|---|
+| **Windows** | beside `OpsLog.exe`; if that folder is read-only, `%LOCALAPPDATA%\OpsLog` |
+| **Linux** | beside the binary; if that folder is read-only (a `.deb` installs into `/usr/bin`), `~/.local/share/OpsLog/data` |
+| **macOS** | always `~/Library/Application Support/OpsLog/data` |
+
+Beside the program is the **portable** layout, and it is the one to prefer: the
+folder travels with the logbook. It is skipped when the place cannot be written
+to, and on macOS it is never used at all, because "beside the binary" there means
+*inside the application bundle*, which a rebuild or a drag into Applications
+would take away with it.
+
+**The exact path is printed in the log at startup**, which is the answer to
+"where is my data" on any machine. See [[Platforms]].
 
 ## Settings map
 

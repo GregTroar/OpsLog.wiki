@@ -1,19 +1,30 @@
 # CAT Control
 
-OpsLog has **eight CAT backends** (Settings → CAT). Each auto-reconnects and
+> 🇫🇷 Cette page en français : **[Pilotage CAT](CAT-Control-fr)**
+
+OpsLog has **twelve CAT backends** (Settings → CAT). Each auto-reconnects and
 connects *non-blocking*, so a powered-off radio never freezes the app. Backends
 are named by **how the radio is reached**:
 
 | Backend | Use it for |
 |---------|-----------|
-| **OmniRig** | Any OmniRig-supported rig (Rig 1 / Rig 2, hot-swap). |
-| **FlexRadio (API)** | FlexRadio 6000/8000 over the TCP API. → [[FlexRadio]] |
-| **Yaesu (USB)** | FTDX10 / FTDX101 family, direct serial — no OmniRig. → [[Yaesu]] |
-| **Kenwood (USB, network)** | TS-590 / TS-890 / TS-990 / TS-2000 (Elecraft K3/K4 speak the same dialect), serial or a `host:port` serial bridge. → [[Kenwood and Xiegu]] |
+| **OmniRig** | Any OmniRig-supported rig (Rig 1 / Rig 2, hot-swap). **Windows only** → [[Platforms]] |
+| **FLRig (any rig)** | W1HKJ's rig-control program over XML-RPC — the fallback for a radio with no native backend, and the right choice on a station already running it for fldigi. |
+| **FlexRadio (API)** | FlexRadio 6000/8000 over the TCP API, on the LAN or through **SmartLink**. → [[FlexRadio]] |
+| **Yaesu (USB)** | The modern ASCII sets: FTDX10 / FTDX101 / FT-991 / FT-710 and relatives, direct serial — no OmniRig. → [[Yaesu]] |
+| **Yaesu FT-817/857/897** | The five-byte binary CAT, FT-100 and the two FT-847s included. A separate protocol, hence a separate backend. → [[Yaesu]] |
+| **Yaesu FT-1000 family** | FT-1000, FT-1000D, FT-1000MP and Mark-V — the same five-byte frame, a different command set again. Pick the right model: the MP reads its VFO in 1.6 Hz steps and the D in 10 Hz. → [[Yaesu]] |
+| **Kenwood (USB, network)** | TS-590 / TS-890 / TS-990 / TS-2000, serial or a `host:port` serial bridge. → [[Kenwood and Xiegu]] |
+| **Elecraft (K3 / K4)** | The same transport as Kenwood with the Elecraft specifics turned on (DATA A, the K4's own meters and its second noise reducer). → [[Kenwood and Xiegu]] |
 | **Xiegu (USB)** | G90 / X6100 / X6200 / X5105 — CI-V with their reduced command set. → [[Kenwood and Xiegu]] |
 | **Icom (CI-V USB)** | Any Icom over USB. → [[Icom]] |
 | **Icom (CI-V network)** | An Icom's built-in LAN/internet server, replacing RS-BA1. → [[Remote Icom over the Internet]] |
 | **TCI** | SunSDR / ExpertSDR2 and any TCI (WebSocket) server. |
+| **Remote station (OpsLog)** | The radio is on another OpsLog, anywhere on the internet — CAT and audio over one encrypted link. → [[Remote Station]] |
+
+All of them work on Windows, Linux and macOS **except OmniRig**, which is
+Windows COM automation. Serial ports are `COM3` on Windows, `/dev/ttyUSB0` on
+Linux and `/dev/cu.usbserial-…` on a Mac; OpsLog lists what is there.
 
 Once connected, frequency / band / mode follow the radio, clicking a cluster
 spot tunes the rig, and (for Flex) cluster spots can be pushed to the panadapter.

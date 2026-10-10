@@ -1,5 +1,7 @@
 # Digital modes: WSJT-X, GridTracker and OpsLog together
 
+> 🇫🇷 Cette page en français : **[Modes numériques : WSJT-X, GridTracker et OpsLog ensemble](Digital-Modes-and-GridTracker-fr)**
+
 Running **WSJT-X** (or JTDX or MSHV) with **GridTracker** *and* OpsLog at the
 same time is the normal digital station, and it is the setup that most often
 half-works: the decodes arrive one day and not the next, with nothing changed.

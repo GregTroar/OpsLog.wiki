@@ -1,5 +1,7 @@
 # Net Control
 
+> 🇫🇷 Cette page en français : **[Net Control](Net-Control-fr)**
+
 **Directed-net logging** (Tools → Net) — run a directed net or round-table and
 log the whole thing at once, Log4OM-style.
 

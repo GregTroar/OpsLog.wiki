@@ -1,5 +1,7 @@
 # DX Cluster and Spots
 
+> 🇫🇷 Cette page en français : **[Cluster DX et spots](DX-Cluster-and-Spots-fr)**
+
 ## Servers
 
 Add multiple cluster servers (Settings). They auto-reconnect; one is the

@@ -1,5 +1,7 @@
 # Icom
 
+> 🇫🇷 Cette page en français : **[Icom](Icom-fr)**
+
 When the CAT backend is **Icom CI-V** (USB or network), OpsLog shows a full
 RS-BA1-style console — the same panel whether you're on USB or remote.
 

@@ -83,6 +83,47 @@ Un `Connection refused` depuis la page PHP est presque toujours un MySQL en
   (Réglages → Audio) et vérifie le réglage d'entrée arrière de la radio
   (FTDX10 : SSB MOD SOURCE = REAR).
 
+## Sur un Mac
+
+- **« OpsLog ne peut pas être ouvert car le développeur ne peut pas être
+  vérifié. »** L'application n'est pas signée par un développeur Apple
+  enregistré. **Clic droit puis Ouvrir** — cette fenêtre-là a un bouton Ouvrir,
+  celle du double-clic non. Une fois accepté, il ne redemande plus rien. Ou
+  `xattr -dr com.apple.quarantine /Applications/OpsLog.app`.
+- **La radio est dans la liste mais ne répond jamais.** Tu as pris l'entrée
+  `/dev/tty.…`. Prends celle en **`/dev/cu.…`** du même nom : un périphérique
+  `tty.` attend la porteuse à l'ouverture, ce qui ressemble exactement à une
+  radio muette.
+- **Le port n'apparaît pas du tout.** La plupart des puces USB-série n'ont
+  besoin d'aucun pilote, mais le Silicon Labs CP210x — celui de plusieurs câbles
+  Yaesu et Icom — en demande encore parfois un : installe le pilote VCP de
+  Silicon Labs.
+- **Rien ne s'enregistre et aucune fenêtre n'est apparue.** **Réglages Système →
+  Confidentialité et sécurité → Microphone**, et autorise OpsLog. macOS ne
+  refuse pas un enregistrement non autorisé, il arrête l'application.
+- **Où sont mes données ?** Dans `~/Library/Application Support/OpsLog/data`,
+  toujours, et le chemin est dans le log au démarrage. Le dossier est masqué
+  dans le Finder : **Aller → Aller au dossier** et colle le chemin.
+- **OmniRig n'est pas dans la liste des backends.** C'est de l'automation COM
+  Windows, il n'existe pas ici. Prends un backend natif, ou FLRig. Voir
+  [Windows, Linux et macOS](Platforms-fr).
+
+## Sur Linux
+
+- **`permission denied` sur le port série**, alors que la même radio marche dans
+  WSJT-X. Tu n'es pas dans le groupe `dialout` :
+  `sudo usermod -aG dialout $USER`, puis déconnexion / reconnexion. C'est, et de
+  loin, le premier problème sous Linux.
+- **« Impossible de joindre le serveur de son »** depuis le keyer vocal,
+  l'enregistreur ou le décodeur CW. Il faut PulseAudio ou PipeWire —
+  `pipewire-pulse` répond au même protocole. Tout le reste marche sans.
+- **Le `.deb` s'installe mais les données ne sont pas à côté du binaire.**
+  `/usr/bin` ne t'est pas accessible en écriture : OpsLog utilise donc
+  `~/.local/share/OpsLog/data` et l'écrit dans
+  `~/.cache/OpsLog/startup.log`.
+- **Les envois LoTW ne font rien.** Installe `tqsl` depuis ton gestionnaire de
+  paquets ; OpsLog le trouve dans le `PATH`.
+
 ## Toujours bloqué ?
 
 Ouvre un ticket (ou *Envoyer le journal à F4BPO*) avec : ce que tu as fait, ce

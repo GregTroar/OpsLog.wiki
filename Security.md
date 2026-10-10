@@ -1,5 +1,7 @@
 # Security
 
+> 🇫🇷 Cette page en français : **[Sécurité](Security-fr)**
+
 ## Secret vault
 
 Opt-in **passphrase encryption** of the stored passwords (QRZ, cluster, eQSL,

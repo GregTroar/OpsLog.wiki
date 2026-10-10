@@ -1,5 +1,7 @@
 # Remote Station — operating your radio from anywhere
 
+> 🇫🇷 Cette page en français : **[Station distante — opérer ta radio depuis n'importe où](Remote-Station-fr)**
+
 > **BETA.** This is new and has not yet been used on the air by anybody. It
 > keys a transmitter over the internet, so read the [safety
 > section](#safety-what-happens-when-things-go-wrong) before you leave the
@@ -285,6 +287,43 @@ value for a tenth of a second and sends that one, so the radio does not work
 through a queue behind your hand and land where you were a second ago. The
 control shows where you put it straight away; if the radio refuses the value it
 drops back within a second or so.
+
+---
+
+## The station's rotators and amplifiers
+
+The radio is not the only thing in the shack. From the operating position you
+can also turn the station's **antennas** and drive its **amplifiers** — the same
+compass and the same amplifier widget as at home, with the commands going down
+the link instead of to a local port.
+
+Whatever the station has is what you get, and it is **replicated, not
+reinvented**: two masts give you the Rotor 1 / Rotor 2 toggle, several
+amplifiers give you the same list, and each command reaches the device
+configured at the station.
+
+### The station grants each family, and nothing is assumed
+
+**Settings → CAT**, under the shared secret: two boxes, **both off until the
+station's owner ticks them.** Turning somebody else's antenna, or putting their
+amplifier on the air, is granted and not assumed — a position that asks without
+permission gets a refusal that names what was refused, rather than a silence.
+
+The two are separate on purpose: an operator may be perfectly welcome to turn
+the beam and not to touch the PA.
+
+### If the link dies mid-rotation
+
+A rotation started from the position **stops by itself** when the link goes
+quiet — the dead-man switch, so an antenna is never left turning towards its
+stops with nobody watching.
+
+A rotation the station's **own** operator started is left alone: it is theirs,
+they are in the room, and stopping their mast because a remote operator's
+internet hiccuped would be the wrong kind of safe.
+
+Nothing here keys a transmitter. OPERATE does not give the amplifier drive, and
+POWER is a mains relay.
 
 ---
 

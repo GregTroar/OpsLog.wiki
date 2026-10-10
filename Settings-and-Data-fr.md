@@ -4,7 +4,7 @@
 
 ## Où vit quoi
 
-Un dossier `data/` est créé **à côté de `OpsLog.exe`** :
+Un dossier `data/` contient tout ce qu'écrit OpsLog :
 
 - **Base de réglages** (SQLite) : réglages, profils, radios et antennes, nœuds
   cluster, cache de recherche, listes de diplômes, modèles de QSL. Toujours
@@ -21,6 +21,24 @@ répertoire OpsLog peut aller sur un autre disque ou un autre PC. Sauvegarde ta
 configuration en copiant `data/`. Voir
 [Profils et bases de données](Profiles-and-Databases-fr) pour le journal local
 ou MySQL.
+
+### Où se trouve ce dossier
+
+| | |
+|---|---|
+| **Windows** | à côté de `OpsLog.exe` ; si ce dossier est en lecture seule, `%LOCALAPPDATA%\OpsLog` |
+| **Linux** | à côté du binaire ; si ce dossier est en lecture seule (un `.deb` installe dans `/usr/bin`), `~/.local/share/OpsLog/data` |
+| **macOS** | toujours `~/Library/Application Support/OpsLog/data` |
+
+À côté du programme, c'est la disposition **portable**, et c'est celle à
+préférer : le dossier voyage avec le journal. Elle est écartée quand l'endroit
+n'est pas accessible en écriture, et sur macOS elle ne sert jamais, parce que
+« à côté du binaire » y veut dire *dans le bundle de l'application*, qu'une
+recompilation ou un glisser vers Applications emporterait avec lui.
+
+**Le chemin exact est écrit dans le log au démarrage** : c'est la réponse à
+« où sont mes données » sur n'importe quelle machine. Voir
+[Windows, Linux et macOS](Platforms-fr).
 
 ## Carte des réglages
 

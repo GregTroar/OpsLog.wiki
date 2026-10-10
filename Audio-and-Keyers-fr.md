@@ -151,6 +151,29 @@ d'un, donc un **câble audio virtuel** s'intercale :
 4. Pour la réception, pointe l'**entrée de WSJT-X** sur un *second* câble et mets
    **Écoute** dessus.
 
+## Sur Linux et macOS
+
+Tous les moteurs de manipulation et toutes les fonctions audio de cette page
+marchent sur les trois plateformes — le WinKeyer, la manipulation par lignes
+série DTR/RTS, les manipulateurs internes des radios, le keyer vocal,
+l'enregistreur de QSO, le décodeur CW et l'écoute de la radio. Deux choses se
+lisent autrement :
+
+- **La carte son**, c'est WASAPI sur Windows, **CoreAudio** sur macOS et
+  **PulseAudio / PipeWire** sur Linux. La liste des périphériques est celle du
+  système, et le format fixe 16 kHz mono est le même partout. Sur Linux, sans
+  serveur de son en route, les trois fonctions audio disent qu'elles ne le
+  joignent pas et tout le reste marche normalement.
+- **« Port COM »** veut dire `/dev/ttyUSB0` ou `/dev/ttyACM0` sur Linux et
+  `/dev/cu.usbserial-…` sur un Mac. Sur macOS, prends l'entrée **`cu.`**, jamais
+  la jumelle `tty.`. Sur Linux, il faut être dans le groupe `dialout` ou chaque
+  port répond *permission denied*.
+
+La première fois que quelque chose enregistre sur un **Mac**, macOS demande
+l'accès au micro ; réponds oui, ou retrouve l'interrupteur plus tard dans
+Réglages Système → Confidentialité et sécurité → Microphone. Voir
+[Windows, Linux et macOS](Platforms-fr).
+
 ## Présélections de rotor et widget compact
 
 Ce n'est pas de l'audio, mais ça vit à côté des manipulateurs à l'écran : les

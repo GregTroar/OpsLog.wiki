@@ -1,5 +1,7 @@
 # Connections
 
+> 🇫🇷 Cette page en français : **[Connexions](Connections-fr)**
+
 Settings → **Connections** is where OpsLog talks to other programs and to
 hardware over the network: what it **listens** to, what it **sends**, and
 messages you write yourself.
