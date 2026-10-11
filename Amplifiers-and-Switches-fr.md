@@ -126,6 +126,25 @@ nommés dans Station Control :
   trames saisies à la main. Voir plus bas.
 - **Relais HTTP (fait maison / générique)** — voir plus bas.
 
+### Un relais qui se relâche tout seul
+
+Certaines choses se câblent sur un **bouton** et non sur un interrupteur : un
+bouton de mise sous tension déporté, le reset d'un amplificateur, un préréglage
+de boîtier de rotor, le contact PTT d'un appareil qui passe en émission sur une
+fermeture. Un relais à accrochage sur l'un de ceux-là doit être rouvert à la
+main, et l'oublier, c'est un amplificateur qui passe la soirée reset enfoncé.
+
+Donne à ce relais une **durée en millisecondes**, à côté de son nom dans
+l'éditeur d'appareil. L'appuyer ferme le contact et OpsLog le rouvre ce
+temps-là après — 200 ms pour une impulsion de bouton, 3000 pour ce qui demande
+d'être maintenu. 0, la valeur par défaut, c'est un relais ordinaire qui reste
+où tu l'as mis.
+
+La minuterie tourne dans OpsLog et non dans la fenêtre : fermer le panneau,
+changer d'onglet ou laisser l'écran s'endormir ne peut pas laisser le contact
+fermé. Réappuyer sur le même relais relance le décompte au lieu de couper
+l'impulsion en deux.
+
 ### Joindre une carte depuis l'extérieur de la maison
 
 Pour une carte du LAN, l'**hôte** est simplement son IP. Pour la joindre

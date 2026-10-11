@@ -113,6 +113,24 @@ Control:
   typed in. See below.
 - **HTTP relay (home-made / generic)** — see below.
 
+### A relay that lets go by itself
+
+Some things are wired to a **button**, not a switch: a remote power button, an
+amplifier reset, a rotator controller's preset, the PTT contact of a box that
+keys on a closure. A latching relay on one of those has to be switched off by
+hand, and forgetting is how an amplifier spends the evening with its reset held
+down.
+
+Give that relay a **duration in milliseconds**, beside its name in the device
+editor. Pressing it closes the contact and OpsLog opens it again that long
+after — 200 ms for a button press, 3000 for something that wants holding. 0,
+the default, is an ordinary relay that stays where you put it.
+
+The timer runs in OpsLog itself and not in the window, so closing the panel,
+changing tab or the screen going to sleep cannot leave the contact closed.
+Pressing the same relay again restarts the count rather than cutting the press
+in two.
+
 ### Reaching a board from outside the house
 
 For a LAN board, **Host** is just its IP. To reach it from elsewhere, put a

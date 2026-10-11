@@ -39,9 +39,9 @@ compile it yourself.
 
 ## macOS
 
-Apple Silicon, from **0.51.0**.
+Apple Silicon and Intel, from **0.51.0** — one universal application.
 
-1. Download **`OpsLog-macos-arm64.zip`** and unzip it.
+1. Download **`OpsLog-macos.zip`** and unzip it.
 2. Drag **OpsLog.app** into `/Applications`.
 3. **Right-click it and choose Open** — not a double-click.
 

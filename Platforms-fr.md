@@ -9,8 +9,8 @@ chemins portent d'autres noms. C'est toute la liste, et elle est ci-dessous.
 
 | | Windows | Linux | macOS |
 |---|---|---|---|
-| **À télécharger** | `OpsLog.exe` | `OpsLog-linux-amd64` ou `opslog_<version>_amd64.deb` | `OpsLog-macos-arm64.zip` |
-| **Nécessite** | WebView2 (présent sur Win 10/11) | webkit2gtk 4.0 ou 4.1 | Apple Silicon, macOS 12+ |
+| **À télécharger** | `OpsLog.exe` | `OpsLog-linux-amd64` ou `opslog_<version>_amd64.deb` | `OpsLog-macos.zip` |
+| **Nécessite** | WebView2 (présent sur Win 10/11) | webkit2gtk 4.0 ou 4.1 | macOS 12+, Apple Silicon ou Intel |
 | **Dossier data** | `data/` à côté de l'exe, sinon `%LOCALAPPDATA%\OpsLog` | `data/` à côté du binaire, sinon `~/.local/share/OpsLog/data` | toujours `~/Library/Application Support/OpsLog/data` |
 | **Carte son** | WASAPI | PulseAudio / PipeWire | CoreAudio |
 | **Ports série** | `COM3`… | `/dev/ttyUSB0`, `/dev/ttyACM0`… | `/dev/cu.usbserial-…` |
@@ -76,9 +76,9 @@ d'installation dont ta distribution a besoin.
 
 ## macOS
 
-Apple Silicon, un vrai bundle applicatif, depuis la **0.51.0**.
+Apple Silicon et Intel dans une seule application universelle, un vrai bundle, depuis la **0.51.0**.
 
-1. Télécharge `OpsLog-macos-arm64.zip` et décompresse-le.
+1. Télécharge `OpsLog-macos.zip` et décompresse-le.
 2. Glisse **OpsLog.app** dans `/Applications`.
 3. **Clic droit puis Ouvrir** — pas un double-clic.
 
