@@ -72,7 +72,7 @@ command your distribution needs.
 
 ## macOS
 
-Apple Silicon and Intel in one universal application, a real bundle, since **0.51.0**.
+Apple Silicon and Intel in one universal application, a real bundle, since **0.51.3**.
 
 1. Download `OpsLog-macos.zip` and unzip it.
 2. Drag **OpsLog.app** into `/Applications`.

@@ -76,7 +76,7 @@ d'installation dont ta distribution a besoin.
 
 ## macOS
 
-Apple Silicon et Intel dans une seule application universelle, un vrai bundle, depuis la **0.51.0**.
+Apple Silicon et Intel dans une seule application universelle, un vrai bundle, depuis la **0.51.3**.
 
 1. Télécharge `OpsLog-macos.zip` et décompresse-le.
 2. Glisse **OpsLog.app** dans `/Applications`.

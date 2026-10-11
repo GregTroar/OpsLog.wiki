@@ -39,7 +39,7 @@ compile it yourself.
 
 ## macOS
 
-Apple Silicon and Intel, from **0.51.0** — one universal application.
+Apple Silicon and Intel, from **0.51.3** — one universal application.
 
 1. Download **`OpsLog-macos.zip`** and unzip it.
 2. Drag **OpsLog.app** into `/Applications`.

@@ -41,7 +41,7 @@ Plus de détails : **[Windows, Linux et macOS](Platforms-fr)**, et
 
 ## macOS
 
-Apple Silicon et Intel, depuis la **0.51.0** — une seule application universelle.
+Apple Silicon et Intel, depuis la **0.51.3** — une seule application universelle.
 
 1. Télécharge **`OpsLog-macos.zip`** et décompresse-le.
 2. Glisse **OpsLog.app** dans `/Applications`.
