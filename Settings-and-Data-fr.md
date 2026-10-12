@@ -108,6 +108,61 @@ fermée.
   où va le **manager** QSL. OpsLog propose une fois de déplacer ceux-là vers le
   vrai champ `QSL_SENT_VIA`.
 
+## Appartenance aux clubs
+
+Plusieurs clubs publient qui en fait partie, et le savoir *avant* d'appeler est
+tout l'intérêt : un numéro SKCC est ce que la station d'en face attend, et un
+numéro 10-10 **est** l'échange. **Réglages → Bases de données → Appartenance
+aux clubs.**
+
+Coche les clubs que tu chasses. Chacun se télécharge aussitôt et se tient
+ensuite à jour avec les autres bases (même case **Auto** et même délai). Quand
+tu saisis un indicatif, chaque appartenance apparaît en pastille à côté du
+pays dans la matrice **Stats (F1)**, numéro compris.
+
+| Liste | Ce qu'elle porte |
+|---|---|
+| SKCC | le numéro avec sa lettre de classe — 2C Centurion, 3T Tribune, 9S Senator |
+| FISTS | le numéro |
+| NAQCC | le numéro et le prénom |
+| 10-10 | le numéro |
+| PODXS 070 | le numéro et le prénom |
+| HSC | **quatre clubs dans un seul fichier** — HSC, VHSC, SHSC, EHSC — et les autres indicatifs d'un membre, donc une station qui utilise son deuxième indicatif est reconnue |
+
+### L'écrire dans le journal
+
+ADIF n'a pas de champ « club ». La paire qui convient est **SIG** (groupe
+d'intérêt) et **SIG_INFO** (son détail), celle qu'emploient les loggers qui
+échangent ces numéros : choisis **un** club dans la case *Écrire dans
+SIG / SIG_INFO* et chaque QSO avec un de ses membres portera `SIG=SKCC`,
+`SIG_INFO=12345`. Un seul, parce qu'il n'y a qu'une paire de champs : une
+station inscrite à quatre clubs doit être classée sous celui que tu chasses.
+Rien n'est écrit si tu as rempli l'un des deux toi-même, et les deux ont leur
+colonne dans la grille des QSO.
+
+### Ajouter un club à toi
+
+Tout club qui publie un annuaire s'ajoute sans attendre une nouvelle version
+d'OpsLog : **Tes propres listes → Ajouter une liste**.
+
+- **Code** — ce qu'affiche la pastille : `FOC`, `YLRL`, `CWOPS`…
+- **Nom** — pour la page de réglages.
+- **Adresse** — l'URL du fichier. Une feuille Google convient : prends son
+  adresse d'export `…/gviz/tq?tqx=out:csv&sheet=<nom>`.
+- **Séparateur**, **colonne indicatif**, **colonne numéro** — ouvre le fichier
+  dans un éditeur de texte, regarde la première ligne et compte. Les colonnes
+  sont numérotées à partir de 1 ; un 0 pour le numéro signifie que le club n'en
+  attribue pas.
+- **La 1re ligne est un en-tête** — à cocher si le fichier commence par les
+  noms de colonnes.
+
+### Ce qui est gardé sur ton disque
+
+Uniquement ce qu'affiche la pastille : indicatif, club, numéro, prénom.
+Certains de ces annuaires sont le registre complet du club — adresses
+postales, courriels, noms — et un carnet de trafic n'a pas à détenir ça : chaque
+fichier est réduit au téléchargement et l'original n'est pas conservé.
+
 ## Bandes et modes : tes listes, partout
 
 Deux éditeurs de listes décident ce que le reste de l'interface propose.

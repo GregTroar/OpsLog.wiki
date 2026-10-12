@@ -295,6 +295,25 @@ Les règles à connaître :
   signifie que la saisie est volontairement découplée de la radio (on enregistre
   un vieux contact) et qu'aucun matériel ne doit bouger.
 
+### Relâcher les relais à la fermeture
+
+**Relâcher les relais gérés ici à la fermeture d'OpsLog** coupe en sortant tous
+les relais qui portent une règle Bande ou Fréquence, pour que quitter le shack
+ne laisse pas les relais d'antenne collés toute la nuit.
+
+Seulement les relais qui ont une règle. Les autres sorties de la même carte sont
+ce que tu y as câblé — un contacteur de puissance, une ligne PTT, un ventilateur
+— et OpsLog n'a pas à les couper au passage. Un relais sur **Désactivé** ici
+n'est pas à nous.
+
+L'opération est une étape de fermeture, cartes encore ouvertes, et elle apparaît
+dans la liste de progression. Une carte qui ne répond pas est journalisée et les
+autres sont relâchées quand même. Au lancement suivant OpsLog relit les cartes et
+remet ce que la bande courante demande : il n'y a rien à rétablir à la main.
+
+Le commutateur qro.cz n'est pas concerné : ses six voies partagent une seule
+sortie, il n'y a donc pas de « tout couper », et il garde son antenne.
+
 Pour un commutateur piloté par une URL ou un message UDP plutôt que par une carte
 de relais, voir [Connexions](Connections-fr).
 

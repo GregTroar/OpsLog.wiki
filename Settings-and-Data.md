@@ -94,6 +94,58 @@ reopens on the screen it was closed on.
   **manager** belongs. OpsLog offers once to move those to the proper
   `QSL_SENT_VIA` field.
 
+## Club membership
+
+Several clubs publish who belongs to them, and knowing it *before* calling is
+the point: a SKCC number is what the other station is listening for, and a
+10-10 number **is** the exchange. **Settings → Databases → Club membership.**
+
+Tick the clubs you chase. Each one downloads on the spot, and from then on it
+is refreshed with the other databases (same **Auto** box and interval). When
+you type a callsign, every membership shows as a badge beside the country in
+the **Stats (F1)** matrix, number included.
+
+| List | What it carries |
+|---|---|
+| SKCC | the number with its class letter — 2C is Centurion, 3T Tribune, 9S Senator |
+| FISTS | the number |
+| NAQCC | the number and the operator's first name |
+| 10-10 | the number |
+| PODXS 070 | the number and the first name |
+| HSC | **four clubs in one file** — HSC, VHSC, SHSC, EHSC — and a member's other and former callsigns, so a station using its second call is still recognised |
+
+### Writing it into the log
+
+ADIF has no "club" field. The pair that fits is **SIG** (special interest
+group) and **SIG_INFO** (its detail), which is what the loggers that exchange
+these numbers use — so pick **one** club in the *Write into SIG / SIG_INFO*
+box and every QSO you log with a member of it is stamped `SIG=SKCC`,
+`SIG_INFO=12345`. One, because there is one pair of fields: a station in four
+clubs has to be filed under whichever you are chasing. Nothing is written when
+you have filled either field yourself, and both have their own columns in the
+QSO grid.
+
+### Adding a club of your own
+
+Any club that publishes a member file can be added without waiting for a new
+version of OpsLog: **Your own lists → Add a list**.
+
+- **Code** — what the badge says: `FOC`, `YLRL`, `CWOPS`…
+- **Name** — for the settings page.
+- **Address** — the file's URL. A Google Sheet works: use its
+  `…/gviz/tq?tqx=out:csv&sheet=<name>` export address.
+- **Separator**, **callsign column**, **number column** — open the file in a
+  text editor, look at the first line, and count. Columns are numbered from 1;
+  a 0 for the number means the club does not have numbers.
+- **First line is a header** — tick it when the file starts with column names.
+
+### What is kept on your disk
+
+Only what the badge shows: callsign, club, number, first name. Some of these
+rolls are the club's whole membership record — postal addresses, e-mail
+addresses, real names — and a logging program has no business holding that, so
+each file is reduced as it is downloaded and the original is not stored.
+
 ## Bands and modes: your lists, everywhere
 
 Two list editors decide what the rest of the interface offers.

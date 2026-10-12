@@ -272,6 +272,25 @@ Rules to know:
   entry is deliberately decoupled from the rig (logging an old contact) and no
   hardware should move.
 
+### Releasing the relays when OpsLog closes
+
+**Release the relays managed here when OpsLog closes** drops every relay that
+has a Band or Frequency rule on the way out, so leaving the shack does not leave
+the antenna relays energised overnight.
+
+Only the relays with a rule. The other outputs on the same board are whatever
+you wired them to — a power contactor, a PTT line, a fan — and OpsLog has no
+business switching those off on its way past. A relay set to **Off** here is not
+one of ours.
+
+It runs as a shutdown step, with the boards still open, and you will see it in
+the closing progress list. A board that does not answer is logged and the rest
+are still released. The next launch reads the boards and puts back whatever the
+current band calls for, so nothing has to be restored by hand.
+
+The qro.cz switch is not swept: its six ways share one output, so there is no
+"all off" to go to, and it keeps the antenna it has.
+
 For a switch driven by a URL or a UDP message rather than by a relay board, see
 [[Connections]].
 
