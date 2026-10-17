@@ -20,6 +20,31 @@ Marques :
 - **PowerGenius XL** (4O3A) — TCP direct. Operate/Standby, affichage des
   défauts, et un sélecteur de **mode de ventilation** (Standard / Contest /
   Broadcast).
+- **Elecraft KPA** (KPA500 / KPA1500) — série, ou le réseau sur un KPA1500.
+  Operate/Standby, alimentation principale marche/arrêt, puissance / ROS /
+  tension / courant / température, l'état d'accord du coupleur et le code de
+  défaut en clair. La bande peut lui être envoyée (`^BN`), donc pas de second
+  port COM à prévoir.
+- **OM Power** (OM1700A+ … OM4001C) — son Lantronix XPort (port 10001).
+  Operate/Standby, marche/arrêt avec les décomptes de chauffage et de
+  refroidissement, toutes les mesures, son commutateur d'antennes et les
+  alertes.
+
+  **Le réseau, et rien d'autre.** Le DB9 de l'amplificateur ressemble à une
+  prise de commande et n'en est pas une : il recopie la prise transceiver
+  d'à côté pour qu'un logiciel de trafic atteigne encore la radio, et
+  l'amplificateur n'y dit jamais un mot — mesuré sur un OM4000A, où aucune
+  vitesse et aucun câble n'ont produit le moindre octet. OpsLog a proposé une
+  connexion USB pendant une version ; elle est retirée.
+
+  **OM4000A / OM2500A : le réseau est dans la commande déportée, pas dans
+  l'amplificateur.** Ces deux-là se pilotent par leur boîtier déporté
+  (OM-4000AREM / OM-2500AREM), et c'est ce boîtier qui porte le Lantronix
+  XPort — OpsLog se connecte donc à l'adresse de la COMMANDE DÉPORTÉE sur
+  le port 10001, l'amplificateur étant au bout de son câble. Le RJ45 de
+  l'amplificateur lui-même est la liaison vers ce boîtier et porte des
+  tensions qui détruiront une carte réseau : jamais dans un switch ni dans
+  un PC.
 
 Où apparaissent les contrôles :
 

@@ -17,6 +17,28 @@ run in parallel), each with its own name and connection. Brands:
   Power-ON works over serial when the cable wires the DTR/RTS pins.
 - **PowerGenius XL** (4O3A) — direct TCP. Operate/Standby, fault display, and a
   **fan-mode** selector (Standard / Contest / Broadcast).
+- **Elecraft KPA** (KPA500 / KPA1500) — serial, or the network on a KPA1500.
+  Operate/Standby, main supplies on/off, power / SWR / volts / amps /
+  temperature, the ATU's tuning state and the fault code in words. The band
+  can be sent to it (`^BN`), so it needs no second COM port.
+- **OM Power** (OM1700A+ … OM4001C) — its Lantronix XPort (port 10001).
+  Operate/Standby, on/off with the heating and cooling countdowns, every
+  meter, its antenna switch and the alerts.
+
+  **The network, and nothing else.** The amplifier's DB9 looks like a control
+  port and is not one: it repeats the transceiver socket beside it so a
+  logging program can still reach the radio, and the amplifier never speaks a
+  word on that line — measured on an OM4000A, where no speed and no cable
+  produced a single byte. OpsLog offered a USB connection for one release;
+  it is withdrawn.
+
+  **OM4000A / OM2500A: the network is in the remote controller, not in the
+  amplifier.** Those two are driven by their own remote box (OM-4000AREM /
+  OM-2500AREM), and it is that box which carries the Lantronix XPort — so
+  OpsLog connects to the REMOTE UNIT's address on port 10001, with the
+  amplifier on the other end of its cable. The RJ45 on the amplifier itself
+  is the link to that box and carries voltages that will destroy a network
+  card: never into a switch or a PC.
 
 Where the controls appear:
 
