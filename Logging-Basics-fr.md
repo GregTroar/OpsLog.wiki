@@ -167,6 +167,40 @@ Un widget que tu as **désactivé garde sa place** et revient là où tu l'avais
 laissé. Les widgets se déplacent **en bloc** : la saisie du QSO et le panneau
 F1-F5 se placent donc avant ou après eux, pas au milieu.
 
+## La barre de notifications
+
+La bande entre le formulaire de saisie et les onglets, c’est là que la station
+dit ce qu’elle vient de faire : un **spot de ton propre indicatif** (avec la
+fréquence sur laquelle le skimmer t’a entendu, et le commentaire), un **fichier
+ADIF ramassé** par la surveillance, un envoi accepté, un échec.
+
+La barre est en deux moitiés : à **gauche**, ce que la station a fait — un
+fichier écrit, un envoi accepté, un échec ; à **droite**, ce que l’air a dit —
+un spot de ton indicatif, une entité confirmée. Une de chaque peut être devant à
+la fois, donc un export ADIF n’attend pas derrière trois spots de skimmer.
+
+Chacune s’affiche **cinq secondes** puis s’efface ; la suivante de ce côté-là la
+remplace. Rien à fermer à la main. Le compteur à droite ouvre les **cent
+dernières** de la session, avec le texte entier — c’est là qu’on lit vraiment
+un long échec de TQSL ou de Club Log.
+
+Ce que vaut un contact est dit **au moment où il est enregistré** — nouveau
+DXCC, nouvelle bande, nouveau mode, nouveau créneau — jugé sur le journal un
+battement avant que le contact n’y entre, donc la notification et la bandmap
+ne peuvent pas se contredire. Le compte du jour est marqué à **10, 25, 50,
+100** et au-delà.
+Elle se range : le chevron à droite de la barre la ferme, le porte-voix de la
+rangée de widgets la rappelle. Le choix voyage avec le dossier `data/` comme
+les autres interrupteurs de panneaux.
+Avant la 0.51.15, tout cela tenait sur une ligne de la barre d’état, trois
+secondes chacune : deux arrivant ensemble, l’une passait inaperçue, et rien ne
+permettait de redemander ce qu’elle disait.
+Un **nouveau DXCC confirmé** allume la barre en or et clignote une minute :
+*Nouveau DXCC confirmé : VP6WR — Pitcairn I.* Il est repéré en comparant les
+entités créditées avant et après chaque import de confirmations — un
+téléchargement LoTW ou QRZ, un fichier Club Log ou HAMLOG.online — donc il
+nomme l'entité quelle que soit la source du crédit. Confirmé veut dire ce que le
+décompte DXCC entend par là : LoTW ou une carte.
 ## Quand le journal partagé ne répond plus
 
 Sur un journal MySQL, un contact enregistré alors que la base est inaccessible

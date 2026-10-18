@@ -155,6 +155,40 @@ A widget you have switched **off keeps its place** and comes back where you left
 it. The widgets travel as **one group**, so QSO entry and the F1-F5 panel go
 before or after them rather than in among them.
 
+## The notice bar
+
+The band between the entry form and the tabs is where the station reports what
+it has just done: a **spot of your own callsign** (with the frequency the
+skimmer heard you on, and the comment), an **ADIF file picked up** by the
+monitor, an upload accepted, a failure.
+
+The bar is in two halves: on the **left**, what the station has done — a file
+written, an upload taken, something that failed; on the **right**, what the air
+has said — a spot of your callsign, an entity confirmed. One of each can be
+in front at a time, so an ADIF export does not wait behind three skimmer
+spots.
+
+Each shows for **five seconds** and then goes by itself; the next one on that
+side replaces it. Nothing has to be closed by hand. The counter on the right
+opens the **last hundred** of the session, with the whole text of each — which
+is where a long failure from TQSL or Club Log is actually read.
+
+What a contact was **worth** is said the moment it is logged — new DXCC,
+new band, new mode, new slot — judged from the log a heartbeat before the
+contact went into it, so the notice and the band map cannot disagree. The
+day's count is marked at **10, 25, 50, 100** and on up.
+It can be put away: the chevron at the right of the bar closes it, the
+megaphone in the widget row brings it back. The choice travels with the
+`data/` folder like the other panel switches.
+Before 0.51.15 these were one line in the status bar, three seconds each: two
+arriving together meant one was never seen, and there was no way to ask what it
+said.
+A **new DXCC confirmed** lights the bar up in gold and glows for a minute:
+*New DXCC confirmed: VP6WR — Pitcairn I.* It is noticed by comparing the
+entities credited before and after every confirmation import — a LoTW or QRZ
+download, a Club Log or HAMLOG.online file — so it names the entity whatever
+brought the credit in. Confirmed means what the DXCC tally means by it: LoTW
+or a card.
 ## When the shared logbook stops answering
 
 On a MySQL logbook, a contact logged while the database is unreachable is

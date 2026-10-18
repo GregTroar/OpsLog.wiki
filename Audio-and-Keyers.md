@@ -113,15 +113,6 @@ voice-keyer message — with its **own level**, separate from the voice keyer (a
 receiver line-out needs far less gain than a microphone). The play button
 becomes a **stop** button while it transmits. Hidden on CW.
 
-## CW decoder (RX audio → text)
-
-**Tools → CW decoder** (or the ear button) decodes received CW while the mode
-is CW: adaptive envelope with noise squelch, per-character dit/dah
-classification, follows 12–40 WPM and sloppy fists, rides QSB. Shows WPM /
-pitch / level, locks onto the FlexRadio CW pitch automatically, and clicking a
-decoded word fills the callsign. Clean-to-moderate signals decode solidly;
-weak-signal pileups remain CW Skimmer territory.
-
 ## RX audio monitor
 
 Settings → Audio → **Listen to radio** pipes the rig's received audio through
@@ -171,7 +162,7 @@ cable** goes in between:
 
 Every keyer engine and every audio feature on this page works on all three
 platforms — the WinKeyer, serial DTR/RTS keying, the rig keyers, the voice
-keyer, the QSO recorder, the CW decoder and the RX monitor. Two things read
+keyer, the QSO recorder and the RX monitor. Two things read
 differently:
 
 - **The sound card** is WASAPI on Windows, **CoreAudio** on macOS and

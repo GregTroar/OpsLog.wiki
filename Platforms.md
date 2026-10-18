@@ -19,7 +19,7 @@ different names. That is the whole list, and it is below.
 
 Everything else — all twelve [[CAT Control]] backends bar OmniRig, the
 [[Audio and Keyers]] engines (WinKeyer, serial DTR/RTS keying,
-the rig keyers, the voice keyer, the QSO recorder, the CW decoder), the
+the rig keyers, the voice keyer, the QSO recorder), the
 rotators, the amplifiers and switches, the [[Remote Station]] link, the shared
 CAT servers, [[Voacap Prediction]] — is the same code on all three.
 
@@ -59,7 +59,7 @@ Two things to set up once:
   *permission denied* in OpsLog.
 
 - **A sound server** — PulseAudio or PipeWire — for the voice keyer, the QSO
-  recorder and the CW decoder. PipeWire is fine: OpsLog speaks the PulseAudio
+  recorder. PipeWire is fine: OpsLog speaks the PulseAudio
   protocol, which `pipewire-pulse` answers. Without one, those three say they
   cannot reach the sound server and the rest works normally.
 

@@ -103,7 +103,7 @@ selectable, with a copy button.
   `sudo usermod -aG dialout $USER`, then log out and back in. This is the most
   common Linux problem by a wide margin.
 - **"Cannot reach the sound server"** from the voice keyer, the recorder or the
-  CW decoder. PulseAudio or PipeWire has to be running — `pipewire-pulse`
+  QSO recorder. PulseAudio or PipeWire has to be running — `pipewire-pulse`
   answers the same protocol. Everything else works without it.
 - **The `.deb` installs but the data is not beside the binary.** `/usr/bin` is
   not writable by you, so OpsLog uses `~/.local/share/OpsLog/data` and says so

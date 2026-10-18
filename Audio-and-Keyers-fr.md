@@ -126,16 +126,6 @@ celui du manipulateur vocal (une sortie ligne de récepteur demande bien moins d
 gain qu'un micro). Le bouton de lecture devient un bouton **stop** pendant
 l'émission. Masqué en CW.
 
-## Décodeur CW (audio reçu → texte)
-
-**Outils → Décodeur CW** (ou le bouton en forme d'oreille) décode la CW reçue
-quand le mode est CW : enveloppe adaptative avec squelch de bruit, classification
-dit/dah par caractère, suit de 12 à 40 mots/minute et les fistes approximatives,
-encaisse le QSB. Affiche la vitesse, la tonalité et le niveau, se verrouille
-automatiquement sur la tonalité CW du FlexRadio, et cliquer un mot décodé
-remplit l'indicatif. Les signaux propres à moyens se décodent solidement ; les
-pile-ups faibles restent le domaine de CW Skimmer.
-
 ## Écoute de l'audio reçu
 
 Réglages → Audio → **Écouter la radio** envoie l'audio reçu de la radio dans tes
@@ -189,7 +179,7 @@ d'un, donc un **câble audio virtuel** s'intercale :
 Tous les moteurs de manipulation et toutes les fonctions audio de cette page
 marchent sur les trois plateformes — le WinKeyer, la manipulation par lignes
 série DTR/RTS, les manipulateurs internes des radios, le keyer vocal,
-l'enregistreur de QSO, le décodeur CW et l'écoute de la radio. Deux choses se
+l'enregistreur de QSO et l'écoute de la radio. Deux choses se
 lisent autrement :
 
 - **La carte son**, c'est WASAPI sur Windows, **CoreAudio** sur macOS et

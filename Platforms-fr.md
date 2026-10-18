@@ -20,7 +20,7 @@ chemins portent d'autres noms. C'est toute la liste, et elle est ci-dessous.
 Tout le reste — les douze backends [Pilotage CAT](CAT-Control-fr) sauf OmniRig,
 les moteurs d'[Audio et manipulateurs](Audio-and-Keyers-fr) (WinKeyer, manipulation
 par lignes série DTR/RTS, les manipulateurs internes des radios, le keyer vocal,
-l'enregistreur de QSO, le décodeur CW), les rotors, les amplis et commutateurs,
+l'enregistreur de QSO), les rotors, les amplis et commutateurs,
 la liaison [Station distante](Remote-Station-fr), les serveurs de partage CAT, la
 [Prédiction Voacap](Voacap-Prediction-fr) — c'est le même code sur les trois.
 
@@ -62,7 +62,7 @@ Deux choses à régler une fois :
   annonce *permission denied* dans OpsLog.
 
 - **Un serveur de son** — PulseAudio ou PipeWire — pour le keyer vocal,
-  l'enregistreur de QSO et le décodeur CW. PipeWire convient : OpsLog parle le
+  l'enregistreur de QSO. PipeWire convient : OpsLog parle le
   protocole PulseAudio, auquel `pipewire-pulse` répond. Sans serveur, ces trois
   fonctions disent qu'elles ne joignent pas le son et le reste marche
   normalement.
@@ -111,7 +111,7 @@ est masqué : **Aller → Aller au dossier** et colle le chemin, ou maintiens
 ### La demande d'accès au micro
 
 La première fois que quelque chose enregistre — l'enregistreur de QSO, le keyer
-vocal, le décodeur CW — macOS demande si OpsLog peut utiliser le microphone.
+vocal — macOS demande si OpsLog peut utiliser le microphone.
 **Réponds oui.** Si tu n'as pas vu la fenêtre, l'interrupteur est dans
 **Réglages Système → Confidentialité et sécurité → Microphone**.
 

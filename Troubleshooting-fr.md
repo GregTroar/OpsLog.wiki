@@ -115,7 +115,7 @@ Un `Connection refused` depuis la page PHP est presque toujours un MySQL en
   `sudo usermod -aG dialout $USER`, puis déconnexion / reconnexion. C'est, et de
   loin, le premier problème sous Linux.
 - **« Impossible de joindre le serveur de son »** depuis le keyer vocal,
-  l'enregistreur ou le décodeur CW. Il faut PulseAudio ou PipeWire —
+  l'enregistreur de QSO. Il faut PulseAudio ou PipeWire —
   `pipewire-pulse` répond au même protocole. Tout le reste marche sans.
 - **Le `.deb` s'installe mais les données ne sont pas à côté du binaire.**
   `/usr/bin` ne t'est pas accessible en écriture : OpsLog utilise donc

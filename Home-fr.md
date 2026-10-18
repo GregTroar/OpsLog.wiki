@@ -40,7 +40,7 @@ sans programme de contrôle tiers entre les deux, à moins que tu n'en veuilles 
 | **Coupleurs et commutateurs** | Tuner Genius XL et Antenna Genius de 4O3A, WebSwitch 1216H, KMTronic, Dingtian, relais USB Denkovi. |
 | **Rotors** | Deux à la fois, de n'importe quel type : PstRotator, Rotator Genius 4O3A, GS-232 (microHAM ARCO, ERC), ERC-M az/él, Green Heron RT-21 / Hy-Gain DCU-1 / Rotor-EZ, SPID AlfaSpid, EasyComm II. → [Cartes et antennes](Maps-and-Antennas-fr) |
 | **Antennes motorisées** | Ultrabeam et SteppIR, qui suivent la fréquence de la radio. |
-| **Manipulateurs** | **WinKeyer** K1EL, manipulation par lignes série DTR/RTS, le manipulateur interne de la radio (Icom, Yaesu, Kenwood/Elecraft, TCI) et le **CWX** FlexRadio — plus un keyer vocal et un décodeur CW. → [Audio et manipulateurs](Audio-and-Keyers-fr) |
+| **Manipulateurs** | **WinKeyer** K1EL, manipulation par lignes série DTR/RTS, le manipulateur interne de la radio (Icom, Yaesu, Kenwood/Elecraft, TCI) et le **CWX** FlexRadio — plus un keyer vocal. → [Audio et manipulateurs](Audio-and-Keyers-fr) |
 | **Alimentations** | Alimentations programmables BSIDE / Wanptek en Modbus. |
 | **Services en ligne** | LoTW, QRZ.com, eQSL, ClubLog, HRDLog, POTA, Cloudlog/Wavelog. → [Gestion des QSL](QSL-Management-fr) |
 

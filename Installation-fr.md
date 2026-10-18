@@ -33,7 +33,7 @@ chmod +x OpsLog-linux-amd64 && ./OpsLog-linux-amd64   # ou lance-le tel quel
 Puis, une fois : mets-toi dans le groupe **`dialout`** pour qu'OpsLog puisse
 ouvrir le port série de la radio (`sudo usermod -aG dialout $USER`, puis
 déconnexion / reconnexion). PulseAudio ou PipeWire sert au keyer vocal, à
-l'enregistreur et au décodeur CW ; `tqsl` de ton gestionnaire de paquets sert
+l'enregistreur ; `tqsl` de ton gestionnaire de paquets sert
 aux envois LoTW.
 
 Plus de détails : **[Windows, Linux et macOS](Platforms-fr)**, et

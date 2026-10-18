@@ -37,7 +37,7 @@ third-party control program in between unless you want one.
 | **Tuners & switches** | 4O3A Tuner Genius XL and Antenna Genius, WebSwitch 1216H, KMTronic, Dingtian, Denkovi USB relays. |
 | **Rotators** | Two at once, any type: PstRotator, 4O3A Rotator Genius, GS-232 (microHAM ARCO, ERC), ERC-M az/el, Green Heron RT-21 / Hy-Gain DCU-1 / Rotor-EZ, SPID AlfaSpid, EasyComm II. → [[Maps and Antennas]] |
 | **Motorised antennas** | Ultrabeam and SteppIR, following the rig's frequency. |
-| **Keyers** | K1EL **WinKeyer**, serial DTR/RTS line keying, the rig's own keyer (Icom, Yaesu, Kenwood/Elecraft, TCI) and FlexRadio **CWX** — plus a voice keyer and a CW decoder. → [[Audio and Keyers]] |
+| **Keyers** | K1EL **WinKeyer**, serial DTR/RTS line keying, the rig's own keyer (Icom, Yaesu, Kenwood/Elecraft, TCI) and FlexRadio **CWX** — plus a voice keyer. → [[Audio and Keyers]] |
 | **Power supplies** | BSIDE / Wanptek programmable supplies over Modbus. |
 | **Online services** | LoTW, QRZ.com, eQSL, ClubLog, HRDLog, POTA, Cloudlog/Wavelog. → [[QSL Management]] |
 
