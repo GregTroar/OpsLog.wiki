@@ -275,6 +275,19 @@ edited ones are offered the update.
 One point per entity per band, confirmed, on **ten** bands. 60 m is not one of
 them, which is why the Challenge total is lower than the row above it.
 
+## DXCC Honor Roll
+
+The ARRL’s own threshold: **the top nine entities below the current total** — 331
+of 340 today, 332 the day one is added — counted on **confirmed** entities, which
+is what the award counts.
+
+Once it is earned a gold badge sits in the status bar and stays there. There is
+deliberately no progress bar towards it: that would be a daily reminder of what
+is missing, for twenty years, and this page is where progress belongs. **#1
+Honor Roll** — the whole list — says so instead of counting higher.
+
+The number moves when confirmations arrive, so it is recomputed after a QSL
+download rather than on a timer.
 ## Reference lists & display
 
 - **Import reference lists** for totals and names.

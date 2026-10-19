@@ -46,11 +46,42 @@ frequency** (full resolution, including sub-kHz).
 
 ## Spot alerts
 
-**Tools → Alert management** — Log4OM-style alert rules on **call / country /
-band / mode / spotter**, with **sound**, **visual** and **e-mail** notification.
-Active alerts appear as a discreet bell in the entry strip; click it for the
-list.
+**Tools — Alert management.** A rule says what is worth interrupting you for,
+and every spot that arrives is judged against the rules that are switched on.
 
+Every filter in a rule is optional, and an empty one matches anything. What is
+filled in is **ANDed**: a rule with *France* and *20 m* fires only for French
+stations on 20 m.
+
+| Filter | |
+|---|---|
+| **Callsigns** | wildcards — `IW3*`, `*/P` |
+| **Countries** | DXCC entities |
+| **Continents** | AF AN AS EU NA OC SA |
+| **Band and mode** | a MATRIX, and you tick the squares |
+| **Spotter** | callsign (wildcards), continent, country |
+
+> The band and mode are one grid and not two lists on purpose. Two lists can
+> only say *these bands AND these modes*: ask for digital on 20 m and phone on
+> 40 and you also get phone on 20, which is not what anybody means by that
+> sentence. A ticked square is a band **and** its mode, so the rule fires on
+> the squares you ticked and on no others. Rules written before the matrix
+> existed still work on their old band and mode lists.
+
+### What a rule does when it fires
+
+**Sound**, **visual** and **e-mail**, in any combination. The e-mail goes
+through the SMTP account in Settings.
+
+Two things keep a rule from becoming noise:
+
+- **Say it again after** — minutes to wait before the same callsign alerts
+  again. **0** is once per session, **-1** is every single spot.
+- **Skip a station already worked** on that band and mode.
+
+Active alerts are a discreet **bell in the entry strip**; click it for the
+list. The rules are kept per machine, not in the logbook: they are about how
+you want to be interrupted, which is not a property of the log.
 ## Watch list
 
 The callsigns you are hunting, with the spots for each one underneath and what

@@ -238,10 +238,16 @@ il abandonne de lui-même :
 | Ses propres périodes d'émission sans décodage de la station | 3 |
 | Séries par station | 3 |
 | Repos entre les séries, en périodes de la station | 1 |
-| Maintenu sur une station, quoi que disent les compteurs | 4 minutes |
 
 Chaque décision est écrite dans le journal de l'application avec sa raison, et
 **Stop** l'interrompt immédiatement.
+
+> Le plafond en minutes qui figurait dans ce tableau a été retiré. Il coupait
+> en travers du modèle que forment les compteurs et il se déclenchait le
+> premier : une station désignée comme la seule à appeler était lâchée au bout
+> de quatre minutes, la plupart de ses tentatives inutilisées. Une station
+> partie de l’air cesse d’émettre, et c’est ce que compte le frein des
+> périodes manquées.
 
 **N'appeler que ceux-là** : un ou plusieurs indicatifs, ou un par ligne avec des
 jokers (`4S7*`, `*/P`), et rien d'autre n'est appelé. Une station surveillée est

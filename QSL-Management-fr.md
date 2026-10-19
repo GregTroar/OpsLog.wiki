@@ -82,6 +82,7 @@ sélectionné les contacts toi-même dans le gestionnaire QSL.
 | **POTA** | synchro carnet chasseur | ✔ (étiquettes de parc) |
 | **HamQTH** | ✔ (tout le log) | — |
 | **Cloudlog / Wavelog** | ✔ | — |
+| **CRX Cloud** | ✔ | — |
 | **HAMLOG.online** | — (voir plus bas) | ✔ (depuis un fichier) |
 | **Papier** | — | régler envoyé/reçu + via |
 
@@ -117,6 +118,12 @@ doit être en **lecture/écriture** ; l'ID de station est le numéro de
 l'emplacement sous lequel les QSO sont classés, depuis la page *Station
 Locations*. Le serveur refuse les doublons, donc renvoyer un QSO est sans
 risque.
+
+**CRX Cloud.** Un compte sur crx.cloud, et l’**identifiant de carnet** qu’il te
+donne — il en a plusieurs et ne devinera pas lequel. Les contacts montent un
+par un au fur et à mesure ; pas d’envoi groupé en fin de session, parce que CRX
+date un contact à son arrivée. En supprimer un dans OpsLog le supprime aussi
+là-bas, par l’identifiant que CRX a rendu.
 
 **POTA** met à jour tes QSO avec la référence du parc depuis ton **carnet
 chasseur** pota.app. Il faut un jeton de session : connecte-toi sur pota.app,

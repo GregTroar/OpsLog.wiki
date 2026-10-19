@@ -67,6 +67,34 @@ both arrive when it comes back.
 
 This is also what powers [[Multi-Operator Live Status]].
 
+## When the database cannot be reached
+
+On a shared MySQL the network is on the critical path of every write: lose it
+and you cannot log at all. There is a net under that, and it is deliberately
+a small one.
+
+A contact whose write fails **because the database is unreachable** is parked
+in a local ADIF outbox, `opslog-pending.adi`, in your data folder. Logging
+carries on as normal — the entry clears, the contact is saved, and the banner
+says how many are waiting. Every fifteen seconds OpsLog tries the database
+again; when it answers, the outbox is replayed into the logbook and the file is
+**archived with a timestamp** rather than deleted, so there is always something
+to go back to.
+
+The replay is **idempotent**: each parked contact carries a queue id, so a
+replay interrupted halfway and run again does not log anything twice.
+
+**It only ever pushes your own contacts.** No mirror, no pull, no merge — that
+is what keeps it small enough to trust. While you are parked you do not see
+the other operators' contacts, and *worked before* does not know about your own
+pending ones; they are listed separately instead.
+
+A write that fails for any OTHER reason — a duplicate, a bad field — is reported
+as the error it is. The net is for the network, and pretending a rejected
+contact was saved would be worse than losing it.
+
+> This is a MySQL matter. A local SQLite logbook cannot go offline, so none of
+> it applies.
 ## Backups
 
 Optional **database + ADIF backup at shutdown** (Settings → Backup). Regardless,

@@ -307,6 +307,19 @@ mise à jour.
 Un point par entité et par bande, confirmée, sur **dix** bandes. Le 60 m n'en
 fait pas partie, d'où un total du Challenge plus bas que la ligne au-dessus.
 
+## DXCC Honor Roll
+
+Le seuil de l’ARRL lui-même : **les neuf entités sous le total actuel** — 331 sur
+340 aujourd’hui, 332 le jour où une entité est ajoutée — compté sur les entités
+**confirmées**, ce que compte le diplôme.
+
+Une fois atteint, une pastille dorée s’installe dans la barre d’état et y reste. Il
+n’y a volontairement pas de barre de progression vers lui : ce serait un rappel
+quotidien de ce qui manque, pendant vingt ans, et la progression a sa place
+ici. **#1 Honor Roll** — la liste entière — le dit au lieu de compter plus haut.
+
+Le nombre bouge quand des confirmations arrivent : il est donc recalculé après
+un téléchargement de QSL, pas sur une minuterie.
 ## Listes de références et affichage
 
 - **Importe des listes de références** pour les totaux et les noms.

@@ -75,6 +75,36 @@ file, et les deux arrivent au retour.
 C'est aussi ce qui alimente le
 [multi-opérateur en direct](Multi-Operator-Live-Status-fr).
 
+## Quand la base n’est pas joignable
+
+Sur un MySQL partagé, le réseau est sur le chemin critique de chaque écriture :
+perds-le et tu ne peux plus journaliser du tout. Il y a un filet dessous, et
+il est volontairement petit.
+
+Un contact dont l’écriture échoue **parce que la base est injoignable** est mis
+de côté dans un ADIF local, `opslog-pending.adi`, dans ton dossier de données.
+La saisie continue normalement — le champ se vide, le contact est sauvé, et le
+bandeau dit combien attendent. Toutes les quinze secondes OpsLog réessaie la
+base ; quand elle répond, l’ADIF est rejoué dans le journal et le fichier est
+**archivé avec un horodatage** plutôt que supprimé : il reste toujours quelque
+chose vers quoi revenir.
+
+Le rejeu est **idempotent** : chaque contact mis de côté porte un identifiant de
+file, donc un rejeu interrompu en cours de route puis relancé n’enregistre rien
+deux fois.
+
+**Il ne fait que pousser tes propres contacts.** Pas de miroir, pas de
+récupération, pas de fusion — c’est ce qui le garde assez petit pour qu’on lui
+fasse confiance. Pendant ce temps tu ne vois pas les contacts des autres
+opérateurs, et le *déjà travaillé* ignore les tiens qui attendent ; ils sont
+listés à part.
+
+Une écriture qui échoue pour une AUTRE raison — un doublon, un champ invalide —
+est signalée comme l’erreur qu’elle est. Le filet est pour le réseau, et faire
+croire qu’un contact refusé a été sauvé serait pire que de le perdre.
+
+> C’est une affaire MySQL. Un journal SQLite local ne peut pas être hors ligne,
+> donc rien de tout cela ne s’applique.
 ## Sauvegardes
 
 **Sauvegarde base + ADIF à la fermeture**, en option (Réglages → Sauvegarde).

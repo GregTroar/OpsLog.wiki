@@ -89,6 +89,26 @@ et la matrice suit.
 
 Les couleurs elles-mêmes sont les tiennes : **Réglages → Apparence**.
 
+### Quand un préfixe vaut deux entités
+
+La matrice répond pour l’entité de l’indicatif **qui est dans le bandeau de
+saisie à cet instant**, et quelques préfixes ne sont pas toujours la même entité.
+3Y0, c’est l’**Antarctique** — sauf pendant les semaines d’une expédition à Bouvet,
+que les [exceptions ClubLog](Settings-and-Data-fr#exceptions-clublog) placent sur
+**Bouvet** selon la date. Taper 3Y0 dans la saisie montre donc l’Antarctique : c’est
+juste pour le préfixe, et ce n’est pas ce que tu voulais vérifier.
+
+Pour voir l’entité sous laquelle un CONTACT a été classé, pars du contact :
+
+1. Vide le bandeau de saisie.
+2. Va dans **QSO récents** et cherche l’indicatif (`3Y0K`).
+3. Clique sur un de ses contacts.
+
+La matrice répond alors pour ce QSO — Bouvet — parce qu’elle lit l’entité
+**enregistrée sur la ligne** au lieu de résoudre le préfixe à nouveau. Le même
+chemin marche pour tout indicatif dont l’entité a été corrigée à la main : le
+journal se souvient de ce que tu as décidé, et cliquer le contact, c’est
+interroger le journal plutôt que la table des préfixes.
 ### DX MARATHON
 
 Avec l'interrupteur [DX Marathon](Awards-fr#le-cq-dx-marathon) activé (Réglages
@@ -167,6 +187,42 @@ Un widget que tu as **désactivé garde sa place** et revient là où tu l'avais
 laissé. Les widgets se déplacent **en bloc** : la saisie du QSO et le panneau
 F1-F5 se placent donc avant ou après eux, pas au milieu.
 
+## Saisie en lot — un carnet papier tapé en lignes
+
+**Outils — Saisie en lot.** Pour une feuille de concours, le compte rendu d’un
+copain, une activation notée sur un bloc : ce qui ne change pas d’un contact à
+l’autre se pose **une fois** et se reporte, et chaque ligne ensuite, c’est un
+indicatif et ce qui était différent.
+
+```
+d 20200110
+stationcall F4BPO
+tx 20m USB
+h 1933
++2 auto
+G4POP
+IW3HLI #JN65ER <559
+```
+
+Sept lignes, deux contacts, rien tapé deux fois. La syntaxe est celle du Lazy
+Log de Log4OM, commande pour commande, et la liste complète est à droite de la
+fenêtre — cliquer une commande met son exemple dans la boîte.
+
+La colonne de gauche montre ce que la prochaine ligne va hériter, et chaque
+case se **corrige à la main** : la commande est une façon rapide de les remplir,
+pas la seule. Une ligne non comprise est dite sous la boîte en rouge au lieu
+d’être avalée.
+
+Rien n’entre au journal tant qu’**Entrée** n’a pas mis les contacts en file et que
+le bouton d’enregistrement ne les a pas envoyés. Chacun passe alors par le
+chemin de log normal : entité, distance, comté, exception ClubLog, références de
+diplômes et envois, exactement comme un contact enregistré en direct.
+
+| Touche | |
+|---|---|
+| Entrée | met la ligne en file |
+| Ctrl+S | enregistre la file |
+| Ctrl+R | recommence la session |
 ## La barre de notifications
 
 La bande entre le formulaire de saisie et les onglets, c’est là que la station

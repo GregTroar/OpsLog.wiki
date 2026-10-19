@@ -92,6 +92,37 @@ RTS/DTR lines down and back up — so it works if the bridge drives those lines
 from the TCP connection, as `ser2net` does by default. The log says whether the
 amplifier answered.
 
+## Idle standby — standing the amplifier down by itself
+
+An amplifier left in OPERATE all evening idles hot for nothing, and the one
+thing nobody remembers is to stand it down before dinner. Set **minutes** on an
+amplifier that has a working OPERATE/STANDBY and OpsLog does it: no
+transmission for that long and it goes to STANDBY; the next transmission brings
+it back. 0 turns it off.
+
+The card shows the countdown, red and pulsing under a minute.
+
+The rules that make it safe, which were learned on a PowerGenius and are the
+same for every family:
+
+- **A press of OPERATE is activity**, whoever made it and wherever from — the
+  front panel, the manufacturer’s software, OpsLog. The clock restarts.
+- **An amplifier the operator stood down himself is never woken.** OpsLog
+  remembers that IT was the one that stood this one down, and that memory now
+  survives closing and reopening the program.
+- **Busy is not idle.** An ATU mid-tune, a self-check, a valve warming up: the
+  clock restarts and the amplifier stays on.
+- **A state it cannot read leaves the amplifier ON.** Never stood down on a
+  guess.
+- **Two on a combiner move together.** Half a combiner in standby is a bypassed
+  path beside a live one, and the next transmission goes into it. Amplifiers
+  linked in Settings are stood down and brought back as one.
+
+Coming back has two paths, and both are needed. The **PTT** is watched five
+times a second, so a paddle, a footswitch or a CW macro wakes it before the
+carrier rather than after. And an OPERATE the amplifier does not take is said
+**again** — several families answer it fire-and-forget, so a lost command used
+to be final.
 ## Tuner Genius XL (4O3A)
 
 Settings → Tuner Genius (IP only; port fixed at 9010). Live **SWR and forward
@@ -318,6 +349,26 @@ For a switch driven by a URL or a UDP message rather than by a relay board, see
 
 ---
 
+## Wattmeter (TelePost LP-100A)
+
+**Settings — Hardware — Wattmeters.** A COM port and a speed (115200, which is
+the meter’s own and is not settable on it) and OpsLog reads the LP-100A over its
+USB port: forward and reflected power, SWR, return loss, dBm, and the load as
+Z, phase, R and X.
+
+**One program at a time owns a COM port.** The usual failure is the meter’s own
+monitor or the UDP bridge already holding it — close that first, and the log says
+so by name when the port will not open.
+
+The reading appears in three places: the settings panel while you are setting
+it up, a **widget** beside the rotor and the amplifier (the signal icon in the
+widget row shows and hides it), and a card in **Station Control**. Forward,
+reflected and SWR are the three meters; the button under them is the meter’s
+own Average / Peak / Tune key, which only ever steps on — the LP-100A has no
+command that sets a mode.
+
+Reflected power and return loss are **derived from the SWR**, which is what the
+meter does in the other direction anyway: exact, not an approximation.
 ## Bench power supply
 
 Settings → **Power supply**. A programmable supply on a serial port speaking

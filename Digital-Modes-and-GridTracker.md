@@ -224,10 +224,15 @@ it gives up on its own:
 | Its own transmit periods with no decode of it | 3 |
 | Series per station | 3 |
 | Rest between series, in the station's own overs | 1 |
-| Held on one station, whatever the counters say | 4 minutes |
 
 Every decision is written to the application log with its reason, and **Halt**
 stops it immediately.
+
+> The wall-clock cap that used to sit in this table is gone. It cut across the
+> model the counters make and it fired first: a station named as the one to
+> call was dropped after four minutes with most of its attempts unused. A
+> station that has gone off the air stops transmitting, and that is what the
+> missed-periods brake counts.
 
 **Call only these**: one or more callsigns, or one per line with wildcards
 (`4S7*`, `*/P`), and nothing else is answered. A watched station is answered

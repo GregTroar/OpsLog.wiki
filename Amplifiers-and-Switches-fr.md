@@ -103,6 +103,38 @@ remonter les lignes RTS/DTR du pont — donc cela marche si le pont pilote ces
 lignes depuis la connexion TCP, comme `ser2net` le fait par défaut. Le journal
 dit si l'amplificateur a répondu.
 
+## Mise en veille — l’ampli se couche tout seul
+
+Un ampli laissé en OPERATE toute la soirée chauffe pour rien, et la seule chose
+que personne ne pense à faire, c’est de le coucher avant de passer à table. Règle
+des **minutes** sur un ampli dont l’OPERATE/STANDBY fonctionne et OpsLog s’en
+charge : pas d’émission pendant ce temps-là et il passe en STANDBY ; la
+prochaine émission le ramène. 0 désactive.
+
+La carte affiche le décompte, rouge et clignotant sous une minute.
+
+Les règles qui rendent ça sûr, apprises sur un PowerGenius et valables pour
+toutes les familles :
+
+- **Un appui sur OPERATE est une activité**, d’où qu’il vienne — face avant,
+  logiciel du fabricant, OpsLog. L’horloge repart.
+- **Un ampli que l’opérateur a couché lui-même n’est jamais réveillé.** OpsLog se
+  souvient que c’est LUI qui l’a couché, et ce souvenir survit maintenant à la
+  fermeture et à la réouverture du programme.
+- **Occupé n’est pas inactif.** Coupleur en accord, auto-test, tube qui chauffe :
+  l’horloge repart et l’ampli reste en service.
+- **Un état illisible laisse l’ampli EN SERVICE.** Jamais couché sur une
+  supposition.
+- **Deux sur un coupleur bougent ensemble.** Une moitié de coupleur en veille,
+  c’est une voie en bypass à côté d’une voie vivante, et la prochaine émission
+  part dedans. Les amplis liés dans les réglages descendent et remontent comme
+  un seul.
+
+Le retour a deux chemins, et les deux sont nécessaires. Le **PTT** est surveillé
+cinq fois par seconde, donc une pioche, un pédale ou une macro CW le réveille
+avant la porteuse plutôt qu’après. Et un OPERATE que l’ampli ne prend pas est
+**répété** — plusieurs familles répondent sans accusé de réception, donc une
+commande perdue était définitive.
 ## Tuner Genius XL (4O3A)
 
 Réglages → Tuner Genius (IP seulement ; port fixé à 9010). **ROS et puissance
@@ -344,6 +376,26 @@ de relais, voir [Connexions](Connections-fr).
 
 ---
 
+## Wattmètre (TelePost LP-100A)
+
+**Réglages — Matériel — Wattmètres.** Un port COM et une vitesse (115200, celle
+de l’appareil, non modifiable dessus) et OpsLog lit le LP-100A par son port USB :
+puissance directe et réfléchie, ROS, perte de retour, dBm, et la charge en Z,
+déphasage, R et X.
+
+**Un seul programme à la fois possède un port COM.** L’échec habituel, c’est le
+logiciel de l’appareil ou le pont UDP qui le tient déjà — ferme-le d’abord ; le
+log le nomme quand le port refuse de s’ouvrir.
+
+La mesure apparaît à trois endroits : le panneau de réglages pendant la mise en
+place, un **widget** à côté du rotor et de l’ampli (l’icône signal dans la rangée
+de widgets l’affiche et le masque), et une carte dans **Station Control**.
+Directe, réfléchie et ROS sont les trois mesures ; le bouton en dessous est la
+touche Average / Peak / Tune de l’appareil, qui ne fait qu’avancer — le LP-100A
+n’a pas de commande pour *choisir* un mode.
+
+La puissance réfléchie et la perte de retour sont **déduites du ROS**, ce que
+l’appareil fait de toute façon dans l’autre sens : exact, pas une approximation.
 ## Alimentation de laboratoire
 
 Réglages → **Alimentation**. Une alimentation programmable sur un port série qui

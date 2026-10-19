@@ -51,11 +51,43 @@ maître : indicatif + fréquence + un message. La fréquence prend par défaut l
 
 ## Alertes sur les spots
 
-**Outils → Gestion des alertes** — des règles d'alerte façon Log4OM sur
-**indicatif / pays / bande / mode / spotteur**, avec notification **sonore**,
-**visuelle** et par **e-mail**. Les alertes actives apparaissent comme une
-discrète cloche dans le bandeau de saisie ; clique dessus pour la liste.
+**Outils — Gestion des alertes.** Une règle dit ce qui mérite de t’interrompre,
+et chaque spot qui arrive est jugé contre les règles activées.
 
+Chaque filtre d’une règle est facultatif, et un filtre vide accepte tout. Ce qui
+est rempli est combiné par **ET** : une règle avec *France* et *20 m* ne se
+déclenche que pour les stations françaises sur 20 m.
+
+| Filtre | |
+|---|---|
+| **Indicatifs** | jokers — `IW3*`, `*/P` |
+| **Pays** | entités DXCC |
+| **Continents** | AF AN AS EU NA OC SA |
+| **Bande et mode** | une MATRICE, on coche les cases |
+| **Spotteur** | indicatif (jokers), continent, pays |
+
+> La bande et le mode forment une grille et non deux listes, volontairement.
+> Deux listes ne savent dire que *ces bandes ET ces modes* : demande le
+> numérique sur 20 m et la phonie sur 40, et tu obtiens aussi la phonie sur
+> 20 — ce que personne n’entend par cette phrase. Une case cochée, c’est une
+> bande **et** son mode. Les règles écrites avant la matrice continuent de
+> fonctionner sur leurs anciennes listes.
+
+### Ce que fait une règle qui se déclenche
+
+**Son**, **visuel** et **courriel**, dans n’importe quelle combinaison. Le
+courriel part par le compte SMTP des réglages.
+
+Deux choses empêchent une règle de devenir du bruit :
+
+- **Redéclencher après** — les minutes à attendre avant que le même indicatif
+  alerte à nouveau. **0** = une fois par session, **-1** = à chaque spot.
+- **Ignorer une station déjà travaillée** sur cette bande et ce mode.
+
+Les alertes actives sont une **cloche discrète** dans le bandeau de saisie ;
+un clic ouvre la liste. Les règles sont gardées par machine, pas dans le
+journal : elles disent comment tu veux être interrompu, ce qui n’est pas une
+propriété du carnet.
 ## La watchlist
 
 Les indicatifs que tu chasses, avec les spots de chacun en dessous et ce que

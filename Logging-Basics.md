@@ -82,6 +82,26 @@ the matrix follows.
 
 The colours themselves are yours: **Settings → Appearance**.
 
+### When one prefix is two entities
+
+The matrix answers for the entity of the call **in the entry strip right now**,
+and a few prefixes are not always the same entity. 3Y0 is **Antarctica** — except
+for the weeks of a Bouvet DXpedition, which the
+[ClubLog exceptions](Settings-and-Data#clublog-exceptions) place on **Bouvet**
+by date. So typing 3Y0 into the entry shows Antarctica, which is right for the
+prefix and not what you wanted to check.
+
+To look at the entity a CONTACT was filed under, start from the contact:
+
+1. Clear the entry strip.
+2. Go to **Recent QSOs** and search the callsign (`3Y0K`).
+3. Click one of its contacts.
+
+The matrix then answers for that QSO — Bouvet — because it is reading the entity
+stored on the row rather than resolving the prefix again. The same route works
+for any call whose entity was corrected by hand: the log remembers what you
+decided, and clicking the contact is how you ask the log rather than the
+prefix table.
 ### DX MARATHON
 
 With the [DX Marathon](Awards#the-cq-dx-marathon) switch on (Settings →
@@ -155,6 +175,42 @@ A widget you have switched **off keeps its place** and comes back where you left
 it. The widgets travel as **one group**, so QSO entry and the F1-F5 panel go
 before or after them rather than in among them.
 
+## Lazy log — a paper log typed as lines
+
+**Tools — Lazy log.** For a contest sheet, a friend’s report, an activation
+written on a pad: what does not change between contacts is set **once** and
+carried, and each line after that is a callsign and what was different about
+it.
+
+```
+d 20200110
+stationcall F4BPO
+tx 20m USB
+h 1933
++2 auto
+G4POP
+IW3HLI #JN65ER <559
+```
+
+Seven lines, two contacts, nothing typed twice. The syntax is Log4OM’s Lazy Log,
+command for command, and the whole list is on the right of the window — click a
+command to put its example in the box.
+
+The left column is what the next line will inherit, and every box in it can be
+**corrected by hand**: a command is a fast way to fill them, not the only way.
+A line that was not understood is said under the box in red rather than
+swallowed.
+
+Nothing reaches the logbook until **Enter** has queued the contacts and the
+save button sends them. Then each one goes through the ordinary logging path:
+the entity, the distance, the county, the ClubLog exception, the award
+references and the uploads all happen exactly as for a contact logged live.
+
+| Key | |
+|---|---|
+| Enter | queue the line |
+| Ctrl+S | log the queue |
+| Ctrl+R | start the session over |
 ## The notice bar
 
 The band between the entry form and the tabs is where the station reports what

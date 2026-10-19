@@ -80,6 +80,7 @@ yourself in the QSL Manager.
 | **POTA** | hunter-log sync | ✔ (park tags) |
 | **HamQTH** | ✔ (whole log) | — |
 | **Cloudlog / Wavelog** | ✔ | — |
+| **CRX Cloud** | ✔ | — |
 | **HAMLOG.online** | — (see below) | ✔ (from a file) |
 | **Paper** | — | set sent/received + via |
 
@@ -113,6 +114,12 @@ in your OpsLog log is gone. OpsLog asks before doing it.
 be **read/write**; the station ID is the number of the station location the QSOs
 are filed under, from the *Station Locations* page. The server rejects duplicates,
 so re-sending a QSO is harmless.
+
+**CRX Cloud.** An account on crx.cloud, and the **logbook id** it gives you —
+it has several and will not guess which. Contacts go up one at a time as they
+are logged; there is no end-of-session batch, because CRX stamps a contact
+when it arrives. Deleting one in OpsLog deletes it there too, by the id CRX
+returned.
 
 **POTA** updates your QSOs with the park reference from your pota.app **hunter
 log**. It needs a session token: log in at pota.app, open the browser DevTools →
