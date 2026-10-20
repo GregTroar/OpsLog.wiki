@@ -89,6 +89,17 @@ equivalent:
 xattr -dr com.apple.quarantine /Applications/OpsLog.app
 ```
 
+### The menus are in the system bar
+
+On a Mac, File, Edit, View, FTx, Propagation, Tools and Help are at the top of
+the SCREEN, where a Mac's menus belong — not in the window, where Windows and
+Linux draw them. They are the same menus and the same commands; what changes is
+where they live, and that **Ctrl** reads as **⌘**: ⌘O to import, ⌘E to export,
+⌘Q to quit.
+
+The application's own menu (About OpsLog, Hide, Quit) and **Edit** — with
+⌘X / ⌘C / ⌘V — are there as macOS expects them.
+
 ### Where the data is
 
 Always:

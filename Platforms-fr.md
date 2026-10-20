@@ -82,6 +82,17 @@ Apple Silicon et Intel dans une seule application universelle, un vrai bundle, d
 2. Glisse **OpsLog.app** dans `/Applications`.
 3. **Clic droit puis Ouvrir** — pas un double-clic.
 
+### Les menus sont dans la barre du système
+
+Sur un Mac, Fichier, Édition, Affichage, FTx, Propagation, Outils et Aide sont
+en haut de l'ÉCRAN, là où vivent les menus d'un Mac — et non dans la fenêtre,
+où Windows et Linux les dessinent. Ce sont les mêmes menus et les mêmes
+commandes ; ce qui change, c'est l'endroit, et le fait que **Ctrl** se lit
+**⌘** : ⌘O pour importer, ⌘E pour exporter, ⌘Q pour quitter.
+
+Le menu de l'application (À propos d'OpsLog, Masquer, Quitter) et **Édition** —
+avec ⌘X / ⌘C / ⌘V — y sont comme macOS l'attend.
+
 Cette troisième étape, c'est **Gatekeeper**, et mieux vaut la comprendre que la
 combattre. L'application n'est pas signée par un développeur Apple enregistré :
 un Mac qui l'a téléchargée annonce *« OpsLog ne peut pas être ouvert car le
