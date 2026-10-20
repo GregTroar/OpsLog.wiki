@@ -161,6 +161,31 @@ Configure l'hôte et le mot de passe dans Réglages → Antenna Genius.
 
 ---
 
+## qro.cz Easy Controller (commutateur 6 vers 2)
+
+Six antennes, deux radios, par le réseau — **Réglages → Commutateur d'antennes**,
+avec *qro.cz* dans la liste des marques. Donne l'adresse du contrôleur ; le port
+est **59** sur les exemplaires vus jusqu'ici. Pas de mot de passe : le
+contrôleur n'en demande aucun.
+
+Nomme les six antennes et le widget affiche les noms au lieu des numéros.
+
+Le widget est celui de l'Antenna Genius, et la règle du commutateur s'y lit :
+**un 6 vers 2 ne peut pas mettre une antenne sur les deux radios**, et le
+contrôleur refuse sans rien dire — la trame revient inchangée. OpsLog fait
+remonter ce refus jusqu'au widget, pour qu'un bouton qui ne prend pas dise
+pourquoi plutôt que de ne rien faire.
+
+Les marques ne sont **pas exclusives** : une station peut avoir un Antenna
+Genius et un qro.cz en même temps, chacun avec sa case d'activation. La liste
+choisit celui que tu regardes, pas celui que tu possèdes.
+
+> Le protocole n'est pas publié par qro.cz ; celui d'OpsLog a été relevé sur
+> l'interface web du contrôleur. Si une révision de firmware le change, le
+> symptôme sera un widget qui lit le commutateur sans pouvoir le commander.
+
+---
+
 ## Cartes de relais (Station Control)
 
 Des cartes de relais pour commuter antennes et accessoires, avec des boutons
@@ -173,6 +198,12 @@ nommés dans Station Control :
   relais** et **identifiant de session** ne sont nécessaires que si tu les as
   activés sur la page web de la carte — une carte d'usine n'a besoin ni de l'un
   ni de l'autre.
+- **KMTronic USB** (1, 2, 4 ou 8 relais) — la cousine série de la carte WEB
+  ci-dessus, sur un port COM à 9600 bauds. **Elle relit l'état de ses relais**,
+  ce qu'aucune autre carte USB d'ici ne fait : les boutons suivent la carte même
+  si elle a été commandée ailleurs, au lieu d'afficher ce qu'OpsLog a envoyé en
+  dernier. Choisis le port COM et le nombre de voies — ce nombre est confronté à
+  ce que la carte répond, donc une erreur est signalée au lieu d'être crue.
 - **Denkovi** USB (4/8 relais, FT245). Piloté en **FTDI bit-bang, pas par le
   port COM** — tu choisis donc le *numéro de série* de la carte (`DAE0006K`, par
   exemple), pas un port, et le **driver FTDI D2XX** doit être installé. Elle

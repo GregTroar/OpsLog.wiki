@@ -59,6 +59,7 @@ address in the group box listens on unicast instead, and says so in the log.
 | **Relay the WSJT-X stream** | every datagram received, byte for byte | as it arrives |
 | **PstRotator frequency** | `<PST><FREQUENCY>` | frequency change |
 | **N1MM RadioInfo** | N1MM's RadioInfo XML | frequency or mode change |
+| **RF2K-S amplifier** | the same RadioInfo XML, sent to the broadcast address | frequency or mode change |
 | **Custom message** | whatever you write | a trigger you pick |
 
 ### Relay the WSJT-X stream
@@ -85,6 +86,57 @@ would be repeating that mistake.
 
 > If every program involved can do **multicast**, prefer that: each one gets its
 > own copy and no relay is needed. See [[Digital Modes and GridTracker]].
+
+### RF2K-S: the address is the whole configuration
+
+The RF-POWER **RF2K-S** follows the band by reading N1MM's RadioInfo datagram,
+so the format is the row above it. What differs is where it goes: the amplifier
+**listens on its subnet's broadcast address**, not on its own IP — `192.168.1.255`
+on a 192.168.1.x network, port **12060**.
+
+That is why it has a row of its own. An operator copying the N1MM row and
+typing the amplifier's address gets silence, with nothing to see at either end.
+
+OpsLog drives nothing else on this amplifier: RF-POWER publishes no control
+protocol for it, so there is no status card and no OPERATE button — the band
+follows, and the rest is done on the amplifier.
+
+### N1MM Logger+: edits and deletes, not just new contacts
+
+The **N1MM Logger+ (contest XML)** inbound row reads three of its datagrams:
+
+| N1MM sends | when | OpsLog |
+|---|---|---|
+| `contactinfo` | a contact is logged | inserts it |
+| `contactreplace` | a contact is edited | replaces the row it already has |
+| `contactdelete` | a contact is deleted — **and just before every edit** | removes the row |
+
+The row is found by N1MM's own 32-character id, which is the only thing that
+survives an edit: the callsign and the time are exactly what an edit changes.
+It is stored on the QSO (`APP_N1MM_ID`), so it still works after a restart; if
+the id is missing the old callsign and timestamp in the packet are used, within
+the same ±2 minutes the duplicate check allows.
+
+**Port 12060 can be shared.** The socket is opened with SO_REUSEADDR (and
+SO_REUSEPORT where the system has it), so another program already listening on
+12060 keeps working — which is how N1MM expects it to be done. The port is
+yours to set anyway.
+
+**The exchange is mapped, and kept raw.** `section` and `zone` mean whatever the
+contest's rules say: a section, a county, an oblast; CQ zone, sometimes ITU. The
+common reading is written to ARRL_SECT and CQZ, and what was actually sent is
+kept beside it in `APP_N1MM_SECTION`, `APP_N1MM_ZONE`, `APP_N1MM_PREC`,
+`APP_N1MM_CK` and `APP_N1MM_EXCH1` — so nothing is lost to a guess.
+
+`contestname`, `sntnr` / `rcvnr` and `snt` / `rcv` go to CONTEST_ID, STX / SRX
+and RST_SENT / RST_RCVD. The frequency arrives in tens of Hz and the band is
+derived from it; the `band` tag is only a fallback, and it is read with either
+decimal separator (`3.5` or `3,5` — N1MM writes the one Windows is set to).
+
+Every packet is named in the log (`n1mm: logged …`, `n1mm: deleted QSO …`,
+`n1mm: delete … matched no QSO`), which is where to look when a contact did not
+arrive. `IsOriginal=False` — a contact another station on the network logged and
+forwarded — is noted there too.
 
 ### PstRotator: which tracker to select
 

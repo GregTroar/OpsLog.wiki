@@ -17,8 +17,18 @@ ignorés / total — avec les listes d'**erreurs** et de **doublons** dépliable
 
 ### Traitement des doublons
 
-Un **doublon** est un enregistrement portant les mêmes **indicatif + minute UTC
-+ bande + mode** qu'un QSO déjà présent dans le journal. Choisis leur sort :
+Un **doublon** est un enregistrement portant les mêmes **indicatif + bande +
+mode** qu'un QSO déjà présent dans le journal, fait **à moins de deux minutes**
+de celui-ci.
+
+Les deux minutes comptent : un autre logiciel horodate avec sa propre horloge, et
+peut marquer la FIN du contact là où OpsLog marque le début. À la minute exacte,
+un journal exporté de l'un et importé ici revenait en double, chaque ligne à une
+minute d'écart. C'est la fenêtre qu'utilise déjà l'enregistrement automatique par
+UDP — une station travaillée deux fois sur une bande et un mode en moins de deux
+minutes est un doublon pour n'importe quel règlement de concours.
+
+Choisis leur sort :
 
 | Mode | Effet |
 |------|-------|

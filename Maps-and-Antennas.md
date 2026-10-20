@@ -66,6 +66,7 @@ one of these.
 | **Green Heron RT-21 / Hy-Gain DCU-1** | Az | COM port, or TCP | Also Idiom Press Rotor-EZ and RotorCard DXA. Set the RT-21 to DCU-1 / Rotor-EZ — on GS-232 use the GS-232 row instead. With the Ethernet option, TCP reaches it directly; no serial-over-IP bridge. A DCU-1 is 4800 baud; others may differ — match the controller. |
 | **SPID / AlfaSpid** | Az + El (Rot2Prog) | COM port | Native, so PstRotator is not needed in between. See below. |
 | **EasyComm II** | Az + El | COM port or TCP | What SatPC32, Gpredict, Hamlib and K3NG firmware speak — the usual choice for a home-built az/el controller. |
+| **Prosistel** (D series, Combi-Track) | Az, or Az + El | COM port or TCP | Pick the **model** beside it: *D azimuth*, *D elevation*, *Combi-Track* (az + el), or *D elevation with a CBOX azimuth*. It is not a label — see below. |
 
 Each interface carries an **Az** or **Az + El** badge beside its name, so you can
 see at a glance which of your rotors can follow a satellite.
@@ -75,6 +76,20 @@ A 450° mast follows a pass straight through north instead of unwinding. It is
 deliberately absent for PstRotator: PstRotator knows which controller is on the
 other end and does its own overlap, and two programs each deciding to go the
 long way round is how an antenna unwinds mid-pass.
+
+### Prosistel
+
+The four models share one protocol and differ in two things that cannot be
+guessed, which is why the model sits beside the type:
+
+- **The axis letter.** A D azimuth answers on `A`; the elevation half of a
+  Combi-Track is on `B`.
+- **The scale.** A **D speaks whole degrees** and a **Combi-Track speaks
+  tenths**. Choose the wrong one and the antenna turns ten times too far or a
+  tenth of the way — the first command makes it obvious.
+
+Serial is 9600 baud out of the box; over the network it is the controller's
+raw TCP port (4001 on the usual serial-to-Ethernet bridges).
 
 ### SPID / AlfaSpid
 

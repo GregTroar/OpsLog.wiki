@@ -26,6 +26,22 @@ All of them work on Windows, Linux and macOS **except OmniRig**, which is
 Windows COM automation. Serial ports are `COM3` on Windows, `/dev/ttyUSB0` on
 Linux and `/dev/cu.usbserial-…` on a Mac; OpsLog lists what is there.
 
+### The port can be TYPED as well as picked
+
+The port box offers what was detected and accepts anything you write into it.
+
+**That is what Linux needs.** `/dev/ttyUSB0` is handed out in the order devices
+appear, so it moves when another adapter is plugged in or the machine reboots.
+The name that does not move is the by-id path:
+
+```
+/dev/serial/by-id/usb-Silicon_Labs_CP2105_Dual_USB_to_UART_Bridge_Controller_01AE28BA-if00-port0
+```
+
+`ls -l /dev/serial/by-id/` lists them. Paste one in and the radio is found
+whatever number the kernel gave it this time. On Windows the same box takes a
+COM number that never appeared in the list.
+
 Once connected, frequency / band / mode follow the radio, clicking a cluster
 spot tunes the rig, and (for Flex) cluster spots can be pushed to the panadapter.
 

@@ -145,6 +145,31 @@ Configure the host / password in Settings → Antenna Genius.
 
 ---
 
+## qro.cz Easy Controller (6-to-2 antenna switch)
+
+Six antennas, two radios, over the network — **Settings → Antenna switch**, with
+*qro.cz* chosen in the make list. Give the controller's address; the port is
+**59** on the units seen so far. There is no password: the controller asks for
+none.
+
+Name the six antennas and the widget shows the names instead of numbers.
+
+The widget is the A/B one the Antenna Genius uses, and the switch's own rule
+shows through it: **a 6-to-2 cannot put one antenna on both radios**, and the
+controller refuses rather than warns — the frame comes back unchanged. OpsLog
+carries that refusal to the widget so a button that will not take says why,
+instead of simply doing nothing.
+
+The makes are **not exclusive**: a station can run an Antenna Genius and a
+qro.cz at once, each with its own enable box. The list chooses which one you
+are looking at, not which one you have.
+
+> The protocol is not published by qro.cz; OpsLog's was read off the
+> controller's own web interface. If a firmware revision changes it, the
+> symptom is a widget that reads the switch and cannot move it.
+
+---
+
 ## Relay boards (Station Control)
 
 Relay boards for antenna/accessory switching, with named buttons in Station
@@ -156,6 +181,12 @@ Control:
   CGI. Give its IP address and pick the relay count; the **relay password** and
   **session ID** fields are only needed if you enabled them on the board's own
   web page — a factory board needs neither.
+- **KMTronic USB** (1, 2, 4 or 8 relays) — the serial cousin of the WEB board
+  above, on a COM port at 9600 baud. **It reads its relays back**, which no
+  other USB board here does: the buttons follow the board even when something
+  else has switched it, instead of showing what OpsLog last sent. Pick the COM
+  port and the board's channel count — the count is checked against what the
+  board answers, so a wrong one is reported rather than silently believed.
 - **Denkovi** USB (4/8 relays, FT245). Driven over **FTDI bit-bang, not the COM
   port** — so you pick the board's *serial number* (e.g. `DAE0006K`), not a
   port, and the **FTDI D2XX driver** has to be installed. It will show a COM

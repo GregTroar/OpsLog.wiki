@@ -32,6 +32,22 @@ Une fois connecté, fréquence / bande / mode suivent la radio, cliquer un spot 
 cluster accorde la radio, et (sur Flex) les spots du cluster peuvent être
 poussés sur le panadapter.
 
+### Le port peut être SAISI autant que choisi
+
+La case du port propose ce qui a été détecté et accepte tout ce que tu y écris.
+
+**C'est ce qu'il faut sous Linux.** `/dev/ttyUSB0` est attribué dans l'ordre
+d'apparition des appareils : il bouge dès qu'un autre adaptateur est branché ou
+que la machine redémarre. Le nom qui ne bouge pas, c'est le chemin by-id :
+
+```
+/dev/serial/by-id/usb-Silicon_Labs_CP2105_Dual_USB_to_UART_Bridge_Controller_01AE28BA-if00-port0
+```
+
+`ls -l /dev/serial/by-id/` les liste. Colle-en un et la radio est trouvée quel
+que soit le numéro que le noyau lui a donné cette fois-ci. Sous Windows, la même
+case accepte un numéro COM qui n'est jamais apparu dans la liste.
+
 ## Plusieurs radios
 
 Réglages → CAT contient une **configuration distincte par radio**, et tout ce

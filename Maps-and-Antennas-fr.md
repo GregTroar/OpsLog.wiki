@@ -69,6 +69,7 @@ pas de rotor ; elle en choisit un parmi ceux-là.
 | **Green Heron RT-21 / Hy-Gain DCU-1** | Az | Port COM, ou TCP | Aussi Idiom Press Rotor-EZ et RotorCard DXA. Règle le RT-21 sur DCU-1 / Rotor-EZ — en GS-232, utilise plutôt la ligne GS-232. Avec l'option Ethernet, le TCP l'atteint directement, sans pont série-IP. Un DCU-1 est à 4800 bauds ; d'autres peuvent différer — reprends la vitesse du contrôleur. |
 | **SPID / AlfaSpid** | Az + Él (Rot2Prog) | Port COM | Natif, donc PstRotator n'est pas nécessaire entre les deux. Voir plus bas. |
 | **EasyComm II** | Az + Él | Port COM ou TCP | Ce que parlent SatPC32, Gpredict, Hamlib et le firmware K3NG — le choix habituel pour un contrôleur azimut/élévation fait maison. |
+| **Prosistel** (série D, Combi-Track) | Az, ou Az + Él | Port COM ou TCP | Choisis le **modèle** à côté : *série D azimut*, *série D élévation*, *Combi-Track* (az + él) ou *élévation D avec azimut CBOX*. Ce n'est pas une étiquette — voir plus bas. |
 
 Chaque interface porte un badge **Az** ou **Az + Él** à côté de son nom, pour
 que tu voies d'un coup d'œil lesquels de tes rotors peuvent suivre un satellite.
@@ -79,6 +80,20 @@ lieu de se dévider. Elle est volontairement absente pour PstRotator :
 PstRotator sait quel contrôleur est au bout et gère son propre recouvrement, et
 deux logiciels décidant chacun de passer par le long chemin, c'est exactement
 comme une antenne se dévide en pleine course.
+
+### Prosistel
+
+Les quatre modèles partagent un seul protocole et diffèrent sur deux points
+qui ne se devinent pas — d'où le modèle à côté du type :
+
+- **La lettre d'axe.** Un D azimut répond sur `A` ; la moitié élévation d'un
+  Combi-Track est sur `B`.
+- **L'échelle.** Un **D parle en degrés entiers**, un **Combi-Track en
+  dixièmes**. Mauvais choix et l'antenne tourne dix fois trop loin, ou dix fois
+  trop peu — la première commande le montre.
+
+En série c'est 9600 bauds d'origine ; par le réseau, le port TCP brut du
+contrôleur (4001 sur les passerelles série-Ethernet habituelles).
 
 ### SPID / AlfaSpid
 

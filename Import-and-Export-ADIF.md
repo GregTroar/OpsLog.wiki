@@ -16,8 +16,17 @@ skipped / total — with expandable **error** and **duplicate** lists.
 
 ### Duplicate handling
 
-A **duplicate** is a record with the same **callsign + UTC minute + band + mode**
-as a QSO already in the logbook. Pick how they are treated:
+A **duplicate** is a record with the same **callsign + band + mode** as a QSO
+already in the logbook, made **within two minutes** of it.
+
+The two minutes matter: another program stamps its own clock, and may stamp the
+END of a contact where OpsLog stamped the start. On the exact minute alone, a
+log exported from one and imported here came back as a second copy of every
+row, a minute apart. It is the same window the UDP auto-log uses — a station
+worked twice on one band and mode inside two minutes is a duplicate by any
+contest's rules.
+
+Pick how they are treated:
 
 | Mode | What it does |
 |------|--------------|

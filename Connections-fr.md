@@ -62,6 +62,7 @@ dans le journal.
 | **Relayer le flux WSJT-X** | chaque datagramme reçu, octet pour octet | à l'arrivée |
 | **Fréquence PstRotator** | `<PST><FREQUENCY>` | changement de fréquence |
 | **N1MM RadioInfo** | le XML RadioInfo de N1MM | changement de fréquence ou de mode |
+| **Ampli RF2K-S** | le même XML RadioInfo, envoyé à l'adresse de diffusion | changement de fréquence ou de mode |
 | **Message personnalisé** | ce que tu écris | un déclencheur que tu choisis |
 
 ### Relayer le flux WSJT-X
@@ -89,6 +90,59 @@ le transmettre en aval serait répéter cette erreur.
 > Si tous les logiciels concernés savent faire du **multicast**, préfère-le :
 > chacun reçoit sa propre copie et aucun relais n'est nécessaire. Voir
 > [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr).
+
+### RF2K-S : l'adresse, c'est toute la configuration
+
+Le **RF2K-S** de RF-POWER suit la bande en lisant le datagramme RadioInfo de
+N1MM : le format est donc celui de la ligne au-dessus. Ce qui change, c'est la
+destination — l'ampli **écoute l'adresse de diffusion de son sous-réseau**, pas
+sa propre IP : `192.168.1.255` sur un réseau 192.168.1.x, port **12060**.
+
+D'où une ligne à lui. Recopier la ligne N1MM en tapant l'adresse de l'ampli
+donne le silence, sans rien à voir d'un côté ni de l'autre.
+
+OpsLog ne commande rien d'autre sur cet ampli : RF-POWER ne publie aucun
+protocole de contrôle, donc pas de carte d'état ni de bouton OPERATE — la bande
+suit, le reste se fait sur l'ampli.
+
+### N1MM Logger+ : les modifications et les suppressions, pas seulement les nouveaux contacts
+
+La ligne entrante **N1MM Logger+ (XML de concours)** lit trois de ses datagrammes :
+
+| N1MM envoie | quand | OpsLog |
+|---|---|---|
+| `contactinfo` | un contact est enregistré | l'insère |
+| `contactreplace` | un contact est modifié | remplace la ligne qu'il a déjà |
+| `contactdelete` | un contact est supprimé — **et juste avant chaque modification** | supprime la ligne |
+
+La ligne est retrouvée par l'identifiant de 32 caractères propre à N1MM, le seul
+qui survive à une modification : l'indicatif et l'heure sont justement ce qu'une
+modification change. Il est stocké sur le QSO (`APP_N1MM_ID`), donc ça marche
+encore après un redémarrage ; s'il manque, l'ancien indicatif et l'ancienne
+heure du paquet servent à retrouver la ligne, dans les ±2 minutes que tolère le
+contrôle de doublons.
+
+**Le port 12060 peut être partagé.** La prise est ouverte avec SO_REUSEADDR (et
+SO_REUSEPORT là où le système l'a), donc un autre programme déjà à l'écoute sur
+12060 continue de fonctionner — c'est ainsi que N1MM recommande de faire. Le
+port reste réglable.
+
+**L'échange est converti, et conservé brut.** `section` et `zone` veulent dire
+ce que le règlement du concours décide : une section, un comté, un oblast ; zone
+CQ, parfois ITU. La lecture la plus courante est écrite dans ARRL_SECT et CQZ, et
+ce qui a réellement été envoyé est conservé à côté dans `APP_N1MM_SECTION`,
+`APP_N1MM_ZONE`, `APP_N1MM_PREC`, `APP_N1MM_CK` et `APP_N1MM_EXCH1` — rien n'est
+perdu au profit d'une supposition.
+
+`contestname`, `sntnr` / `rcvnr` et `snt` / `rcv` vont dans CONTEST_ID, STX / SRX
+et RST_SENT / RST_RCVD. La fréquence arrive en dizaines de Hz et la bande en est
+déduite ; le tag `band` n'est qu'un repli, lu avec l'un ou l'autre séparateur
+décimal (`3.5` ou `3,5` — N1MM écrit celui de Windows).
+
+Chaque paquet est nommé dans le journal (`n1mm: logged …`, `n1mm: deleted QSO …`,
+`n1mm: delete … matched no QSO`) : c'est là qu'il faut regarder quand un contact
+n'est pas arrivé. `IsOriginal=False` — un contact enregistré et retransmis par
+une autre station du réseau — y est signalé aussi.
 
 ### PstRotator : quel tracker choisir
 
