@@ -10,6 +10,25 @@ n'est pas traité comme un nœud mort — le silence conserve sa session, son
 identification et ses filtres. L'onglet Cluster et le volet cluster de la vue
 principale partagent le même flux en direct.
 
+### Une couleur par nœud
+
+**Autant de serveurs que tu veux** peuvent recevoir une **couleur pour l'heure
+des spots** — chaque nœud a le champ dans sa propre fenêtre d'édition (Réglages
+→ Cluster). L'heure de chaque spot qu'un nœud envoie s'affiche alors dans cette
+couleur dans la grille.
+
+Ça répond vite à une question : *est-ce mon propre skimmer qui l'a entendu ?*
+Une station que ton skimmer local a copiée est une station que tu peux
+travailler maintenant ; le même indicatif relayé par un nœud à trois continents
+de là, souvent pas. La colonne source dit la même chose, mais elle est masquée
+par défaut parce que c'est le même mot sur quatre cents lignes de suite — la
+couleur, elle, ne coûte aucune largeur.
+
+Laisse vide pour aucune couleur, ce que tous les nœuds ont au départ. Donner
+une couleur à un nœud repeint les spots déjà à l'écran, pas seulement les
+suivants. Un spot venu d'un nœud que tu as depuis supprimé garde la couleur
+avec laquelle il est arrivé.
+
 ## La barre latérale de filtres
 
 Une **barre latérale de filtres** qui s'affiche ou se masque (partagée par

@@ -18,6 +18,77 @@ et les contacts derrière une case — et se cumule avec le filtre
 contacté/confirmé, si bien que « contacté en CW mais pas confirmé en CW » est un
 seul clic. Les listes de références se trient par référence ou par description.
 
+## La matrice des états US
+
+Le WAS se travaille état par état **et bande par bande**, et un total n'aide pas
+dans les secondes où tu décides d'appeler ou non. Saisis un indicatif américain
+et un sixième onglet apparaît à côté de *Stats / Info / Awards*, **portant le
+nom de l'état** (NJ, KS…). Il affiche la même matrice bande × mode que celle des
+entités — pour l'état de cette station.
+
+Les couleurs parlent de l'état : contacté, confirmé. La pastille parle toujours
+de l'indicatif : tu vois d'un coup si le créneau comble un trou WAS et si cette
+station-là y serait un doublon.
+
+L'Alaska et Hawaï sont inclus : ce sont des entités DXCC distinctes, et les deux
+comptent pour le WAS.
+
+L'onglet n'est proposé que si la station a un état, et il est placé **en
+dernier** : son apparition ne déplace jamais les cinq onglets que ton œil et tes
+touches de fonction connaissent déjà. **F6** y va tant qu'il est là.
+
+*Réglages → Général → Ouvrir l'onglet États US sur un indicatif américain* le
+sélectionne tout seul. **Désactivé** par défaut, et il suit l'ÉTAT, pas
+les frappes : un annuaire qui renvoie le même état ne ramènera pas l'onglet
+pendant que tu lis autre chose.
+
+## Variantes — DXCC, 5BDXCC, DXCC CW…
+
+Le DXCC n'est pas un diplôme, mais une famille. L'ARRL délivre un DXCC Mixte,
+un DXCC CW, un DXCC Phonie, un DXCC Numérique, le 5-Band DXCC et un DXCC par
+bande — et une carte créditée à l'un d'eux ne compte que pour celui-là.
+
+Le panneau garde donc **un seul DXCC**, avec une liste de **variantes** à côté.
+Choisis *CW* et toute la page — bandes, décomptes, matrice, contacts derrière
+une case — est recalculée sur les seuls contacts CW. Choisis **5-Band DXCC** et
+seules les bandes 80, 40, 20, 15 et 10 m s'affichent, celles dont le diplôme
+est fait.
+
+Les boutons de mode disparaissent tant qu'une variante est choisie : la
+variante dit déjà quels modes comptent, et un *DXCC CW* filtré sur Phonie n'a
+aucun sens.
+
+Une variante fait partie du JSON du diplôme : un diplôme à toi peut en avoir
+aussi — une liste `variants`, chacune nommant les bandes, modes ou émission
+qu'elle retient.
+
+## W, C, V — et S, G
+
+Chaque case de la matrice porte une lettre :
+
+| | |
+|---|---|
+| **W** | contacté |
+| **C** | confirmé (une QSL, eQSL, une carte) |
+| **V** | validé — LoTW, ou ce que le diplôme reconnaît comme preuve |
+| **S** | soumis pour crédit |
+| **G** | crédit accordé |
+
+**S** et **G** viennent des champs ADIF `CREDIT_SUBMITTED` et `CREDIT_GRANTED`
+du QSO, comparés aux codes que la variante déclare (`DXCC_BAND`,
+`DXCC_MODE`…). Ils sont le bout du chemin et passent devant le reste : un
+créneau envoyé à l'ARRL est plus avancé qu'une concordance LoTW — c'est la
+vraie question posée à cette matrice, *qu'est-ce qui est encore en vol*.
+
+**Mettre à jour les crédits**, dans le QSL Manager avec LoTW sélectionné,
+demande à LoTW quelles confirmations il a appliquées à un diplôme et les
+reporte sur tes contacts. Tu peux aussi poser les champs à la main, sur un QSO
+ou sur une sélection, depuis la grille des QSO récents.
+
+Les deux sont **fusionnés, jamais remplacés** : un crédit que tu as saisi pour
+une carte papier envoyée à l'ARRL survit à tous les téléchargements, et ceux de
+LoTW viennent s'ajouter à côté.
+
 ## Une période : cette année, l'année dernière, ou deux dates
 
 À côté du filtre de mode, il y a une **période** : **Tout**, **Cette année**,

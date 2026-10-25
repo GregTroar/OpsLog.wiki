@@ -18,6 +18,74 @@ behind a cell — and stacks with the worked/confirmed filter, so "worked on CW
 but not confirmed on CW" is one click. Reference lists sort by reference or by
 description.
 
+## The US state matrix
+
+WAS is worked state by state **and band by band**, and a total does not help in
+the seconds you have to decide whether to call. Type a US callsign and a sixth
+tab appears beside *Stats / Info / Awards*, **labelled with the state itself**
+(NJ, KS…). It shows the same band × mode matrix the entity one does — for that
+station's state.
+
+The colours mean the state: worked, confirmed. The dot still means the
+callsign, so you can see at once whether the slot fills a WAS hole and whether
+this very station would be a dupe on it.
+
+It covers Alaska and Hawaii too: they are separate DXCC entities and both count
+for WAS.
+
+The tab is offered only when the station has a state, and it sits **last** so
+that its appearing never moves the five tabs your eye and your F-keys already
+know. **F6** reaches it while it is there.
+
+*Settings → General → Open the US States tab on a US callsign* selects it by
+itself. It is **off** by default, and it follows the STATE rather
+than the keystrokes: a lookup refreshing the same state will not yank the tab
+back while you are reading something else.
+
+## Variants — DXCC, 5BDXCC, DXCC CW…
+
+DXCC is not one award. The ARRL issues DXCC Mixed, DXCC CW, DXCC Phone, DXCC
+Digital, 5-Band DXCC and a DXCC for each band, and a card credited to one of
+them counts for that one alone.
+
+So the awards panel keeps **one DXCC** with a **variant** list beside it. Pick
+*CW* and the whole page — bands, counts, matrix, the contacts behind a cell —
+is recomputed over CW contacts only. Pick **5-Band DXCC** and only 80, 40, 20,
+15 and 10 m are shown, the five bands the award is made of.
+
+The mode buttons disappear while a variant is selected: the variant already
+says which modes count, and *DXCC CW* filtered on Phone means nothing.
+
+A variant is part of the award's JSON, so an award of your own can have them
+too — a list of `variants`, each naming the bands, modes or emission it keeps.
+
+## W, C, V — and S, G
+
+Each cell of the matrix carries a letter:
+
+| | |
+|---|---|
+| **W** | worked |
+| **C** | confirmed (a QSL, eQSL, a card) |
+| **V** | validated — LoTW, or whatever the award calls proof |
+| **S** | submitted for credit |
+| **G** | credit granted |
+
+**S** and **G** come from the ADIF `CREDIT_SUBMITTED` and `CREDIT_GRANTED`
+fields of the QSO, matched against the award codes the variant declares
+(`DXCC_BAND`, `DXCC_MODE`…). They are the end of the road and outrank the
+rest: a slot sent to the ARRL is further along than a LoTW match, which is the
+question this matrix is really asked — *what is still in flight*.
+
+**Update credits** in the QSL Manager (with LoTW selected) asks LoTW which
+confirmations it has applied to an award and copies them onto your contacts.
+You can also set the fields by hand, on one QSO or on a selection, from the
+Recent QSOs grid.
+
+The two are **merged, never replaced**: a credit you typed in for a paper card
+you posted to the ARRL survives every download, and LoTW's own credits are
+added beside it.
+
 ## A period: this year, last year, or two dates
 
 Beside the mode filter there is a **period**: **All**, **This year**, **Last

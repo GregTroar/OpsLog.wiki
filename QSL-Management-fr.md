@@ -108,6 +108,26 @@ et ta station location dans les réglages.
   aucun besoin. C'est forcé quand tu ajoutes les QSO absents, qui n'ont pas
   d'autre source pour ces champs.
 
+
+> **« TQSL n'a rien signé » / 0 QSO traité.** Deux causes, et la première est
+> celle qui mord un log importé d'un autre logiciel.
+>
+> **Un champ que TQSL refuse.** TQSL vérifie la **zone CQ**, la zone ITU,
+> l'état et le comté de chaque contact face à son entité DXCC — et en mode
+> batch, **un seul mauvais contact fait avorter tout le fichier**. Un QSO
+> portant la zone 4 là où l'entité dit 5 signe donc *zéro* QSO, ce qui
+> ressemble à un problème de certificat sans en être un. La plainte par QSO
+> est dans les lignes imprimées par TQSL, au-dessus du résumé. Corrige le
+> champ sur les contacts (la grille des QSO récents édite une sélection d'un
+> coup) et renvoie.
+>
+> **La station location est pour un autre indicatif.** Une Station Location est
+> liée à un certificat, donc à un indicatif : une location créée pour `W1AW`
+> ne signe rien dans un log fait en `N8HO`. Le nom que tu lui as donné
+> (« Maison », « North Lewisburg ») n'entre pas en jeu — seuls comptent son
+> indicatif et les dates de validité de son certificat, dans lesquelles les
+> contacts doivent tomber.
+
 **HamQTH** n'a pas d'envoi partiel. Envoyer ton log envoie **tout, en un seul
 fichier, et cela REMPLACE ce qui est sur le site** — tout ce qui est sur HamQTH
 et absent de ton log OpsLog est perdu. OpsLog demande avant de le faire.
@@ -221,3 +241,10 @@ QSO et envoyée à l'adresse trouvée par la recherche QRZ/HamQTH.
 > Outlook/Hotmail désactivent le SMTP en authentification simple — passe par
 > **Gmail avec un mot de passe d'application**, ou un mot de passe d'application
 > Microsoft.
+
+---
+
+## QSL papier
+
+Répondre aux cartes qui arrivent — retrouver ce que tu dois, le mettre en file
+et imprimer les étiquettes — a sa propre page : **[Étiquettes QSL](QSL-Labels-fr)**.

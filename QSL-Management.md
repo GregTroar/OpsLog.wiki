@@ -105,6 +105,24 @@ station location in Settings.
   on when you add the QSOs not found, which have no other source for those
   fields.
 
+
+> **"TQSL signed nothing" / 0 QSOs processed.** Two causes, and the first is
+> the one that bites a log imported from another program.
+>
+> **A field TQSL refuses.** TQSL checks the **CQ zone**, the ITU zone, the
+> state and the county of each contact against its DXCC entity — and in batch
+> mode **one bad contact aborts the whole file**. A single QSO carrying zone 4
+> where the entity says 5 therefore signs *zero* QSOs, which looks exactly like
+> a certificate problem and is not one. The per-QSO complaint is in the lines
+> TQSL printed, above the summary. Fix the field on the contacts (the Recent
+> QSOs grid edits a selection at once) and send again.
+>
+> **The station location is for another callsign.** A Station Location is tied
+> to one certificate, hence one call: a location created for `W1AW` signs
+> nothing in a log made as `N8HO`. The name you gave it ("Home", "North
+> Lewisburg") has no bearing — only its callsign, and its certificate's
+> validity dates, which the contacts must fall inside.
+
 **HamQTH** has no partial upload. Sending your log sends **the whole thing in
 one file, and it REPLACES what is on the site** — anything on HamQTH that is not
 in your OpsLog log is gone. OpsLog asks before doing it.
@@ -208,3 +226,10 @@ address found by the QRZ/HamQTH lookup.
 
 > Outlook/Hotmail disable basic-auth SMTP — use **Gmail with an app password**,
 > or a Microsoft app password.
+
+---
+
+## Paper QSL
+
+Answering the cards that arrive — finding what you owe, queueing it and
+printing the labels — is its own page: **[[QSL Labels]]**.

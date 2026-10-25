@@ -9,6 +9,23 @@ Add multiple cluster servers (Settings). They auto-reconnect; one is the
 — silence keeps its session, login and filters. The Cluster tab and the
 Main-view cluster pane share the same live feed.
 
+### A colour per node
+
+**Any number of servers** can be given a **spot time colour** — each node has
+the field in its own edit window (Settings → Cluster). The time of every spot a
+node sends is then shown in that colour in the cluster grid.
+
+It answers one question quickly: *did my own skimmer hear this?* A station your
+local skimmer copied is one you can work now; the same callsign relayed from a
+node three continents away often is not. The source column says the same thing,
+but it is off by default because it is the same word on four hundred
+consecutive rows — the colour costs no width.
+
+Leave it empty for no colour, which is what every node starts with. Giving a
+node a colour repaints the spots already on screen, not only the ones that
+arrive next. A spot from a node you have since deleted keeps the colour it
+arrived with.
+
 ## Filter sidebar
 
 A show/hide **filter sidebar** (shared by the Cluster tab and the Main pane):

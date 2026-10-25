@@ -42,6 +42,7 @@
 - [[Awards]]
 - [[QSL Management]]
 - [[QSL Card Designer]]
+- [[QSL Labels]]
 
 **Reference**
 - [[Settings and Data]]
@@ -92,6 +93,7 @@
 - [Diplômes](Awards-fr)
 - [Gestion des QSL](QSL-Management-fr)
 - [Créateur de cartes QSL](QSL-Card-Designer-fr)
+- [Étiquettes QSL](QSL-Labels-fr)
 
 **Référence**
 - [Réglages et données](Settings-and-Data-fr)

@@ -74,6 +74,28 @@ OpsLog crée sa base locale.
 > démarrage. Voir [Réglages et données](Settings-and-Data-fr) et
 > [Windows, Linux et macOS](Platforms-fr).
 
+## Versions de test (beta)
+
+OpsLog cherche ses mises à jour sur le canal normal. Une **beta** est publiée en
+pré-version et le vérificateur l'ignore : tu n'en verras jamais une par hasard.
+
+Pour les recevoir, saisis le **code beta** que l'auteur t'a donné dans
+*Réglages → Général*, juste au-dessus des réglages de la vue principale. Le
+champ affiche **actif** dès qu'il reconnaît le code, et **code inconnu** sinon —
+une faute de frappe ne passe jamais pour « pas de beta disponible ». Le
+vérificateur propose alors une beta quand il y en a une, la notification porte
+une pastille **BETA**, et la version dans la barre d'état aussi : un rapport de
+bug qui ne dit pas de quelle version il vient est un rapport sur un autre
+logiciel.
+
+Une beta est numérotée d'après la version qu'elle prépare, avec une lettre :
+**0.51.20b** est la beta de la 0.51.20. Quand la 0.51.20 sort, elle est **plus
+récente** que la beta et le vérificateur la propose — un testeur ne reste donc
+jamais bloqué sur une pré-version.
+
+Effacer le code te remet sur le canal normal à la prochaine vérification. La
+version en place reste : c'est la prochaine sortie stable qui la remplace.
+
 ## Compiler depuis les sources (développeurs)
 
 OpsLog est construit avec **Wails v2.11**.

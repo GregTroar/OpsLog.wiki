@@ -67,6 +67,27 @@ creates its local database.
 > macOS, it goes to the user library instead. The exact path is printed in the
 > log at startup. See [[Settings and Data]] and [[Platforms]].
 
+## Beta builds
+
+OpsLog checks for updates on the ordinary release channel. A **beta** is
+published as a pre-release and the updater ignores it, so you never see one by
+accident.
+
+To receive them, enter the **beta code** the author gave you in *Settings →
+General*, just above the Main view settings. The field says **active** once it
+recognises the code, and **unknown code** if it does not — a typo never passes
+for "no betas available". From then on the updater offers a beta when there is
+one, the notification carries a **BETA** badge, and so does the version in the
+status bar: a bug report that does not say which build it came from is a bug
+report about the wrong program.
+
+A beta is numbered after the version it leads to, with a letter: **0.51.20b** is
+the beta of 0.51.20. When 0.51.20 is published it is **newer** than the beta and
+the updater offers it, so a tester never gets stranded on a pre-release.
+
+Clearing the code puts you back on the ordinary channel at the next check. The
+build you are running stays — the next stable release replaces it.
+
 ## Building from source (developers)
 
 OpsLog is built with **Wails v2.11**.
