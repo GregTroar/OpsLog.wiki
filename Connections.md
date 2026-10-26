@@ -26,6 +26,67 @@ that does not work can be diagnosed rather than guessed at — see
 | **N1MM Logger+** | N1MM | Its XML contact record. |
 | **Remote callsign** | DXHunter and similar | A callsign — and optionally a frequency and mode — to load into the entry form and tune to. |
 
+### What arrives, on the wire
+
+Real datagrams, so a program on the other side can be checked against something
+rather than guessed at. Every one of them is written to the application log as
+it arrives.
+
+**ADIF over UDP** — one record, the tags in any order, `<EOR>` at the end. The
+number after the colon is the length of the value, in characters:
+
+```
+<CALL:4>VP5G <QSO_DATE:8>20261026 <TIME_ON:6>142315 <BAND:3>30m <MODE:3>FT8
+<FREQ:9>10.136000 <RST_SENT:3>-14 <RST_RCVD:3>-12 <GRIDSQUARE:4>FL31
+<STATION_CALLSIGN:5>F4BPO <EOR>
+```
+
+(broken over three lines to fit this page — on the wire it is one.)
+
+**N1MM Logger+** — `<contactinfo>` for a new contact, `<contactreplace>` for an
+edit and `<contactdelete>` for a removal, all carrying the same fields. `band`
+is the band edge in MHz, the frequencies are in **tens of Hz**, and the
+timestamp is UTC:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<contactinfo>
+  <app>N1MMLogger+</app>
+  <ID>a1b2c3d4e5f60718293a4b5c6d7e8f90</ID>
+  <contestname>CQ-WW-CW</contestname>
+  <timestamp>2026-10-26 14:23:15</timestamp>
+  <mycall>F4BPO</mycall>
+  <band>14</band>
+  <rxfreq>1402550</rxfreq>
+  <txfreq>1402550</txfreq>
+  <mode>CW</mode>
+  <call>VP5G</call>
+  <snt>599</snt><sntnr>14</sntnr>
+  <rcv>599</rcv><rcvnr>08</rcvnr>
+  <gridsquare>FL31</gridsquare>
+  <IsOriginal>True</IsOriginal>
+</contactinfo>
+```
+
+`<ID>` is the one field that matters for an edit: the callsign and the time
+both change under one, which is exactly when the contact has to be found again.
+`IsOriginal=False` marks a contact logged by another station on the network.
+
+**Remote callsign** — plain text, tags run together, no spaces. The callsign
+alone fills the entry field; the two optional tags also tune the radio:
+
+```
+<CALLSIGN>VP5G
+<CALLSIGN>VP5G<FREQ>10.136<MODE>FT8
+```
+
+The frequency is accepted in MHz, kHz or Hz — whichever of the three lands in
+an amateur band is the one that was meant, and a value that lands in none is
+refused rather than guessed at.
+
+**WSJT-X / JTDX / MSHV** is a binary protocol, not text — its frame is in the
+outbound section below.
+
 ### Multicast or unicast?
 
 WSJT-X and MSHV normally broadcast to a **multicast group** (usually
@@ -61,6 +122,62 @@ address in the group box listens on unicast instead, and says so in the log.
 | **N1MM RadioInfo** | N1MM's RadioInfo XML | frequency or mode change |
 | **RF2K-S amplifier** | the same RadioInfo XML, sent to the broadcast address | frequency or mode change |
 | **Custom message** | whatever you write | a trigger you pick |
+
+### What goes on the wire
+
+**ADIF message** — the contact as a single ADIF record, the same shape the
+inbound reader above accepts. One datagram per QSO logged.
+
+**WSJT-X logged QSO** — two binary datagrams per contact, *QSO Logged* (type 5)
+then *Logged ADIF* (type 12), which is exactly what WSJT-X itself sends. Every
+frame starts with the same twelve bytes, and each string is a 4-byte big-endian
+length followed by its bytes:
+
+```
+ad bc cb da                  magic
+00 00 00 02                  schema 2 (what WSJT-X 2.x speaks)
+00 00 00 0c                  message type — 12, Logged ADIF (05 for QSO Logged)
+00 00 00 06                  string length
+4f 70 73 4c 6f 67            "OpsLog" — the sending program
+00 00 00 6d                  string length
+3c 43 41 4c 4c 3a 34 3e …    "<CALL:4>VP5G …" — the ADIF record
+```
+
+Which of the two a receiver takes is its own business: some read the structured
+message, others the ADIF.
+
+**PstRotator frequency** — one tag, the frequency in **tens of Hz**
+(14 025 500 Hz → 1 402 550):
+
+```
+<PST><FREQUENCY>1402550</FREQUENCY></PST>
+```
+
+**N1MM RadioInfo** — and the **RF2K-S** row sends the same thing to the
+broadcast address. `<Freq>` and `<TXFreq>` are in tens of Hz:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RadioInfo>
+  <StationName>F4BPO</StationName>
+  <RadioNr>1</RadioNr>
+  <Freq>1402550</Freq>
+  <TXFreq>1402550</TXFreq>
+  <Mode>CW</Mode>
+  <OpCall>F4BPO</OpCall>
+  <IsRunning>True</IsRunning>
+  <FocusEntry>0</FocusEntry>
+  <Antenna>0</Antenna>
+  <Rotors></Rotors>
+  <FocusRadioNr>1</FocusRadioNr>
+  <IsStereo>False</IsStereo>
+  <ActiveRadioNr>1</ActiveRadioNr>
+</RadioInfo>
+```
+
+It goes out on one line, without the indentation shown here. A receiver that
+only wants the frequency can ignore the rest — those fields are there because
+N1MM sends them, not because OpsLog has something to say with each.
 
 ### Relay the WSJT-X stream
 

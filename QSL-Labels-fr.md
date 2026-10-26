@@ -240,6 +240,37 @@ contient sont vides. Une station sans manager imprime **To: 4S7AB**, et non
 
 ---
 
+## 8. Partager une étiquette avec un autre opérateur
+
+Un dessin est lié au **rouleau** pour lequel il a été fait — sa taille et ses
+marges non imprimables — et ce rouleau est une entrée à part, parce qu'un
+rouleau porte plusieurs dessins. C'est pour ça qu'un dessin ne peut pas être
+simplement copié : sur une autre machine, le rouleau qu'il désigne est un
+autre, ou aucun.
+
+Donc l'icône **Télécharger** sur un dessin du Créateur d'étiquettes écrit un
+seul fichier `.oplabel` qui contient **les deux** : le dessin et le rouleau
+qu'il lui faut, marges comprises — y compris tes propres corrections dessus.
+
+Le bouton **Importer**, à côté de *Nouvelle QSO* / *Nouvelle adresse*, en
+relit un, et cherche le rouleau avant de regarder le dessin :
+
+1. un de tes rouleaux au **même nom** (c'est une référence : DK-11201 est
+   DK-11201 sur tous les bureaux), sinon
+2. un de **même géométrie**, pour qu'un rouleau nommé dans une autre langue
+   soit reconnu au lieu d'être dupliqué, sinon
+3. le rouleau est **créé** — et la ligne sous la barre d'outils te le dit.
+
+Un import est toujours un **nouveau** dessin, jamais un écrasement : un
+fichier arrive d'ailleurs, et tu ne peux pas savoir sur quoi il tomberait. Un
+nom que tu utilises déjà reçoit un numéro.
+
+> C'est comme ça que le catalogue grandit. Si tu as dessiné une étiquette pour
+> une imprimante ou un rouleau qu'OpsLog ne fournit pas, exporte-la et
+> envoie-la — elle pourra partir dans la version suivante pour tout le monde.
+
+---
+
 ## Limites actuelles
 
 - **Rouleaux seulement.** Un format d'étiquette est une étiquette unique (les

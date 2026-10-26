@@ -233,6 +233,36 @@ dangling word.
 
 ---
 
+## 8. Sharing a label with another operator
+
+A design is tied to the **roll** it was drawn for — its size and its
+unprintable margins — and that roll is a separate entry, because one roll
+carries many designs. Which is why a design cannot simply be copied: on
+another machine the roll it points at is a different one, or none.
+
+So the **Download** icon on a design in the Label Designer writes a single
+`.oplabel` file containing **both**: the design and the roll it needs, margins
+included — your own corrections to them among them.
+
+The **Import** button beside *New QSO* / *New address* reads one back, and
+looks for the roll before it looks at the design:
+
+1. a roll of yours with the **same name** (a part number: DK-11201 is DK-11201
+   on anybody's desk), else
+2. one with the **same geometry**, so a roll named in another language is
+   matched rather than duplicated, else
+3. the roll is **created** — and the line under the toolbar tells you so.
+
+An import is always a **new** design, never an overwrite: a file arrives from
+somewhere else, and you have no way of knowing what it would land on. A name
+you already use gets a number after it.
+
+> This is how the catalogue grows. If you have drawn a label for a printer or
+> a roll that OpsLog does not ship, export it and send it in — it can go in
+> the next version for everybody.
+
+---
+
 ## Current limits
 
 - **Roll stock only.** Label sizes are a single label (the Brother DK rolls and

@@ -26,6 +26,69 @@ voir [Dépannage](Troubleshooting-fr) pour savoir où vit le journal.
 | **N1MM Logger+** | N1MM | Son enregistrement de contact en XML. |
 | **Indicatif distant** | DXHunter et similaires | Un indicatif — et éventuellement une fréquence et un mode — à charger dans le formulaire et sur lequel s'accorder. |
 
+### Ce qui arrive, sur le fil
+
+De vrais datagrammes, pour que le logiciel d'en face se vérifie au lieu de se
+deviner. Chacun est écrit dans le journal de l'application à son arrivée.
+
+**ADIF en UDP** — un enregistrement, les balises dans n'importe quel ordre,
+`<EOR>` à la fin. Le nombre après les deux-points est la longueur de la valeur,
+en caractères :
+
+```
+<CALL:4>VP5G <QSO_DATE:8>20261026 <TIME_ON:6>142315 <BAND:3>30m <MODE:3>FT8
+<FREQ:9>10.136000 <RST_SENT:3>-14 <RST_RCVD:3>-12 <GRIDSQUARE:4>FL31
+<STATION_CALLSIGN:5>F4BPO <EOR>
+```
+
+(coupé en trois lignes pour tenir dans la page — sur le fil il n'y en a qu'une.)
+
+**N1MM Logger+** — `<contactinfo>` pour un nouveau contact, `<contactreplace>`
+pour une modification et `<contactdelete>` pour une suppression, tous avec les
+mêmes champs. `band` est le bord de bande en MHz, les fréquences sont en
+**dizaines de Hz**, et l'horodatage est en UTC :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<contactinfo>
+  <app>N1MMLogger+</app>
+  <ID>a1b2c3d4e5f60718293a4b5c6d7e8f90</ID>
+  <contestname>CQ-WW-CW</contestname>
+  <timestamp>2026-10-26 14:23:15</timestamp>
+  <mycall>F4BPO</mycall>
+  <band>14</band>
+  <rxfreq>1402550</rxfreq>
+  <txfreq>1402550</txfreq>
+  <mode>CW</mode>
+  <call>VP5G</call>
+  <snt>599</snt><sntnr>14</sntnr>
+  <rcv>599</rcv><rcvnr>08</rcvnr>
+  <gridsquare>FL31</gridsquare>
+  <IsOriginal>True</IsOriginal>
+</contactinfo>
+```
+
+`<ID>` est le seul champ qui compte pour une modification : l'indicatif et
+l'heure changent tous les deux quand on modifie, c'est-à-dire précisément quand
+il faut retrouver le contact. `IsOriginal=False` marque un contact journalisé
+par un autre poste du réseau.
+
+**Indicatif distant** — du texte simple, balises collées, sans espaces.
+L'indicatif seul remplit le champ de saisie ; les deux balises facultatives
+accordent aussi la radio :
+
+```
+<CALLSIGN>VP5G
+<CALLSIGN>VP5G<FREQ>10.136<MODE>FT8
+```
+
+La fréquence est acceptée en MHz, en kHz ou en Hz — celle des trois qui tombe
+dans une bande amateur est celle qui était voulue, et une valeur qui ne tombe
+dans aucune est refusée plutôt que devinée.
+
+**WSJT-X / JTDX / MSHV** est un protocole binaire, pas du texte — sa trame est
+dans la section « en sortie » ci-dessous.
+
 ### Multicast ou unicast ?
 
 WSJT-X et MSHV diffusent normalement vers un **groupe multicast**
@@ -64,6 +127,63 @@ dans le journal.
 | **N1MM RadioInfo** | le XML RadioInfo de N1MM | changement de fréquence ou de mode |
 | **Ampli RF2K-S** | le même XML RadioInfo, envoyé à l'adresse de diffusion | changement de fréquence ou de mode |
 | **Message personnalisé** | ce que tu écris | un déclencheur que tu choisis |
+
+### Ce qui part sur le fil
+
+**Message ADIF** — le contact en un enregistrement ADIF, de la même forme que
+celle que le lecteur d'entrée ci-dessus accepte. Un datagramme par QSO
+journalisé.
+
+**QSO journalisé WSJT-X** — deux datagrammes binaires par contact, *QSO Logged*
+(type 5) puis *Logged ADIF* (type 12), ce que WSJT-X envoie lui-même. Chaque
+trame commence par les douze mêmes octets, et chaque chaîne est une longueur
+sur 4 octets en gros-boutiste suivie de ses octets :
+
+```
+ad bc cb da                  nombre magique
+00 00 00 02                  schéma 2 (ce que parle WSJT-X 2.x)
+00 00 00 0c                  type de message — 12, Logged ADIF (05 pour QSO Logged)
+00 00 00 06                  longueur de la chaîne
+4f 70 73 4c 6f 67            « OpsLog » — le logiciel émetteur
+00 00 00 6d                  longueur de la chaîne
+3c 43 41 4c 4c 3a 34 3e …    « <CALL:4>VP5G … » — l'enregistrement ADIF
+```
+
+Lequel des deux un récepteur retient le regarde : certains lisent le message
+structuré, d'autres l'ADIF.
+
+**Fréquence PstRotator** — une seule balise, la fréquence en **dizaines de Hz**
+(14 025 500 Hz → 1 402 550) :
+
+```
+<PST><FREQUENCY>1402550</FREQUENCY></PST>
+```
+
+**N1MM RadioInfo** — et la ligne **RF2K-S** envoie la même chose à l'adresse de
+diffusion. `<Freq>` et `<TXFreq>` sont en dizaines de Hz :
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<RadioInfo>
+  <StationName>F4BPO</StationName>
+  <RadioNr>1</RadioNr>
+  <Freq>1402550</Freq>
+  <TXFreq>1402550</TXFreq>
+  <Mode>CW</Mode>
+  <OpCall>F4BPO</OpCall>
+  <IsRunning>True</IsRunning>
+  <FocusEntry>0</FocusEntry>
+  <Antenna>0</Antenna>
+  <Rotors></Rotors>
+  <FocusRadioNr>1</FocusRadioNr>
+  <IsStereo>False</IsStereo>
+  <ActiveRadioNr>1</ActiveRadioNr>
+</RadioInfo>
+```
+
+C'est envoyé sur une seule ligne, sans l'indentation montrée ici. Un récepteur
+qui ne veut que la fréquence peut ignorer le reste — ces champs sont là parce
+que N1MM les envoie, pas parce qu'OpsLog a quelque chose à dire avec chacun.
 
 ### Relayer le flux WSJT-X
 
