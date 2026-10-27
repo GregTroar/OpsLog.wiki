@@ -94,6 +94,50 @@ WSJT-X and MSHV normally broadcast to a **multicast group** (usually
 give the group. A program sending to one address only needs unicast — leave it
 unticked.
 
+#### The two sides, filled in
+
+Multicast, which is the one to prefer — every program that listens gets its own
+copy, so OpsLog, JTAlert and GridTracker can all run at once:
+
+| WSJT-X — *File → Settings → Reporting* | |
+|---|---|
+| UDP Server | `239.255.0.1` |
+| UDP Server port number | `2237` |
+| Accept UDP requests | ticked |
+
+| OpsLog — *Settings → Connections → inbound* | |
+|---|---|
+| Service type | WSJT-X / JTDX / MSHV |
+| Port | `2237` |
+| Multicast | ticked |
+| Multicast group | `239.255.0.1` |
+
+Unicast, when the decoder sends to one address only — then one program gets
+everything and the others get nothing:
+
+| WSJT-X | |
+|---|---|
+| UDP Server | `127.0.0.1` (the decoder's own PC) or the IP of the PC running OpsLog |
+| UDP Server port number | `2237` |
+
+| OpsLog | |
+|---|---|
+| Service type | WSJT-X / JTDX / MSHV |
+| Port | `2237` |
+| Multicast | unticked |
+
+JTDX keeps WSJT-X's Reporting tab, and MSHV has the same two boxes under
+*Options → Settings → Reporting*. **Accept UDP requests** is the one that is
+easy to miss: without it the decoder reads nothing OpsLog sends, so the
+colours in its Band Activity window and the mode switch from a spot do nothing.
+
+The startup log says which of the two actually happened:
+
+```
+udp: [WSJT-X] listening on multicast 239.255.0.1:2237 on 2 interface(s)
+udp: [WSJT-X] listening on unicast :2237
+```
+
 If you also run **GridTracker**, or anything else that listens to your decoder,
 read [[Digital Modes and GridTracker]] first: two programs on one unicast port
 work or not depending on which started first, which is the usual cause of

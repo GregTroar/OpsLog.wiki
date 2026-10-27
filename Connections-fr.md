@@ -96,6 +96,51 @@ WSJT-X et MSHV diffusent normalement vers un **groupe multicast**
 Coche *Multicast* et donne le groupe. Un logiciel qui n'envoie qu'à une seule
 adresse n'a besoin que d'unicast — laisse la case décochée.
 
+#### Les deux côtés, remplis
+
+Le multicast, qui est à préférer — chaque logiciel à l'écoute reçoit sa propre
+copie, donc OpsLog, JTAlert et GridTracker peuvent tourner ensemble :
+
+| WSJT-X — *File → Settings → Reporting* | |
+|---|---|
+| UDP Server | `239.255.0.1` |
+| UDP Server port number | `2237` |
+| Accept UDP requests | cochée |
+
+| OpsLog — *Réglages → Connexions → entrant* | |
+|---|---|
+| Type de service | WSJT-X / JTDX / MSHV |
+| Port | `2237` |
+| Multicast | cochée |
+| Groupe multicast | `239.255.0.1` |
+
+L'unicast, quand le décodeur n'émet que vers une seule adresse — alors un
+logiciel reçoit tout et les autres rien :
+
+| WSJT-X | |
+|---|---|
+| UDP Server | `127.0.0.1` (le PC du décodeur) ou l'IP du PC qui fait tourner OpsLog |
+| UDP Server port number | `2237` |
+
+| OpsLog | |
+|---|---|
+| Type de service | WSJT-X / JTDX / MSHV |
+| Port | `2237` |
+| Multicast | décochée |
+
+JTDX garde l'onglet Reporting de WSJT-X, et MSHV a les mêmes deux cases sous
+*Options → Settings → Reporting*. **Accept UDP requests** est celle qu'on
+oublie : sans elle le décodeur ne lit rien de ce qu'OpsLog envoie, donc les
+couleurs dans sa fenêtre Band Activity et le changement de mode depuis un spot
+ne font rien.
+
+Le journal de démarrage dit laquelle des deux a réellement eu lieu :
+
+```
+udp: [WSJT-X] listening on multicast 239.255.0.1:2237 on 2 interface(s)
+udp: [WSJT-X] listening on unicast :2237
+```
+
 Si tu fais aussi tourner **GridTracker**, ou quoi que ce soit d'autre qui écoute
 ton décodeur, lis d'abord
 [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr) : deux
