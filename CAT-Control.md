@@ -9,6 +9,7 @@ are named by **how the radio is reached**:
 | Backend | Use it for |
 |---------|-----------|
 | **OmniRig** | Any OmniRig-supported rig (Rig 1 / Rig 2, hot-swap). **Windows only** → [[Platforms]] |
+| **Hamlib rigctld (any rig)** | The NET rigctl daemon every other program in the shack already talks to — any radio Hamlib knows, and a radio another logger is already holding. |
 | **FLRig (any rig)** | W1HKJ's rig-control program over XML-RPC — the fallback for a radio with no native backend, and the right choice on a station already running it for fldigi. |
 | **FlexRadio (API)** | FlexRadio 6000/8000 over the TCP API, on the LAN or through **SmartLink**. → [[FlexRadio]] |
 | **Yaesu (USB)** | The modern ASCII sets: FTDX10 / FTDX101 / FT-991 / FT-710 and relatives, direct serial — no OmniRig. → [[Yaesu]] |
@@ -196,6 +197,40 @@ the baud rate are already right, and configuring a second control path for the
 same radio is a chance to get it wrong twice. Where OpsLog does have a native
 backend for your radio, prefer it: it talks to the rig directly, with no second
 program in the path.
+
+## Hamlib rigctld
+
+`rigctld` is Hamlib's rig-control daemon: it owns the serial port, speaks to
+every radio Hamlib knows, and serves the NET rigctl protocol on a socket — the
+one WSJT-X, fldigi and Log4OM already use. Pick **Hamlib rigctld (any rig)** and
+OpsLog becomes one of its clients.
+
+**rigctld is installed, configured and started outside OpsLog**, exactly as
+FLRig is. You start it with your own model and port, for example:
+
+```
+rigctld -m 1035 -r COM5 -s 38400 -t 4532
+```
+
+- **rigctld host** — `127.0.0.1` unless it runs on another machine. Another
+  machine is the interesting case: it is how OpsLog follows a radio held by a
+  station PC, or by another logger, without touching the serial port.
+- **Port** — `4532`, Hamlib's own default.
+
+What OpsLog asks for: the frequency, the mode with its passband, and split, and
+it sets frequency, mode, PTT and split. The passband is **read, never written**:
+a mode change asks for the rig's own default width for that mode, because the
+filter you had on CW is not the filter you want on SSB and a logger has no
+business choosing it.
+
+### Not on the port OpsLog shares
+
+OpsLog *serves* this same protocol — see **Share CAT** — and both default to
+**4532**. Pointing the client at OpsLog's own server builds a ring: OpsLog asks
+OpsLog, and nothing works while nothing says why. OpsLog refuses the connection
+and names the port, but the simpler answer is that you rarely need both: if a
+rigctld is already running on the machine, the radio is already shared, and
+Share CAT has nothing left to do.
 
 ## Icom CI-V (USB)
 

@@ -10,6 +10,7 @@ radio** :
 | Backend | Pour quoi |
 |---------|-----------|
 | **OmniRig** | Toute radio gérée par OmniRig (Rig 1 / Rig 2, échange à chaud). **Windows seulement** → [Windows, Linux et macOS](Platforms-fr) |
+| **Hamlib rigctld (toute radio)** | Le démon NET rigctl auquel tout le reste de la station parle déjà — toute radio que Hamlib connaît, et une radio qu'un autre logiciel tient déjà. |
 | **FLRig (toute radio)** | Le programme de pilotage de W1HKJ en XML-RPC — le recours pour une radio sans backend natif, et le bon choix sur une station qui le fait déjà tourner pour fldigi. |
 | **FlexRadio (API)** | FlexRadio 6000/8000 par l'API TCP, sur le LAN ou via **SmartLink**. → [FlexRadio](FlexRadio-fr) |
 | **Yaesu (USB)** | Les jeux ASCII modernes : FTDX10 / FTDX101 / FT-991 / FT-710 et apparentées, série direct — sans OmniRig. → [Yaesu](Yaesu-fr) |
@@ -209,6 +210,40 @@ fichier radio, le PTT et la vitesse sont déjà bons, et configurer un second
 chemin de pilotage pour la même radio, c'est l'occasion de se tromper deux fois.
 Quand OpsLog a un backend natif pour ta radio, préfère-le : il parle à la radio
 directement, sans second programme sur le chemin.
+
+## rigctld (Hamlib)
+
+`rigctld` est le démon de pilotage de Hamlib : il tient le port série, parle à
+toutes les radios que Hamlib connaît, et sert le protocole NET rigctl sur une
+socket — celle que WSJT-X, fldigi et Log4OM utilisent déjà. Choisis **Hamlib
+rigctld (toute radio)** et OpsLog devient un de ses clients.
+
+**rigctld s'installe, se configure et se lance hors d'OpsLog**, exactement
+comme FLRig. Tu le démarres avec ton modèle et ton port, par exemple :
+
+```
+rigctld -m 1035 -r COM5 -s 38400 -t 4532
+```
+
+- **Adresse rigctld** — `127.0.0.1`, sauf s'il tourne sur une autre machine.
+  Et c'est le cas intéressant : c'est ainsi qu'OpsLog suit une radio tenue par
+  le PC de la station, ou par un autre logiciel, sans toucher au port série.
+- **Port** — `4532`, le défaut de Hamlib.
+
+Ce qu'OpsLog demande : la fréquence, le mode avec sa bande passante, et le
+split ; il pose la fréquence, le mode, le PTT et le split. La bande passante est
+**lue, jamais écrite** : un changement de mode demande la largeur par défaut de
+la radio pour ce mode, parce que le filtre que tu avais en CW n'est pas celui
+que tu veux en BLU, et ce n'est pas au carnet de trafic d'en décider.
+
+### Pas sur le port qu'OpsLog partage
+
+OpsLog *sert* ce même protocole — voir **Partager le CAT** — et les deux ont
+**4532** par défaut. Pointer le client sur le serveur d'OpsLog fait une boucle :
+OpsLog s'interroge lui-même, rien ne marche et rien ne dit pourquoi. OpsLog
+refuse la connexion et nomme le port, mais la réponse la plus simple est qu'on
+a rarement besoin des deux : si un rigctld tourne déjà sur la machine, la radio
+est déjà partagée et le partage d'OpsLog n'a plus rien à faire.
 
 ## Icom CI-V (USB)
 

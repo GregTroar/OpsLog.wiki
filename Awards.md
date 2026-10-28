@@ -73,7 +73,10 @@ Each cell of the matrix carries a letter:
 
 **S** and **G** come from the ADIF `CREDIT_SUBMITTED` and `CREDIT_GRANTED`
 fields of the QSO, matched against the award codes the variant declares
-(`DXCC_BAND`, `DXCC_MODE`…). They are the end of the road and outrank the
+(`DXCC_BAND`, `DXCC_MODE`…). Reading accepts every spelling in use — an issuer
+writes `DXCC_CW` where the standard says `DXCC_MODE` — but what OpsLog WRITES
+is the code the ADIF Credit enumeration defines, because that field is read by
+the award programmes themselves. They are the end of the road and outrank the
 rest: a slot sent to the ARRL is further along than a LoTW match, which is the
 question this matrix is really asked — *what is still in flight*.
 
@@ -85,6 +88,81 @@ Recent QSOs grid.
 The two are **merged, never replaced**: a credit you typed in for a paper card
 you posted to the ARRL survives every download, and LoTW's own credits are
 added beside it.
+
+A cell reads **G** on the strength of ONE of the contacts behind it. Click it
+and the **Credit** column names which: **G** credited, **S** submitted, **M**
+matched by the issuer but not yet claimed.
+
+### Declaring an application
+
+An application is made of contacts, so it starts where the contacts are:
+select them in the log, right-click, **Declare n submitted for an award**, pick
+the award. The slots turn **S**; when the credit is granted, the next download
+turns the same contacts **G** without being told anything.
+
+**Every view the contact feeds is submitted with it.** A 20 m CW contact
+declared for DXCC earns the mixed credit, the CW one and the 20 m one — the
+issuer credits it to each category it qualifies for, and an operator who picked
+"DXCC" has not decided to leave his band and mode credits behind. The answer is
+worked out per contact, because the same application holds a 20 m CW card and a
+40 m SSB one.
+
+**The list is built from your selection**, not from the catalogue: an award
+appears only if it would actually count one of these contacts, and says how
+many. Awards granting no ADIF credit never appear — POTA, SOTA and most
+national awards issue none — and when you follow a set of awards, the list
+holds those.
+
+### The Rules panel
+
+Every award page carries a folded **Rules** line. It says what THIS view read:
+what counts as C and as V, the field a custom confirmation reads, the credit
+codes, the bands, the modes, and the one-station rule where there is one —
+*50 miles around JN36 — 0 contact left out*, the zero included.
+
+It is the answer to "why that number": the rule is stated whether or not it
+changed anything, because a rule only mentioned when it bites is one an
+operator meets for the first time on the day a count drops.
+
+### Import credits — an award that answers somewhere else
+
+LoTW answers for the ARRL awards and for nothing else. IOTA's answer is on the
+RSGB's site, under *My IOTA*, and it comes back as a CSV: one line per island,
+naming the contact that earned it.
+
+**Import credits**, on the award's own page, reads that file. Each line is
+matched to its contact by callsign, time, band and mode, and the contact is
+marked with what the issuer said about it:
+
+| The file says | OpsLog writes | The matrix shows |
+|---|---|---|
+| Accepted / Credited | `CREDIT_GRANTED` | **G** |
+| Active / Pending | `APP_OPSLOG_IOTA_MATCHED` | **C** — the issuer has matched it, you have not claimed it |
+
+The reference itself is filled in when the contact has none — the file states
+it — and never overwritten when it has one.
+
+**A line whose contact is not in your log is listed, never created.** That list
+is worth reading: it is where your log and the issuer disagree about a
+callsign, a time or a band.
+
+The headers are read loosely (*Ref. No.*, *Reference*, *IOTA*; *Callsign*,
+*Call*; *UTC*, *Date*), so another programme's export works the same way.
+
+### The map
+
+An award whose references are a country's subdivisions can be read as a map:
+the fifty US states (WAS), the ninety-six French departments (DDFM). It answers
+the question the table does not — WHERE the holes are. Three missing in New
+England and three missing across the Mountain West are the same number on a
+table and two completely different evenings on the air.
+
+It is offered from the references, not from the award's name: your own award
+over the same set gets the map too. The band or mode selector on it is the one
+from the grid, so the two can never be counting different things, and clicking a
+shape opens the contacts behind it.
+
+French geometry: IGN ADMIN EXPRESS via france-geojson, Licence Ouverte (Etalab).
 
 ## A period: this year, last year, or two dates
 

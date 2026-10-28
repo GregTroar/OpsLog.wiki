@@ -76,7 +76,10 @@ Chaque case de la matrice porte une lettre :
 
 **S** et **G** viennent des champs ADIF `CREDIT_SUBMITTED` et `CREDIT_GRANTED`
 du QSO, comparés aux codes que la variante déclare (`DXCC_BAND`,
-`DXCC_MODE`…). Ils sont le bout du chemin et passent devant le reste : un
+`DXCC_MODE`…). La lecture accepte toutes les orthographes en circulation — un
+émetteur écrit `DXCC_CW` là où la norme dit `DXCC_MODE` — mais ce qu'OpsLog
+ÉCRIT est le code de l'énumération ADIF, puisque ce champ est relu par les
+émetteurs eux-mêmes. Ils sont le bout du chemin et passent devant le reste : un
 créneau envoyé à l'ARRL est plus avancé qu'une concordance LoTW — c'est la
 vraie question posée à cette matrice, *qu'est-ce qui est encore en vol*.
 
@@ -88,6 +91,86 @@ ou sur une sélection, depuis la grille des QSO récents.
 Les deux sont **fusionnés, jamais remplacés** : un crédit que tu as saisi pour
 une carte papier envoyée à l'ARRL survit à tous les téléchargements, et ceux de
 LoTW viennent s'ajouter à côté.
+
+Une case affiche **G** grâce à UN des contacts qu'elle contient. Clique dessus :
+la colonne **Crédit** dit lequel — **G** crédité, **S** soumis, **M** apparié par
+l'émetteur mais pas encore demandé.
+
+### Déclarer une demande
+
+Une demande est faite de contacts, elle part donc d'où sont les contacts :
+sélectionne-les dans le journal, clic droit, **Déclarer n soumis pour un
+diplôme**, choisis le diplôme. Les cases passent à **S** ; quand le crédit est
+accordé, le téléchargement suivant fait passer les mêmes contacts à **G** sans
+rien avoir à lui dire.
+
+**Toutes les vues que le contact alimente partent avec lui.** Un contact 20 m CW
+déclaré pour le DXCC gagne le crédit mixte, celui du CW et celui du 20 m —
+l'émetteur le crédite à chaque catégorie où il est recevable, et celui qui a
+choisi « DXCC » n'a pas décidé d'abandonner ses crédits de bande et de mode. La
+réponse est calculée contact par contact, puisqu'une même demande contient une
+carte 20 m CW et une carte 40 m SSB.
+
+**La liste est bâtie depuis ta sélection**, pas depuis le catalogue : un diplôme
+n'apparaît que s'il compterait vraiment un de ces contacts, et dit combien. Ceux
+qui ne délivrent aucun crédit ADIF n'apparaissent jamais — POTA, SOTA et la
+plupart des diplômes nationaux n'en délivrent pas — et si tu suis une liste de
+diplômes, c'est elle qui est proposée.
+
+### Le panneau Règles
+
+Chaque page de diplôme porte une ligne **Règles**, repliée. Elle dit ce que
+CETTE vue a lu : ce qui vaut C et ce qui vaut V, le champ qu'une confirmation
+personnalisée lit, les codes de crédit, les bandes, les modes, et la règle de
+station unique quand il y en a une — *50 miles autour de JN36 — 0 contact
+écarté*, le zéro compris.
+
+C'est la réponse à « pourquoi ce chiffre » : la règle est dite qu'elle ait changé
+quelque chose ou non, parce qu'une règle qu'on ne mentionne que lorsqu'elle mord
+est une règle qu'on découvre le jour où un compteur baisse.
+
+### Importer les crédits — un diplôme qui répond ailleurs
+
+LoTW répond pour les diplômes de l'ARRL et pour rien d'autre. La réponse de
+l'IOTA est sur le site du RSGB, dans *My IOTA*, et elle revient en CSV : une
+ligne par île, qui nomme le contact qui l'a gagnée.
+
+**Importer les crédits**, sur la page du diplôme, lit ce fichier. Chaque ligne
+est appariée à son contact par indicatif, heure, bande et mode, et le contact
+reçoit ce que l'émetteur en a dit :
+
+| Le fichier dit | OpsLog écrit | La matrice montre |
+|---|---|---|
+| Accepted / Credited | `CREDIT_GRANTED` | **G** |
+| Active / Pending | `APP_OPSLOG_IOTA_MATCHED` | **C** — l'émetteur l'a apparié, tu ne l'as pas encore demandé |
+
+La référence elle-même est remplie quand le contact n'en a pas — le fichier la
+donne — et jamais remplacée quand il en a une.
+
+**Une ligne dont le contact n'est pas dans ton journal est listée, jamais
+créée.** Cette liste vaut la lecture : c'est là que ton journal et l'émetteur
+ne sont pas d'accord sur un indicatif, une heure ou une bande.
+
+Les en-têtes sont lus souplement (*Ref. No.*, *Reference*, *IOTA* ; *Callsign*,
+*Call* ; *UTC*, *Date*), donc l'export d'un autre programme passe pareil.
+
+### La carte
+
+Un diplôme dont les références sont les subdivisions d'un pays se lit aussi en
+carte : les cinquante États américains (WAS), les quatre-vingt-seize
+départements français (DDFM). Elle répond à la question que le tableau ne
+traite pas — OÙ sont les trous. Trois départements qui manquent en Bretagne et
+trois dispersés dans les Alpes font le même chiffre dans un tableau et deux
+soirées de trafic complètement différentes.
+
+Elle est proposée d'après les références, pas d'après le nom du diplôme : ton
+propre diplôme sur le même ensemble y a droit aussi. Le sélecteur de bande ou
+de mode qui la surmonte est celui de la grille, les deux ne peuvent donc pas
+compter deux choses différentes, et un clic sur une forme ouvre les contacts
+qu'elle contient.
+
+Géométrie française : IGN ADMIN EXPRESS via france-geojson, Licence Ouverte
+(Etalab).
 
 ## Une période : cette année, l'année dernière, ou deux dates
 

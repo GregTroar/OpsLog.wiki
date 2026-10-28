@@ -186,6 +186,24 @@ auto-refreshes the **award** stats.
 - **LoTW upload** goes through **TQSL** (ARRL's signer) — set the TQSL path and
   station location in Settings.
 
+### Locators — the square the other station signed
+
+With **Ask for the QSL details too** ticked, the LoTW report carries the grid
+square of the station location each contact was signed under. That is the square
+the ARRL counted, and it is often not the one in your log: a locator usually
+comes from a callbook, and QRZ or HamQTH describe where the licence HOLDER
+lives. ZB0/VA3ITA worked from Gibraltar is logged in his Canadian square; four
+Ukrainian stations all carry the same directory default.
+
+After the download, **Locators** lists every contact where the two name a
+different square — compared on four characters, so a subsquare is not a
+disagreement. Nothing has been changed. Tick the rows to take LoTW's value and
+press the button; untick the one whose square you copied off the air yourself,
+because that one beats every directory including LoTW's.
+
+This is where a VUCC that reads 135 here and 127 on the ARRL's own page comes
+from.
+
 ## Paper QSL: sent, received, and how
 
 The QSL Manager's paper form sets four things on a batch at once — the sent
