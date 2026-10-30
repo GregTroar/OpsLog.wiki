@@ -57,7 +57,7 @@ third-party control program in between unless you want one.
 | Events & contests | [[Contest Logging]] · [[Net Control]] · [[Multi-Operator Live Status]] |
 | Confirmations | [[Awards]] · [[QSL Management]] · [[QSL Card Designer]] |
 | Configuration | [[Settings and Data]] · [[Security]] · [[Profiles and Databases]] · [[Platforms]] |
-| Something wrong? | [[Troubleshooting]] |
+| Something wrong? | [[Troubleshooting]] · [[Performance]] (it feels slow) |
 
 ## Design in one line
 

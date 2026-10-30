@@ -2,6 +2,9 @@
 
 > 🇫🇷 Cette page en français : **[Dépannage](Troubleshooting-fr)**
 
+> **Slow rather than broken?** The lists that cost the most, and the numbers
+> to put in them, are on their own page: **[[Performance]]**.
+
 ## Where's the log file?
 
 OpsLog writes a diagnostic log. The path is shown in Settings (and can be

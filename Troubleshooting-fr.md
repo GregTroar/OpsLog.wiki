@@ -2,6 +2,10 @@
 
 > 🇬🇧 [Troubleshooting](Troubleshooting)
 
+> **Lent plutôt que cassé ?** Les listes qui coûtent le plus cher, et les
+> valeurs à y mettre, ont leur propre page :
+> **[Si OpsLog est lent](Performance-fr)**.
+
 ## Où est le fichier journal ?
 
 OpsLog écrit un journal de diagnostic. Son chemin est affiché dans les réglages
