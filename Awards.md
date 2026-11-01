@@ -241,6 +241,10 @@ using one **Match by** mode:
 - **description** — the reference's **name** appears in the field (substring,
   space-sensitive — "Hongkong" won't match "Hong Kong").
 - **pattern** — the field is tested against a regex.
+- **ref regex** — *only* the references that carry a **Pattern** of their own are
+  tested. Names are not searched, and the award's own regex is not used either.
+  This is the mode for a list whose names are common words: there is no other way
+  to stop the automatic name search, because a rule cannot be left empty.
 
 Plus a **leading/trailing** strip, a **prefix** prepended to found references, a
 **dynamic** mode (any value counts, like POTA), and the **fallback searches**
@@ -276,6 +280,19 @@ cause false hits.
    reference's own Pattern — so a description award over the QTH/address will
    auto-match your city regexes with no extra rule. (A reference with an empty
    Pattern stays name-only.)
+
+   **The two are OR'd — a regex never replaces the name.** It can only *widen*
+   what a reference matches, never narrow it: if the name matches as well, you
+   get the reference twice over, and if the name matches the *wrong* reference
+   you now have two. That is deliberate — the shipped WABP matches Belgian
+   provinces by postal-code regex while the name carries "Antwerpen", and H26
+   matches Swiss cantons by city regex while the name carries "Aargau". Both
+   would go empty if a regex replaced its name.
+
+   **When the name search is the problem, switch Match by to `ref regex`.** The
+   names are then never searched and each reference matches by its own Pattern
+   alone — which means every reference you want matched needs one. To force a
+   single reference on one contact instead, use the per-QSO override (rule 6).
 
 4. **OR rules are ordered fallbacks (first hit wins).** The **Fallback searches**
    section adds extra searches tried **in order, only while nothing has matched

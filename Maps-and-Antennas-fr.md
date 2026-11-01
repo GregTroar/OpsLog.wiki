@@ -54,6 +54,22 @@ une fois l'antenne à l'arrêt.
 en pilote deux). Un sélecteur Rotor 1 / 2 apparaît sur la boussole ; OpsLog
 tourne et affiche celui que tu choisis.
 
+**Au clavier.** `Ctrl+F10` tourne l'antenne en trajet court vers la station qui
+est dans le formulaire de saisie, `Alt+F10` en trajet long — les touches de
+DXLog. Les deux fonctionnent pendant que tu tapes encore l'indicatif, c'est-à-dire
+au moment où tu en as besoin, et pendant que le manipulateur CW occupe les autres
+touches de fonction. Rien ne se passe s'il n'y a rien à tourner : pas de rotor
+configuré, ou pas encore de cap parce que ni carré ni pays ne sont connus pour ce
+qui a été tapé.
+
+**L'élévation à la main.** Un mât qui a l'axe d'élévation reçoit une deuxième
+case, `0 – 90` avec son GO, sous celle de l'azimut — dans le widget rotor comme
+dans Contrôle station. Lever l'antenne conserve le cap où elle est déjà : on donne
+à un contrôleur un azimut et une élévation ensemble, et il n'existe pas de « ne
+touche pas à l'azimut » dans ce couple — OpsLog réaffirme donc le cap plutôt que
+d'envoyer l'antenne au nord. Pendant un passage satellite, c'est le suivi qui
+pilote l'axe — voir [Satellites](Satellites-fr).
+
 ### Les types (Réglages → Rotator)
 
 Chaque interface de rotor se configure ici, une seule fois — y compris les

@@ -51,6 +51,21 @@ faster while the position is changing and backs off once it is parked.
 A Rotor 1 / 2 selector appears on the compass; OpsLog turns and displays the
 one you pick.
 
+**From the keyboard.** `Ctrl+F10` turns the antenna short path to the station in
+the entry field, `Alt+F10` long path — DXLog's keys. Both work while you are
+still typing the callsign, which is exactly when you want them, and while the
+CW keyer has the other function keys. Nothing happens when there is nothing to
+turn: no rotator configured, or no bearing yet because neither a grid nor a
+country is known for what has been typed.
+
+**Elevation by hand.** A mast with an elevation axis gets a second box, `0 – 90`
+with its own GO, under the azimuth one — in the rotor widget and in Station
+control alike. Raising the antenna keeps the bearing it is already on: a
+controller is given an azimuth and an elevation together and there is no "leave
+the azimuth alone" in that pair, so OpsLog re-states where the antenna is
+pointing rather than sending it to north. During a satellite pass the tracker
+drives the axis itself — see [Satellites](Satellites).
+
 ### Types (Settings → Rotator)
 
 Every rotator interface is configured here, once — including the az/el ones a

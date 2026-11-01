@@ -254,6 +254,11 @@ recherche d'une référence, avec un mode **Reconnaître par** :
   (sous-chaîne, sensible aux espaces — « Hongkong » ne correspondra pas à « Hong
   Kong »).
 - **motif** — le champ est testé contre une expression régulière.
+- **ref regex** — *seules* les références qui portent un **motif** à elles sont
+  testées. Les noms ne sont pas cherchés, et le motif du diplôme non plus. C'est
+  le mode pour une liste dont les noms sont des mots courants : il n'y a pas
+  d'autre façon d'arrêter la recherche automatique par nom, puisqu'une règle ne
+  peut pas rester vide.
 
 Plus un retrait de **début/fin**, un **préfixe** ajouté devant les références
 trouvées, un mode **dynamique** (toute valeur compte, comme POTA), et les
@@ -294,6 +299,21 @@ de faux positifs.
    sur le QTH ou l'adresse reconnaîtra automatiquement tes motifs de villes, sans
    règle supplémentaire. (Une référence dont le motif est vide reste reconnue par
    son nom seul.)
+
+   **Les deux sont en OU — un motif ne remplace jamais le nom.** Il ne peut
+   qu'*élargir* ce qu'une référence reconnaît, jamais le restreindre : si le nom
+   correspond aussi, la référence sort deux fois, et si le nom fait sortir la
+   *mauvaise* référence, tu en as maintenant deux. C'est voulu — le WABP livré
+   reconnaît les provinces belges par motif de CODE POSTAL pendant que le nom
+   porte « Antwerpen », et le H26 reconnaît les cantons suisses par motif de
+   VILLE pendant que le nom porte « Aargau ». Les deux diplômes se videraient si
+   un motif remplaçait son nom.
+
+   **Quand c'est la recherche par nom qui gêne, passe Reconnaître par à
+   `ref regex`.** Les noms ne sont alors jamais cherchés et chaque référence est
+   reconnue par son seul motif — ce qui veut dire que chaque référence que tu
+   veux voir reconnue doit en avoir un. Pour forcer une référence unique sur un
+   contact précis, utilise plutôt la référence manuelle (règle 6).
 
 4. **Les règles OU sont des replis ordonnés (le premier qui trouve gagne).** La
    section **Recherches de repli** ajoute des recherches supplémentaires
