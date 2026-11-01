@@ -30,6 +30,14 @@ Un point sur la pastille signale que la vue a changé depuis l'enregistrement de
 cette disposition, et la flèche à côté d'une disposition la remplace par ce qui
 est à l'écran.
 
+Une disposition peut aussi être **attachée** à ce que tu fais, et la vue suit
+alors toute seule : CW, phonie, numérique — et **Contest**, qui prime sur les
+trois tant que le mode contest tourne, si bien que l'écran de contest vient
+quel que soit le mode de la radio et que la disposition du mode revient à la fin
+du contest. Une attache appartient à une seule disposition : la donner à une
+autre la retire à la première. Coche *Suivre le mode de la radio, et les
+contests* pour l'armer — les attaches se règlent avant.
+
 ## Carte grand-cercle
 
 - **Distance et azimut** courte et longue distance vers la station travaillée.
@@ -162,6 +170,16 @@ moteurs tournent en permanence — et sur une SteppIR chaque déplacement bloque
 l'émission le temps du trajet des éléments. Les modes à pas ne se réaccordent
 que quand la fréquence a bougé de plus que le pas choisi (25 / 50 / 100 kHz), ou
 seulement au changement de bande.
+
+### Longueurs d’éléments (Ultrabeam)
+
+Chaque ligne est nommée d’après sa **longueur**, et non d’après l’ordre dans
+lequel le contrôleur les envoie : dans une Yagi le réflecteur est l’élément le
+plus long et le directeur le plus court, le radiateur entre les deux. Chaque
+appui sur + ou − déplace cet élément de 2 mm, et cliquer le chiffre permet d’en
+taper un exact. Quand les longueurs ne se distinguent pas — éléments rentrés,
+calibration en cours — les lignes sont simplement numérotées plutôt que de se
+voir attribuer un rôle incertain.
 
 ### Rentrer et calibrer
 

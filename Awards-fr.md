@@ -259,6 +259,26 @@ recherche d'une référence, avec un mode **Reconnaître par** :
   le mode pour une liste dont les noms sont des mots courants : il n'y a pas
   d'autre façon d'arrêter la recherche automatique par nom, puisqu'une règle ne
   peut pas rester vide.
+- **call parts** — comme *ref regex*, mais chaque référence nomme un **morceau de
+  l'indicatif** au lieu de porter un regex. La case de règle prend alors des
+  termes et non un motif :
+
+  | Règle | Se lit |
+  |---|---|
+  | `suffix1=D,E` | la première lettre après les chiffres est D ou E |
+  | `suffix1=G suffix2=A-O` | …et la deuxième est entre A et O |
+  | `suffix1=X suffix2=P-Z \| suffix1=Z` | l'une ou l'autre forme compte |
+  | `digit=1` | le chiffre de zone de l'indicatif est 1 |
+
+  Des termes écrits ensemble doivent tous être vrais ; les alternatives se
+  séparent par `|`. Un ensemble est une liste de lettres et d'intervalles
+  séparés par des virgules. C'est le mode d'un diplôme de districts nationaux
+  — les vingt-quatre provinces argentines de **WAA** l'utilisent — et le
+  **filtre DXCC** du diplôme se charge de nommer le pays, si bien que la règle
+  ne répète jamais le préfixe. Un indicatif portant un désignateur de préfixe
+  (`LU/F4BPO`, `W1ABC/LU2`) ne correspond à rien : le district d'où il a été
+  travaillé est inconnu. Les modificateurs (`/P`, `/M`, une lettre seule en
+  fin) sont ignorés.
 
 Plus un retrait de **début/fin**, un **préfixe** ajouté devant les références
 trouvées, un mode **dynamique** (toute valeur compte, comme POTA), et les

@@ -42,6 +42,20 @@ it was.
   beamwidth, or the rotator runs constantly for nothing.
 - The rotator's own **range** (360° or 450°) belongs to the interface, in
   Settings ▸ Rotator.
+- **Aim ahead** points at where the satellite will be in that many seconds
+  rather than where it is — set it to roughly how long your rotator takes to
+  get there. The bird then walks through the middle of the beam instead of
+  trailing behind it, which is what lets you use a larger *Move by*, and *Move
+  by* is what decides how often the mast turns.
+- **Turn to the next pass before it starts** puts the mast on the bearing the
+  satellite will rise on, any time within half an hour of the rise. An antenna
+  that starts the pass already on the bearing is not slewing through its first
+  and best minute. Further out than that, nothing moves.
+- **Rotator** in the satellite tab, beside *Tracking*, stops and resumes the
+  automatic pointing without leaving the pass — for an omni antenna, or to turn
+  the mast by hand. Switching it off also **releases the controller**, so
+  another program can have the port; switching it back on takes it again. It
+  does not park: the mast stays where it is.
 
 ### With no elevation motor
 

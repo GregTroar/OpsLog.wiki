@@ -89,11 +89,16 @@ Un moteur CW envoie tes macros avec le keyer interne de la radio (commande CAT
 `KY`) — sans WinKeyer, sans second câble. Choisis **Yaesu (keyer radio)** dans
 Réglages → Manipulateur CW.
 
-- Fonctionne sur la famille **FTDX101 / FT-991A / FT-710**.
-- Un **FTDX10 ne l'accepte pas** (`KY` est refusé, `DAKY` n'aide pas) — OpsLog
-  le dit et renvoie vers le **keyer série DTR** sur le second port COM de la
-  radio (le moteur CW *Port série*), qui fonctionne. Voir
-  [Audio et manipulateurs](Audio-and-Keyers-fr).
+- **Plusieurs Yaesu le refusent.** Un FTDX10 et un FTDX101MP répondent tous
+  deux `?;` à `KY`, `DAKY` n'y changeant rien — constaté sur l'air dans les
+  deux cas. Considère que ta radio peut en faire partie et essaie avant d'en
+  dépendre.
+- Quand c'est refusé, OpsLog le dit et renvoie vers le **keyer série DTR** sur
+  le second port COM de la radio (le moteur CW *Port série*), qui fonctionne :
+  le CAT garde le port enhanced, le keyer prend le standard, et le menu CW de la
+  radio demande **PC KEYING = DTR**. Le bouton *Clé basée (maintenir)* de ce
+  panneau manipule la ligne pour que tu regardes le voyant TX en changeant un
+  réglage à la fois. Voir [Audio et manipulateurs](Audio-and-Keyers-fr).
 - La vitesse CW est un réglage unique partout : le curseur de la console, le
   panneau CW et la face avant de la radio restent d'accord.
 

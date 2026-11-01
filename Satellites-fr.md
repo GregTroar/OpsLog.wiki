@@ -43,6 +43,20 @@ la beam reste où elle était.
   ton ouverture de faisceau, sinon le rotor tourne en permanence pour rien.
 - L'**amplitude** propre au rotor (360° ou 450°) appartient à l'interface, dans
   Réglages ▸ Rotator.
+- **Anticiper** vise où le satellite sera dans ce nombre de secondes plutôt
+  qu'où il est — règle-le sur le temps que met ton rotor à y arriver. Le
+  satellite traverse alors le milieu du faisceau au lieu de traîner derrière,
+  ce qui permet un *Déplacer par* plus grand — et c'est *Déplacer par* qui
+  décide à quelle fréquence le pylône tourne.
+- **Se tourner vers le prochain passage avant qu'il commence** met le pylône sur
+  l'azimut où le satellite va se lever, dans la demi-heure qui précède. Une
+  antenne déjà en place au début du passage ne le passe pas à rattraper sa
+  première minute, la meilleure. Au-delà d'une demi-heure, rien ne bouge.
+- **Rotor**, dans l'onglet satellite à côté de *Suivi*, coupe et reprend le
+  pointage automatique sans quitter le passage — pour une antenne omni, ou pour
+  tourner le pylône à la main. Le couper **relâche aussi le contrôleur**, donc
+  un autre logiciel peut prendre le port ; le rallumer le reprend. Il ne range
+  pas : le pylône reste où il est.
 
 ### Sans moteur d'élévation
 

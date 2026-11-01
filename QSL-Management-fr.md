@@ -83,6 +83,7 @@ sélectionné les contacts toi-même dans le gestionnaire QSL.
 | **HamQTH** | ✔ (tout le log) | — |
 | **Cloudlog / Wavelog** | ✔ | — |
 | **CRX Cloud** | ✔ | — |
+| **DXNode** | ✔ (ADIF par lots) | — |
 | **HAMLOG.online** | — (voir plus bas) | ✔ (depuis un fichier) |
 | **Papier** | — | régler envoyé/reçu + via |
 
@@ -144,6 +145,16 @@ donne — il en a plusieurs et ne devinera pas lequel. Les contacts montent un
 par un au fur et à mesure ; pas d’envoi groupé en fin de session, parce que CRX
 date un contact à son arrivée. En supprimer un dans OpsLog le supprime aussi
 là-bas, par l’identifiant que CRX a rendu.
+
+**DXNode.** Une **clé de carnet** depuis ta page carnet sur dxnode.dev, qui
+commence par `dxl_`. Elle n’est montrée qu’une fois, donc copie-la tout de
+suite ; en créer une nouvelle désactive l’ancienne. Rien d’autre à régler — la
+clé désigne le carnet. Les contacts montent par lots de 2000, donc l’envoi
+« à la fermeture » est proposé ici, et un envoi de tout le log depuis le
+gestionnaire QSL tient en quelques requêtes. Le site refuse les doublons sur
+indicatif, bande, mode, date et heure : renvoyer est sans risque. Supprimer un
+QSO dans OpsLog le supprime aussi là-bas, mais seulement pour un contact monté
+seul : un lot rend ses identifiants sans dire lequel va avec lequel.
 
 **POTA** met à jour tes QSO avec la référence du parc depuis ton **carnet
 chasseur** pota.app. Il faut un jeton de session : connecte-toi sur pota.app,

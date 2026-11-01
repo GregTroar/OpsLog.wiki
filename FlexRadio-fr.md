@@ -22,6 +22,13 @@ OpsLog montre **chaque slice utilisée** en rangée de boutons sous l'en-tête :
 Tout ce que tu fais vise la slice **active**, si bien qu'une seconde slice qui
 surveille une autre bande ne détourne jamais ta fréquence principale.
 
+**Bande croisée (QO-100, satellites).** Quand la slice d’émission et une slice
+d’une autre bande forment une **paire de transpondeur** — les deux fréquences
+sont confrontées aux plans satellites — cette slice est lue comme la
+**descendante** : le QSO est enregistré sur la montante et la slice écoutée
+remplit la fréquence et la bande RX. Tout autre couple de bandes reste deux
+récepteurs indépendants : le SO2R logue sur une bande comme avant.
+
 ## En-tête
 
 Modèle et état RX/TX, plus les affichages compacts de **tension PA** et de

@@ -29,6 +29,14 @@ settings are untouched by switching.
 A dot on the chip means the view has been changed since that layout was saved,
 and the arrow beside a layout overwrites it with what is on screen.
 
+A layout can also be **bound** to what you are doing, and the view then follows
+on its own: CW, phone, digital — and **Contest**, which outranks the three while
+contest mode is running, so the contest screen comes up whatever the rig is on
+and the mode's own layout comes back when the contest ends. A binding belongs to
+one layout at a time: giving it to another takes it off the first. Tick *Follow
+the radio's mode, and contests* to arm it — the bindings can be set up before
+it is.
+
 ## Great-circle map
 
 - Short/long-path **distance & azimuth** to the worked station.
@@ -153,6 +161,15 @@ A **SteppIR controller is RS-232 serial**, on the **DATA OUT** DB9 port.
 constantly — and on a SteppIR every move blocks transmit while the elements
 travel. The stepped modes retune only when the frequency has moved by more than
 the chosen step (25 / 50 / 100 kHz), or only on a band change.
+
+### Element lengths (Ultrabeam)
+
+Each row is named from its **length**, not from the order the controller sends
+them in: in a Yagi the reflector is the longest element and the director the
+shortest, with the driven element between them. Each press of + or − moves that
+element by 2 mm, and clicking the figure lets you type an exact one. When the
+lengths cannot be told apart — retracted, mid-calibration — the rows are simply
+numbered rather than given a role they might not have.
 
 ### Retract and calibrate
 

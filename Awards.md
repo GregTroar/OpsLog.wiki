@@ -245,6 +245,24 @@ using one **Match by** mode:
   tested. Names are not searched, and the award's own regex is not used either.
   This is the mode for a list whose names are common words: there is no other way
   to stop the automatic name search, because a rule cannot be left empty.
+- **call parts** — like *ref regex*, but each reference names a **piece of the
+  callsign** instead of carrying a regex. The rule box then takes terms rather
+  than a pattern:
+
+  | Rule | Reads as |
+  |---|---|
+  | `suffix1=D,E` | the first letter after the digits is D or E |
+  | `suffix1=G suffix2=A-O` | …and the second is between A and O |
+  | `suffix1=X suffix2=P-Z \| suffix1=Z` | either shape counts |
+  | `digit=1` | the call's zone digit is 1 |
+
+  Terms written together must all hold; alternatives are separated by `|`. A set
+  is a comma list of letters and ranges. This is the mode for a national district
+  award — the twenty-four Argentine provinces of **WAA** use it — and the
+  award's **DXCC filter** does the work of naming the country, so the rule never
+  repeats the prefix. A callsign carrying a prefix designator (`LU/F4BPO`,
+  `W1ABC/LU2`) matches nothing: the district it was worked from is unknown.
+  Modifiers (`/P`, `/M`, a single trailing letter) are ignored.
 
 Plus a **leading/trailing** strip, a **prefix** prepended to found references, a
 **dynamic** mode (any value counts, like POTA), and the **fallback searches**

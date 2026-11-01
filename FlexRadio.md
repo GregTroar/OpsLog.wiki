@@ -20,6 +20,13 @@ in-use slice** as a row of buttons under the header:
 Everything you do targets the **active** slice, so a second slice monitoring
 another band never hijacks your main frequency.
 
+**Cross-band (QO-100, satellites).** When the TX slice and a slice on another
+band form a **satellite transponder pair** — the two frequencies are put to the
+satellite plans — that slice is read as the **downlink**: the contact is logged
+on the uplink and the slice you are listening to fills the RX frequency and RX
+band. Any other pair of bands stays two independent receivers, so SO2R logs on
+one band as before.
+
 ## Header
 
 Model + RX/TX state, plus compact **PA voltage** and **PA temperature** readouts

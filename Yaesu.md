@@ -82,10 +82,15 @@ panel can't change the transmit power by accident.
 A CW engine sends your macros with the radio's internal keyer (CAT `KY`) — no
 WinKeyer, no second cable. Pick **Yaesu (rig keyer)** in Settings → CW keyer.
 
-- Works on the **FTDX101 / FT-991A / FT-710** family.
-- An **FTDX10 does not accept it** (`KY` is refused, `DAKY` doesn't help) —
-  OpsLog says so and points to the **serial DTR keyer** on the rig's second COM
-  port (the *Serial port* CW engine), which works. See [[Audio and Keyers]].
+- **Several Yaesus refuse it.** An FTDX10 and an FTDX101MP both answer `?;` to
+  `KY`, with `DAKY` making no difference — both seen on the air. Assume your rig
+  may be one of them and try it before you rely on it.
+- When it is refused, OpsLog says so and points to the **serial DTR keyer** on
+  the rig's second COM port (the *Serial port* CW engine), which works: CAT
+  keeps the enhanced port, the keyer takes the standard one, and the rig's CW
+  menu needs **PC KEYING = DTR**. The *Key down (hold)* button in that panel
+  keys the line so you can watch the rig's TX light while you change one
+  setting at a time. See [[Audio and Keyers]].
 - CW speed is one setting everywhere: the console slider, the CW panel and the
   rig's front panel stay in agreement.
 

@@ -81,6 +81,7 @@ yourself in the QSL Manager.
 | **HamQTH** | ✔ (whole log) | — |
 | **Cloudlog / Wavelog** | ✔ | — |
 | **CRX Cloud** | ✔ | — |
+| **DXNode** | ✔ (batched ADIF) | — |
 | **HAMLOG.online** | — (see below) | ✔ (from a file) |
 | **Paper** | — | set sent/received + via |
 
@@ -138,6 +139,15 @@ it has several and will not guess which. Contacts go up one at a time as they
 are logged; there is no end-of-session batch, because CRX stamps a contact
 when it arrives. Deleting one in OpsLog deletes it there too, by the id CRX
 returned.
+
+**DXNode.** One **logbook key** from your logbook page on dxnode.dev, starting
+`dxl_`. It is shown once, so copy it then; making a new one disables the old.
+Nothing else to set — the key names the logbook. Contacts go up in batches of up
+to 2000, so *on app close* is offered here and a whole-log upload from the QSL
+Manager takes a handful of requests rather than one per contact. The site
+refuses duplicates on call, band, mode, date and time, so re-sending is safe.
+Deleting a QSO in OpsLog removes it there too, but only for a contact that went
+up on its own: a batch gives back its ids without saying which belongs to which.
 
 **POTA** updates your QSOs with the park reference from your pota.app **hunter
 log**. It needs a session token: log in at pota.app, open the browser DevTools →
