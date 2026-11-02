@@ -232,6 +232,198 @@ only a year — so it sets the period the panel opens on and leaves the picker
 free to go back, which is the only way "what did I score last year" can be
 answered at all.
 
+## Making an award — the window, screen by screen
+
+### Where it is
+
+**Award menu → Award management**, or the pencil at the top of the Awards
+panel. Same window.
+
+On the left, your awards, sorted by code, with a green dot when the award is
+valid. A **local** badge marks an award that is yours and that OpsLog does not
+ship. At the foot of the list, **New award**.
+
+On the right, five tabs. Each answers a different question and they are in the
+order you need them. A line under the tab bar says at all times what the current
+tab decides.
+
+---
+
+### Tab 1 — Award info: what the award IS
+
+Nothing here decides what a contact matches. Everything here decides **which
+contacts are even looked at**.
+
+| Field | What it does |
+|---|---|
+| **Code** | The short name, uppercase. Everything else refers to it: the grid column, the filter, the ADIF credits. |
+| **Award name** | The full name, the one an operator reads. |
+| **Valid** | Unticked, the award stays but is no longer computed or shown. |
+| **Description** | One free line. |
+| **Award URL** / **Reference URL** | The organiser's page, and the page of their official list. Two links from the panel. |
+| **The column shows** | What the QSO grid's column displays: the reference (`D74`), its description (`Haute-Savoie`), or both. |
+| **Valid from / to** | The award's own window. A contact before it does not count — DXCC starts on 15 November 1945. |
+| **Restarts every 1 January** | Counted over a calendar year, like the CQ DX Marathon. The panel then opens on the current year. |
+| **Count deleted entities** | For awards whose references ARE the DXCC entities: the 340 that exist, or the 401 of all time. |
+| **DXCC filter** | The entities this award applies in. A contact made elsewhere never reaches the matcher — which is what makes half of many regexes pointless. |
+| **Valid bands** / **Valid modes** / **Emission** | Empty = all. |
+| **Count each band separately** | Unticked: one contact on any of those bands is enough. Ticked: the reference counts **once per band** — that is exactly what the DXCC Challenge is, and the total becomes references × bands. |
+
+---
+
+### Tab 2 — Award type: where the reference comes from
+
+This is the tab that does the work.
+
+**Award type** — `QSOFIELDS` reads a QSO field, `CALLSIGN` works on the
+callsign itself (that is WPX).
+
+**Dynamic references** — ticked, any value found counts, with no list to
+declare. That is POTA: nobody holds the complete list of parks, and an unknown
+park is a valid reference. Unticked, only the references in the References tab
+count.
+
+**Search in field** — any ADIF field. The promoted ones (`dxcc`, `state`,
+`county`, `iota`, `darc_dok`, `region`…) and all the others, which live in the
+extras. One special choice: **no field at all**, for an award whose references
+you assign by hand.
+
+**Match by** — five ways to recognise the reference:
+
+| Mode | What it does |
+|---|---|
+| **code** | The field holds the reference as it stands (`D74`, `EU-001`). |
+| **description** | The reference's **name** is somewhere in a free-text field — the prefecture in the QTH, the department in the address. See below: a name has to be a whole word. |
+| **pattern** | A regex belonging to the award; group 1 is the reference. That is how a postcode becomes a department. |
+| **ref regex** | The award searches nothing; **each reference** carries its own regex. |
+| **call parts** | The same, in a language you can read: `suffix1=D,E`. See its own chapter. |
+
+In those last two modes the award's **Pattern (regex)** field is greyed out: it
+is not read at all.
+
+**Exact match** — the field *is* the reference, rather than containing it.
+
+**One reference per QSO** — when several match, keep none and list the contact
+under **missing refs**. It is a deliberate refusal: better that you decide than
+that a credit is drawn by lot.
+
+**Leading / trailing string** — stripped from the field before searching.
+**Prefix** — put in front of every reference found: an operator writes `74` in
+STATE while the codes are `D74`.
+
+**Fallback searches (OR)** — tried in order, **only if nothing has matched
+yet**, and the first hit wins. Each has its own field, mode and regex: that is
+how an award reads the address, and failing that the QTH.
+
+---
+
+### Tab 3 — Confirmation: what you accept as proof
+
+Two separate answers, deliberately:
+
+- **Confirmation** (worked → confirmed): paper card, LoTW, eQSL, Club Log,
+  QRZ.com, HAMLOG — tick what counts as proof for **this** award.
+- **Validation** (confirmed → validated): usually stricter. It is the panel's V
+  column.
+
+**Custom source** — an ADIF field you name, for an award that answers somewhere
+else. An empty value means any non-empty content confirms.
+
+---
+
+### Tab 4 — References: the list to collect
+
+At the top: the **reference count**, then four tools.
+
+- **Apply preset** — a ready-made list (DXCC entities, IOTA islands, French
+  departments, US counties…).
+- **Load built-in** — replaces the list with the one OpsLog ships for this
+  award.
+- **Update online** — for awards whose definition carries a download address.
+- **Paste / CSV** — one reference per line, comma, semicolon or tab. **Replaces
+  the whole list.**
+
+```
+CODE,Description,Group,Subgroup,DXCC,From,To
+D74,Haute-Savoie,Rhône-Alpes,,227,,
+01012,Utasutsu,Hokkaido,,339,,1955-01-14
+```
+
+The last two columns are **that reference's** window, in **YYYY-MM-DD** (the
+ADIF `YYYYMMDD` is taken too). A day-first date is **refused**: `12/06/1991`
+does not mean the same thing on both sides of the Atlantic, and a window six
+months out counts contacts nobody made.
+
+On the left, the references with a search box. A reference whose end date has
+passed carries a **deleted** badge — it stays in the list, and that is the
+point: a contact made while it existed still counts. That is what an end date is
+for, rather than a deletion.
+
+On the right, the selected reference:
+
+| Field | What it does |
+|---|---|
+| **Code** | Its number. Changing it renumbers the reference. |
+| **Valid** | Unticked, it is no longer counted. |
+| **Description** | Its name — this is what *description* mode searches for. |
+| **Group / Subgroup** | To group the display (the prefecture, the region). |
+| **DXCC** | The entity it is in, when that qualifies it. |
+| **Pattern (regex)** | Its own regex, in *ref regex* mode. In *call parts* mode the field is named **Call parts** and expects `suffix1=D,E`. |
+| **Grid** | Its square, when the award works on a position. |
+| **Valid from / to** | Its own window. Empty = the award's. |
+
+---
+
+### Tab 5 — Test: why it does not count
+
+Type a callsign and it replays **the whole chain** over your contacts with that
+station and says where it stopped: out of scope, empty field, no candidate,
+ambiguous, reference assigned by hand. Every rule appears in order, with the
+value it read and the reference it kept — **with its name**, not only its code.
+
+It tests the **saved** award: save before you test.
+
+---
+
+### The foot of the window
+
+**This award**: *Restore* puts this award back the way OpsLog ships it, leaving
+the others alone; *Share* exports this award alone, definition and references,
+to send to somebody; *Publish to catalog* writes the file meant for OpsLog's own
+repository.
+
+**All awards**: *Export all* and *Import* move the whole set. Nothing is
+replaced without your agreement — an import that finds a code already present
+offers to put it in **as a copy** beside yours.
+
+**Awards folder** opens the place where every award you create is stored as
+JSON.
+
+---
+
+### Step by step: an award from nothing
+
+Take a regional award whose list fits in a file and whose reference is written
+in the QTH.
+
+1. **New award**, give it a short code and a name.
+2. **Award info**: tick *Valid*, set the organiser's URL, the start date, and
+   the **DXCC filter** of the country concerned. Leave bands and modes empty if
+   everything counts.
+3. **Award type**: `QSOFIELDS`, *Search in field* = `qth`, *Match by* =
+   **description**. Add a **fallback search** on `address`, by description too —
+   plenty of callbooks fill one or the other.
+4. **Confirmation**: tick what the organiser accepts.
+5. **References**: *Paste / CSV*, one line per reference. If a reference has
+   gone, put its end date in the 7th column rather than leaving it out.
+6. **Save**, then **Test** on a callsign whose answer you know.
+7. The Awards panel shows the new one. If contacts are left unassigned, the
+   **Missing refs** button lists them.
+
+Two traps that make the next chapter worth reading: a name searched inside a
+free-text field has to be a **whole word** (otherwise *Asago* is found inside
+*Takaasago*), and when two references match, the longer one wins.
+
 ## How matching works
 
 An award scans a **QSO field** (state, QTH, address, notes, …) for a reference,
@@ -278,6 +470,54 @@ switch — it was never useful.
 partial or multi-value field still resolves), while **`exact match`** requires
 the whole field to equal the reference. Use exact match when a substring would
 cause false hits.
+
+### Call parts — a district read off the callsign, without a regex
+
+Some national awards are not a field at all: the district is a **letter or a
+digit inside the operator's own callsign**. `LU1DAB` is Buenos Aires because the
+first suffix letter is D; `LU8EFG` is Buenos Aires too, because it is E.
+
+Written as regular expressions, the twenty-four Argentine provinces were
+twenty-four copies of
+
+```
+^(?:L[O-W]|A[YZ]|L[2-9])\d+[DE][A-Z]*(?:\/[A-Z0-9]+)?$
+```
+
+whose first half the award's DXCC filter already guaranteed and whose tail
+guaranteed nothing — twenty-four chances to mistype a preamble, in front of an
+operator who never asked to learn regular expressions. Tucumán shipped with no
+pattern at all and had therefore never matched a single QSO.
+
+**Where it is written.** Set *Match by* to **call parts** in the Award type tab;
+that tab then has nothing more to fill in. Each claim goes on its own
+**reference**, in the References tab, in the field that normally holds a regex.
+
+**The language.** Three terms, and nothing else:
+
+| Term | Means |
+|---|---|
+| `suffix1=D,E` | the FIRST letter after the call-area digits is D or E |
+| `suffix2=A-O` | the second letter is in the range A…O |
+| `digit=1` | the call-area digit is 1 |
+
+Terms written side by side are ANDed; alternatives are separated by `|` and any
+one of them is enough. A set is a comma list of single characters and ranges:
+
+```
+suffix1=D,E                  Buenos Aires
+suffix1=G suffix2=A-O        Santa Fe
+suffix1=X suffix2=P-Z | suffix1=Z    two shapes, either will do
+```
+
+**There is no prefix term.** The prefix says which COUNTRY a station is in, and
+the award already decides that with its DXCC filter — a QSO outside the entity
+never reaches the matcher. What is left to identify is the district, and that is
+always in the suffix or the digit.
+
+A claim that cannot be read is refused rather than treated as a regex that
+matches nothing: a typo leaves the reference without a pattern, and the editor
+says so.
 
 ### The five rules to remember
 

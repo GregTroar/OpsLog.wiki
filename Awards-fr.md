@@ -244,6 +244,204 @@ diplôme n'a pas de fin, seulement une année — il pose donc la période
 d'ouverture et laisse le sélecteur libre de revenir en arrière, seule façon de
 pouvoir répondre à « qu'est-ce que j'ai fait l'an dernier ».
 
+## Créer un diplôme — la fenêtre, écran par écran
+
+### Où elle se trouve
+
+**Menu Diplômes → Gestion des diplômes**, ou le crayon en haut du panneau
+Diplômes. C'est la même fenêtre.
+
+À gauche, la liste de tes diplômes, triée par code, avec une pastille verte
+quand le diplôme est valide. Un badge **local** signale un diplôme qui est à toi
+et qu'OpsLog ne livre pas. En bas de la liste, **Nouveau diplôme**.
+
+À droite, cinq onglets. Chacun répond à une question différente et ils sont dans
+l'ordre où on en a besoin. Une ligne sous les onglets rappelle à tout moment ce
+que l'onglet courant décide.
+
+---
+
+### Onglet 1 — Infos diplôme : ce que le diplôme EST
+
+Rien ici ne décide de ce qu'un contact vaut. Tout décide **quels contacts sont
+seulement regardés**.
+
+| Champ | Ce qu'il fait |
+|---|---|
+| **Code** | Le nom court, en majuscules. Tout le reste d'OpsLog s'y réfère : la colonne de la grille, le filtre, les crédits ADIF. |
+| **Nom du diplôme** | Le nom complet, celui que l'opérateur lit. |
+| **Valide** | Décoché, le diplôme reste là mais n'est plus calculé ni affiché. |
+| **Description** | Une ligne libre. |
+| **URL du diplôme** / **URL de référence** | La page de l'organisateur, et celle de sa liste officielle. Deux liens cliquables depuis le panneau. |
+| **La colonne affiche** | Ce que montre la colonne du tableau des QSO : la référence (`D74`), sa description (`Haute-Savoie`), ou les deux. |
+| **Valide du / au** | La fenêtre du diplôme. Un QSO antérieur ne compte pas — le DXCC commence au 15 novembre 1945. |
+| **Redémarre chaque 1er janvier** | Compté sur l'année civile, comme le CQ DX Marathon. Le panneau s'ouvre alors sur l'année en cours. |
+| **Compter les entités supprimées** | Pour les diplômes dont les références SONT les entités DXCC : 340 qui existent, ou 401 de tous les temps. |
+| **Filtre DXCC** | Les entités où ce diplôme s'applique. Un QSO fait ailleurs n'atteint jamais le matcher — c'est ce qui rend inutile la moitié de beaucoup de regex. |
+| **Bandes valides** / **Modes valides** / **Émission** | Vide = toutes. |
+| **Compter chaque bande séparément** | Décoché : un contact sur l'une des bandes suffit. Coché : la référence compte **une fois par bande** — c'est exactement ce qu'est le DXCC Challenge, et le total devient références × bandes. |
+
+---
+
+### Onglet 2 — Type de diplôme : d'où vient la référence
+
+C'est l'onglet qui travaille.
+
+**Type de diplôme** — `QSOFIELDS` lit un champ du QSO, `CALLSIGN` travaille sur
+l'indicatif lui-même (c'est le WPX).
+
+**Références dynamiques** — coché, toute valeur trouvée compte, sans liste
+préétablie. C'est POTA : personne ne connaît la liste complète des parcs, et un
+parc inconnu est une référence valable. Décoché, seules les références de
+l'onglet Références comptent.
+
+**Chercher dans le champ** — n'importe quel champ ADIF. Les champs promus
+(`dxcc`, `state`, `county`, `iota`, `darc_dok`, `region`…) et tous les autres,
+qui vivent dans les extras. Un choix spécial : **aucun champ**, pour un diplôme
+dont tu attribues chaque référence à la main.
+
+**Correspondance par** — cinq façons de reconnaître la référence :
+
+| Mode | Ce qu'il fait |
+|---|---|
+| **code** | Le champ contient la référence telle quelle (`D74`, `EU-001`). |
+| **description** | Le **nom** de la référence est quelque part dans un champ libre — la préfecture dans le QTH, le département dans l'adresse. Voir plus bas : un nom doit être un mot entier. |
+| **pattern** | Une regex du diplôme ; le groupe 1 est la référence. C'est ainsi qu'un code postal devient un département. |
+| **ref regex** | Le diplôme ne cherche rien ; **chaque référence** porte sa propre regex. |
+| **call parts** | Idem, mais en langage lisible : `suffix1=D,E`. Voir le chapitre dédié. |
+
+Dans les deux derniers modes, le champ **Motif (regex)** du diplôme est grisé :
+il n'est pas lu du tout.
+
+**Correspondance exacte** — le champ *est* la référence, au lieu de la contenir.
+
+**Une seule référence par QSO** — quand plusieurs correspondent, n'en retenir
+aucune et lister le contact dans les **manquantes**. C'est un refus délibéré :
+mieux vaut que tu tranches qu'un crédit tiré au sort.
+
+**Chaîne de début / de fin** — retirées du champ avant la recherche.
+**Préfixe** — ajouté devant chaque référence trouvée : un opérateur écrit `74`
+dans STATE alors que les codes sont `D74`.
+
+**Recherches de repli (OU)** — essayées dans l'ordre, **seulement si rien n'a
+encore été trouvé**, et la première qui marche gagne. Chacune a son propre
+champ, son mode et sa regex : c'est ainsi qu'un diplôme lit l'adresse, et à
+défaut le QTH.
+
+---
+
+### Onglet 3 — Confirmation : ce que tu acceptes comme preuve
+
+Deux réponses séparées, et c'est voulu :
+
+- **Confirmation** (contacté → confirmé) : carte papier, LoTW, eQSL, Club Log,
+  QRZ.com, HAMLOG — coche ce qui vaut preuve pour **ce** diplôme.
+- **Validation** (confirmé → validé) : en général plus strict. C'est la colonne
+  V du panneau.
+
+**Source personnalisée** — un champ ADIF que tu nommes, pour un diplôme qui
+répond ailleurs. Valeur vide = tout contenu non vide confirme.
+
+---
+
+### Onglet 4 — Références : la liste à collectionner
+
+En haut : le **nombre de références**, puis quatre outils.
+
+- **Appliquer un préréglage** — une liste toute faite (entités DXCC, îles IOTA,
+  départements, comtés américains…).
+- **Charger l'intégrée** — remplace la liste par celle qu'OpsLog livre pour ce
+  diplôme.
+- **Mettre à jour en ligne** — pour les diplômes dont la définition porte une
+  adresse de téléchargement.
+- **Coller / CSV** — une référence par ligne, séparateur virgule, point-virgule
+  ou tabulation. **Remplace toute la liste.**
+
+```
+CODE,Description,Groupe,Sous-groupe,DXCC,Début,Fin
+D74,Haute-Savoie,Rhône-Alpes,,227,,
+01012,Utasutsu,Hokkaido,,339,,1955-01-14
+```
+
+Les deux dernières colonnes sont la fenêtre de **cette référence**, en
+**AAAA-MM-JJ** (la forme ADIF `AAAAMMJJ` est acceptée aussi). Une date écrite
+jour en premier est **refusée** : `12/06/1991` n'a pas le même sens des deux
+côtés de l'Atlantique, et une fenêtre à six mois près compte des contacts que
+personne n'a faits.
+
+À gauche, la liste des références avec une recherche. Une référence dont la date
+de fin est passée porte un badge **supprimée** — elle reste dans la liste, et
+c'est le but : un QSO fait pendant qu'elle existait compte toujours. C'est la
+raison d'être d'une date de fin plutôt que d'une suppression.
+
+À droite, la référence sélectionnée :
+
+| Champ | Ce qu'il fait |
+|---|---|
+| **Code** | Son numéro. Le modifier la renumérote. |
+| **Valide** | Décochée, elle n'est plus comptée. |
+| **Description** | Son nom — c'est lui que cherche le mode *description*. |
+| **Groupe / Sous-groupe** | Pour regrouper l'affichage (la préfecture, la région). |
+| **DXCC** | L'entité où elle se trouve, quand ça la qualifie. |
+| **Motif (regex)** | Sa regex à elle, en mode *ref regex*. En mode *call parts*, le champ s'appelle **Morceaux d'indicatif** et attend `suffix1=D,E`. |
+| **Locator** | Son carré, quand le diplôme travaille sur une position. |
+| **Valide du / au** | Sa propre fenêtre. Vide = celle du diplôme. |
+
+---
+
+### Onglet 5 — Test : pourquoi ça ne compte pas
+
+Tu tapes un indicatif, il rejoue **toute la chaîne** sur tes QSO avec lui et dit
+où elle s'est arrêtée : hors périmètre, champ vide, aucun candidat, ambigu,
+référence forcée à la main. Chaque règle apparaît dans l'ordre, avec la valeur
+qu'elle a lue et la référence qu'elle a retenue — **avec son nom**, pas
+seulement son code.
+
+Il teste le diplôme **enregistré** : enregistre avant de tester.
+
+---
+
+### Le bas de la fenêtre
+
+**Ce diplôme** : *Restaurer* remet ce diplôme tel qu'OpsLog le livre sans
+toucher aux autres ; *Partager* exporte ce diplôme seul, définition et
+références, pour l'envoyer à quelqu'un ; *Publier au catalogue* écrit le fichier
+destiné au dépôt d'OpsLog.
+
+**Tous les diplômes** : *Tout exporter* et *Importer* déplacent le lot entier.
+Rien n'est remplacé sans ton accord — un import qui trouve un code déjà présent
+te propose de le mettre **en copie** à côté du tien.
+
+**Dossier awards** ouvre l'endroit où chaque diplôme que tu crées est enregistré
+en JSON.
+
+---
+
+### Pas à pas : un diplôme de zéro
+
+Prenons un diplôme régional dont la liste tient dans un fichier et dont la
+référence est écrite dans le QTH.
+
+1. **Nouveau diplôme**, donne-lui un code court et un nom.
+2. **Infos diplôme** : coche *Valide*, mets l'URL de l'organisateur, la date de
+   départ, et le **filtre DXCC** du pays concerné. Laisse bandes et modes vides
+   si tout compte.
+3. **Type de diplôme** : `QSOFIELDS`, *Chercher dans le champ* = `qth`,
+   *Correspondance par* = **description**. Ajoute une **recherche de repli** sur
+   `address`, en description aussi — beaucoup d'annuaires remplissent l'un ou
+   l'autre.
+4. **Confirmation** : coche ce que l'organisateur accepte.
+5. **Références** : *Coller / CSV*, une ligne par référence. Si une référence a
+   disparu, mets sa date de fin en 7ᵉ colonne au lieu de l'omettre.
+6. **Enregistrer**, puis **Test** sur un indicatif dont tu connais la réponse.
+7. Le panneau Diplômes affiche le nouveau. S'il reste des contacts non
+   attribués, le bouton **Références manquantes** les liste.
+
+Deux pièges qui valent la lecture du chapitre suivant : un nom cherché dans un
+champ libre doit être un **mot entier** (sinon *Asago* se trouve à l'intérieur
+de *Takaasago*), et quand deux références correspondent, c'est la plus longue
+qui gagne.
+
 ## Comment fonctionne la reconnaissance
 
 Un diplôme parcourt un **champ de QSO** (état, QTH, adresse, notes…) à la
@@ -296,6 +494,57 @@ références (donc un champ partiel ou à plusieurs valeurs se résout quand mê
 tandis que la **correspondance exacte** exige que tout le champ soit égal à la
 référence. Utilise la correspondance exacte quand une sous-chaîne provoquerait
 de faux positifs.
+
+### Call parts — un district lu dans l'indicatif, sans regex
+
+Certains diplômes nationaux ne reposent sur aucun champ : le district est une
+**lettre ou un chiffre dans l'indicatif lui-même**. `LU1DAB` est Buenos Aires
+parce que la première lettre du suffixe est D ; `LU8EFG` aussi, parce que c'est
+un E.
+
+Écrites en expressions régulières, les vingt-quatre provinces argentines
+étaient vingt-quatre copies de
+
+```
+^(?:L[O-W]|A[YZ]|L[2-9])\d+[DE][A-Z]*(?:\/[A-Z0-9]+)?$
+```
+
+dont la première moitié était déjà garantie par le filtre DXCC du diplôme et
+dont la fin ne garantissait rien — vingt-quatre occasions de se tromper dans un
+préambule, devant un opérateur qui n'a jamais demandé à apprendre les regex.
+Tucumán est sorti sans aucun motif et n'avait donc jamais apparié un seul QSO.
+
+**Où ça s'écrit.** Mets *Apparier par* sur **call parts** dans l'onglet Type de
+diplôme ; cet onglet n'a alors plus rien à remplir. Chaque revendication
+s'écrit sur **sa référence**, dans l'onglet Références, dans le champ qui porte
+normalement une regex.
+
+**La langue.** Trois termes, pas un de plus :
+
+| Terme | Signifie |
+|---|---|
+| `suffix1=D,E` | la PREMIÈRE lettre après le chiffre de zone est D ou E |
+| `suffix2=A-O` | la deuxième lettre est dans l'intervalle A…O |
+| `digit=1` | le chiffre de zone vaut 1 |
+
+Des termes côte à côte sont combinés par ET ; les alternatives se séparent par
+`|` et il suffit que l'une tienne. Un ensemble est une liste séparée par des
+virgules, de caractères seuls et d'intervalles :
+
+```
+suffix1=D,E                  Buenos Aires
+suffix1=G suffix2=A-O        Santa Fe
+suffix1=X suffix2=P-Z | suffix1=Z    deux formes, l'une ou l'autre
+```
+
+**Il n'y a pas de terme « prefix ».** Le préfixe dit dans quel PAYS est la
+station, et le diplôme l'a déjà tranché avec son filtre DXCC — un QSO hors de
+l'entité n'atteint jamais le matcher. Ce qui reste à identifier est le district,
+et il est toujours dans le suffixe ou le chiffre.
+
+Une revendication illisible est refusée, et non traitée comme une regex qui
+n'apparierait rien : une faute de frappe laisse la référence sans motif, et
+l'éditeur le dit.
 
 ### Les cinq règles à retenir
 

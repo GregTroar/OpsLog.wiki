@@ -108,6 +108,13 @@ belongs to: the shading on the band maps, the mode shown for a cluster spot, and
 the mode the radio is switched to when you click one. Correct it for your country
 or your licence class.
 
+The table runs from 160 m to 1 mm. Above 70 cm each band carries only its
+narrowband corner — CW from the bottom of the segment every IARU plan agrees
+on, phone 100 kHz up — and then says nothing about the rest of the band rather
+than guessing at it. **QO-100** is in there: the narrowband transponder as
+AMSAT-DL publishes it, beacon slots included, in 3 cm, and its uplink in 13 cm.
+1.25 m and 33 cm are Region 2 allocations and appear only in that plan.
+
 A band is a **list of boundaries**: each row carries a mode and the frequency it
 *starts* at, and runs until the next row starts. So the "to" column is normally
 the next row's "from", shown because that is how a band plan is read — move one

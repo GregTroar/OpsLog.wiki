@@ -117,6 +117,14 @@ une fréquence : le fond des cartes de bande, le mode affiché pour un spot du
 cluster, et le mode dans lequel la radio est mise quand tu cliques dessus. À
 corriger pour ton pays ou ta classe de licence.
 
+La table va du 160 m au 1 mm. Au-dessus du 70 cm, chaque bande ne porte que son
+coin bande étroite — la CW depuis le bas du segment sur lequel tous les plans
+IARU s'accordent, la phonie 100 kHz plus haut — et ne dit rien du reste de la
+bande plutôt que de le deviner. **QO-100** y est : le transpondeur étroit tel
+qu'AMSAT-DL le publie, balises comprises, dans le 3 cm, et sa montée dans le
+13 cm. Le 1,25 m et le 33 cm sont des allocations de la région 2 et
+n'apparaissent que dans ce plan.
+
 Une bande est une **liste de limites** : chaque ligne porte un mode et la
 fréquence à laquelle il *commence*, et court jusqu'au début de la suivante. La
 colonne « jusqu'à » est donc normalement le « de » de la ligne d'après, affichée
