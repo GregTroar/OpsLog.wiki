@@ -15,8 +15,18 @@ Marques :
   ON fonctionne même quand l'ampli est éteint et n'annonce rien.
 - **ACOM** (500S / 600S / 700S / 1200S / 2020S) — série ou pont.
   OPERATE/STANDBY/OFF, puissance / ROS / température PA / bande / ventilation en
-  direct. L'allumage fonctionne en série quand le câble raccorde les broches
-  DTR/RTS.
+  direct. L'allumage, lui, dépend entièrement du **câble** : les entrées de
+  mise sous tension de l'ampli sont les **broches 6 et 8** de sa prise RS-232
+  (son manuel, table 2-2), et les broches 4 et 7 n'y sont pas connectées — donc
+  les broches que le PC pilote vraiment, DTR sur 4 et RTS sur 7, ne font face à
+  rien. Un câble droit ordinaire transporte parfaitement la télémétrie, OPERATE,
+  STANDBY et OFF, et **ne peut pas** allumer l'ampli. Il faut un câble avec deux
+  fils en plus, **4 vers 6 et 7 vers 8**, ce que fournissent le câble de
+  télécommande ACOM et l'eBox. (Un câble null-modem n'est pas la réponse :
+  croiser 2 et 3 casse la télémétrie.) OpsLog le dit désormais au lieu
+  d'annoncer un appui sans effet. Le **600S** est encore différent : sa mise
+  sous tension à distance est sur la broche 11 de la prise HD-15 CAT/AUX, pas
+  sur le RS-232.
 - **PowerGenius XL** (4O3A) — TCP direct. Operate/Standby, affichage des
   défauts, et un sélecteur de **mode de ventilation** (Standard / Contest /
   Broadcast).

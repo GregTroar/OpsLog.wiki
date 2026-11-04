@@ -14,7 +14,17 @@ run in parallel), each with its own name and connection. Brands:
   button works even while the amplifier is off and reporting nothing.
 - **ACOM** (500S / 600S / 700S / 1200S / 2020S) — serial or bridge.
   OPERATE/STANDBY/OFF, live power / SWR / PA temperature / band / fan.
-  Power-ON works over serial when the cable wires the DTR/RTS pins.
+  Power-ON is the one thing the **cable** decides. The amplifier's remote
+  power-on inputs are **pins 6 and 8** of its RS-232 socket (its manual, Table
+  2-2), and pins 4 and 7 are not connected — so the pins a PC actually drives,
+  DTR on 4 and RTS on 7, face nothing. An ordinary straight cable carries
+  telemetry, OPERATE, STANDBY and OFF perfectly and **cannot** switch the
+  amplifier on. It takes a cable with two extra wires, **4 to 6 and 7 to 8**,
+  which is what ACOM's own remote-control cable and the eBox provide. (A
+  null-modem cable is not the answer: crossing 2 and 3 breaks the telemetry.)
+  OpsLog now says this instead of reporting a press that went nowhere. A
+  **600S** is different again: its remote power-on is pin 11 of the HD-15
+  CAT/AUX socket, not the RS-232 at all.
 - **PowerGenius XL** (4O3A) — direct TCP. Operate/Standby, fault display, and a
   **fan-mode** selector (Standard / Contest / Broadcast).
 - **Elecraft KPA** (KPA500 / KPA1500) — serial, or the network on a KPA1500.
