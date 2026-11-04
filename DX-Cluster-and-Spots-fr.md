@@ -55,6 +55,13 @@ panadapter par bande — ses sous-bandes CW / data / phonie utilisent leurs
 propres teintes vérifiées pour le daltonisme, et **Ctrl+↑ / Ctrl+↓** saute au
 spot suivant au-dessus ou en dessous de la fréquence courante et l'accorde.
 
+**NOUVELLE ZONE** signale une zone CQ (WAZ) encore manquante. La pastille
+porte le numéro de zone, et affiche `ZONE BANDE` quand la zone est travaillée
+ailleurs mais pas sur cette bande — un créneau 5BWAZ. Elle se lit dans le champ
+`CQZ` de tes QSO : un contact importé sans zone ne compte pas, la Maintenance
+les complète. Réglages → DXHunter coupe la chasse, comme pour les parcs, les
+comtés et les carrés.
+
 Les spots **POTA** sont étiquetés avec leur référence de parc (via
 `api.pota.app`).
 

@@ -49,6 +49,12 @@ multi-band **Band Map** shows panadapter-style strips per band — its CW / data
 / phone sub-bands use their own colour-blind-checked hues, and **Ctrl+↑ /
 Ctrl+↓** jumps to the next spot above/below the current frequency and tunes it.
 
+**NEW ZONE** marks a CQ zone (WAZ) still missing. The badge carries the zone
+number, and says `ZONE BAND` when the zone is worked elsewhere but not on this
+band — a 5BWAZ slot. It is read from the `CQZ` field of your contacts, so a
+QSO imported without one counts for nothing; Maintenance fills those in.
+Settings → DXHunter turns the hunt off, as for parks, counties and squares.
+
 **POTA** spots are tagged with their park reference (via `api.pota.app`).
 
 The entry strip's band matrix can also show the **ClubLog Most Wanted rank**
