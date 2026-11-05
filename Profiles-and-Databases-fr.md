@@ -39,6 +39,58 @@ tes réglages.
 relativement à lui, donc déplacer tout le dossier sur un autre disque ou un
 autre PC ne perd rien.
 
+## Un deuxième profil avec son propre journal
+
+Le cas courant, c'est une station et une seconde identité à côté : ton
+indicatif à la maison et le même indicatif **/P**, un QTH de vacances, un
+indicatif de club emprunté pour un événement. Tu veux que ses QSO restent à
+part de ton log principal.
+
+C'est en deux étapes, et c'est la seconde qu'on oublie.
+
+**1 — Créer le profil.** Clique sur la pastille de station dans la barre du
+haut, puis *Gérer les profils…* (le même panneau est dans Réglages →
+Profils).
+
+- **Nouveau** donne un profil vide : tous les champs sont à remplir.
+- **Dupliquer** copie le profil sélectionné avec tous ses champs, et demande un
+  nom. Pour une version portable de ta propre station, c'est celui-là : même
+  radio, mêmes antennes, même compte de recherche, donc seuls le nom, le
+  locator et éventuellement la puissance changent.
+
+Donne-lui un nom que tu reconnaîtras dans le sélecteur : la pastille affiche le
+**nom**, pas l'indicatif, justement parce que les deux profils en portent le
+plus souvent un seul.
+
+**2 — Lui donner son propre journal.** Ça ne se fait pas tout seul. Un profil
+créé à l'étape 1 utilise **le même journal qu'avant**, et c'est pour ça qu'un
+profil tout neuf affiche exactement les mêmes QSO que le principal.
+
+Le nouveau profil étant **actif**, va dans Réglages → Base de données, et dans
+la section **Journal** (celle du bas) choisis *Choisir un fichier dédié…*.
+Nomme le fichier — `portable.db`, `F4NJP-P.db`, ce que tu reconnaîtras — et
+c'est tout : à partir de là ce profil écrit dans ce fichier et nulle part
+ailleurs, et revenir au profil principal ramène ton log principal. *Utiliser le
+journal par défaut* annule le choix à tout moment.
+
+Deux profils peuvent aussi **partager** un journal volontairement : il suffit
+de laisser le nouveau sur le journal par défaut. Un profil de concours avec
+d'autres réglages d'échange mais le même log est une très bonne raison de le
+faire.
+
+> ### Pas la base de réglages
+>
+> La section **Base de réglages**, au-dessus du journal, est autre chose : elle
+> contient tes réglages et la liste des profils, et *pas un seul QSO*.
+>
+> *Nouvelle base…* y crée une base **vide** — aucun profil, aucun réglage,
+> rien. Ce n'est pas comme ça qu'on sépare deux logs, et après le redémarrage
+> ça ressemble exactement à tout avoir perdu.
+>
+> Rien n'est réellement effacé : ton ancien fichier est toujours sur le disque,
+> et **Réinitialiser par défaut** t'y ramène. Pour séparer des QSO, reste dans
+> la section **Journal**, en dessous.
+
 ## Journal MySQL partagé (multi-opérateur)
 
 Fais pointer le journal d'un profil vers une base **MySQL** pour que plusieurs

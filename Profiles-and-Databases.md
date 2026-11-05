@@ -34,6 +34,54 @@ operator, whose contacts stay out of your log without touching your settings.
 **Portable**: paths inside the OpsLog folder are stored relative to it, so
 moving the whole folder to another drive or PC loses nothing.
 
+## A second profile with its own logbook
+
+The usual case is one station and a second identity beside it: your home
+callsign and the same callsign **/P**, a holiday QTH, a club call you borrow
+for an event. You want its QSOs kept apart from your main log.
+
+It is two steps, and the second one is the one people miss.
+
+**1 — Create the profile.** Click the station pill in the top bar, then
+*Manage profiles…* (the same panel is in Settings → Profiles).
+
+- **New** gives you an empty profile: every field to fill in.
+- **Duplicate** copies the selected profile with all its fields, and asks for a
+  name. For a portable version of your own station this is the one you want —
+  same rig, same antennas, same lookup account, so only the name, the locator
+  and perhaps the power change.
+
+Give it a name you will recognise in the switcher: the pill shows the **name**,
+not the callsign, precisely because both profiles usually carry the same call.
+
+**2 — Give it its own logbook.** This does not happen by itself. A profile
+created at step 1 uses **the same logbook as before**, which is why a brand-new
+profile shows exactly the same QSOs as your main one.
+
+With the new profile **active**, go to Settings → Database, and in the
+**Logbook** section (the lower one) choose *Choose a dedicated file…*. Name the
+file — `portable.db`, `F4NJP-P.db`, whatever you will recognise — and that is
+it: from then on this profile logs into that file alone, and switching back to
+your main profile brings your main log back. *Use the default logbook* undoes
+it at any time.
+
+Two profiles can also **share** one logbook on purpose: leave the new one on
+the default. A contest profile with different exchange settings but the same
+log is a perfectly good reason to.
+
+> ### Not the settings database
+>
+> The **Settings database** section, above the logbook, is a different thing:
+> it holds your settings and the list of profiles, and *not one QSO*.
+>
+> *New database…* there creates an **empty** one — no profiles, no settings,
+> nothing. It is not how you separate two logs, and after the restart it looks
+> exactly like having lost everything.
+>
+> Nothing is actually deleted: your old file is still on disk, and **Reset to
+> default** puts you back on it. To separate QSOs, stay in the **Logbook**
+> section below.
+
 ## Shared MySQL logbook (multi-operator)
 
 Point a profile's logbook at a **MySQL** database so several operators run **one
