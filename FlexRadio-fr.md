@@ -141,6 +141,80 @@ parfaitement.
 Le même réglage vu de l'autre côté, avec les valeurs de chaque sorte de tunnel,
 est dans [Station distante](Remote-Station-fr).
 
+## Une radio ancienne : le trafic réduit
+
+**Réglages → CAT → FlexRadio → Trafic réduit.** Décoché par défaut, et sur la
+plupart des stations il doit le rester.
+
+Rien de ce qu’OpsLog envoie à un Flex n’est périodique — il n’y a aucune boucle
+de scrutation. Ce qu’OpsLog coûte à la radio, c’est presque uniquement ce à quoi
+il **s’abonne**, et un seul de ces abonnements est continu : les mesures. Chaque
+mesure demandée emprunte le flux VITA-49 que l’audio de SmartSDR utilise aussi,
+et c’est pour cela que les demander toutes — un 6600 en annonce plus de cent —
+a fait crépiter un 6300.
+
+OpsLog ne demande déjà que les mesures qu’un cadran lit. Cocher ceci en demande
+moins encore : celles qu’un opérateur regarde vraiment.
+
+| Gardé | Abandonné |
+|---|---|
+| S-mètre, par slice | niveau micro et crête |
+| puissance directe et réfléchie | compression |
+| ROS | température du PA |
+| toutes les mesures de l’ampli | tension d’alimentation |
+
+Les barres abandonnées restent **vides** — dans la section Émission de la
+console et dans l’en-tête. C’est le marché passé, pas un défaut.
+
+L’amplificateur garde toutes ses mesures quel que soit le réglage. Un PA sans
+puissance directe ni ROS se pilote en aveugle, et c’est la seule boîte ici que la
+casse peut atteindre ; quelques paquets par seconde ne valent pas ça.
+
+Le réglage est lu à l’établissement du lien : l’enregistrer reconnecte la radio.
+
+### Mesurer avant de changer
+
+Quel flux coûte le plus à *ta* station, aucun réglage ne peut le savoir : un flux
+cluster complet et quatre slices, ce n’est pas la même radio qu’un cluster calme
+et un seul récepteur. OpsLog écrit donc une ligne par minute dans le journal
+tant qu’un Flex est connecté :
+
+    cat: Flex: last minute - 3 commands out, 412 status lines in, 2437 meter
+    datagrams in; 7 meters subscribed, 183 spots on the panadapter (full set)
+
+Lis-la avant et après avoir coché la case. Si le grand nombre, ce sont les
+**spots**, le soulagement est là et pas dans les mesures.
+
+### Les spots : seulement les bandes que tu reçois
+
+La même case s’en charge, et sur les stations qui ont signalé une radio qui rame
+c’est la moitié qui compte.
+
+Un flux cluster couvre toutes les bandes. Un panadapter en montre une. Un spot
+porte une durée de vie de trente minutes. La radio se voyait donc demander de
+tenir — et, puisqu’OpsLog s’abonne à sa liste de spots, de renvoyer — des
+milliers de marqueurs qu’elle ne pouvait jamais dessiner : c’est pour ça
+qu’activer les spots était ce qui faisait ramer une radio ancienne.
+
+Cochée, un spot ne part que si la radio a un **récepteur** sur sa bande. Chaque
+slice compte, donc un second panadapter sur une autre bande garde ses spots. Et
+au changement de bande, les spots déjà entendus pour la nouvelle sont posés
+immédiatement, depuis une mémoire du flux profonde d’une durée de vie de spot.
+
+**Ce sur quoi tu atterris est le même dans les deux cas.** La radio tient une
+durée de vie de spot par bande ; la mémoire qui la remplit tient la même
+fenêtre, et chaque spot repart avec ce qui lui RESTE à vivre, donc rien ne
+traîne à l’écran plus longtemps qu’il ne l’aurait fait. Ce que l’option coûte,
+c’est que le remplissage arrive jusqu’à deux secondes après le changement de
+bande et d’un seul coup, et que sur un flux de la taille du RBN le plafond de
+sécurité de la mémoire peut tronquer ce que la radio aurait simplement gardé.
+Un 6600, un 8400 ou un 8600 n’a aucune raison de prendre ça pour un problème
+qu’il n’a pas.
+
+Deux leviers restent les tiens, cochée ou non, pour la bande où tu *es* :
+décoche les statuts inutiles dans *Couleurs des spots*, et raccourcis la durée
+d’affichage.
+
 ## Les décodages WSJT-X sur le panadapter
 
 Deux sortes de marqueurs peuvent être poussées sur la radio (Réglages → CAT →

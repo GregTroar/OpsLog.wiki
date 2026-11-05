@@ -130,6 +130,77 @@ the control connection — small packets, TCP — carries on perfectly.
 The same setting from the other direction, with the figures for each kind of
 tunnel, is in [[Remote Station]].
 
+## An older radio: reduced traffic
+
+**Settings → CAT → FlexRadio → Reduced traffic.** Off by default, and on most
+stations it should stay off.
+
+Nothing OpsLog sends a Flex is periodic — there is no polling loop at all. What
+OpsLog costs the radio is almost entirely what it **subscribes** to, and only one
+of those subscriptions is continuous: the meters. Every meter asked for rides the
+same VITA-49 stream SmartSDR's audio uses, which is why subscribing to all of
+them — a 6600 announces over a hundred — once made a 6300 crackle.
+
+OpsLog already asks only for the meters a widget reads. Ticking this asks for
+less again: the ones an operator actually watches.
+
+| Kept | Given up |
+|---|---|
+| S-meter, per slice | mic level and peak |
+| forward and reverse power | compression |
+| SWR | PA temperature |
+| every meter the amplifier reports | supply voltage |
+
+The bars that are given up read **empty** — in the console's Transmit section and
+in the header. That is the trade, not a fault.
+
+The amplifier keeps all of its meters whatever the setting. A PA flown with no
+forward power and no SWR is flown blind, and it is the one box here that damage
+can actually reach; a few packets a second is not worth that.
+
+The setting is read when the link is made, so saving it reconnects the radio.
+
+### Measure before you change it
+
+Which flux costs *your* station the most is not something a setting can know: a
+full cluster feed and four slices is a different radio from a quiet one and a
+single receiver. So OpsLog writes one line a minute to the log while a Flex is
+connected:
+
+    cat: Flex: last minute - 3 commands out, 412 status lines in, 2437 meter
+    datagrams in; 7 meters subscribed, 183 spots on the panadapter (full set)
+
+Read it before and after ticking the box. If the large number is the **spots**,
+the relief is there and not in the meters.
+
+### Spots: only the bands you are receiving on
+
+The same tick does this, and on the stations that have reported a sluggish radio
+it is the half that matters.
+
+A cluster feed covers every band. A panadapter shows one. A spot carries a
+thirty-minute lifetime. So the radio used to be asked to hold — and, since
+OpsLog subscribes to its spot list, to echo back — thousands of markers it could
+never draw, which is why switching the spots on was what made an older radio
+sluggish.
+
+With it on, a spot goes out only when the radio has a **receiver** on its band.
+Every slice counts, so a second panadapter on another band keeps its spots. And
+when you change band, the spots OpsLog has heard for the new one go up at once,
+from a memory of the feed one spot-lifetime deep.
+
+**What you land on is the same either way.** The radio holds one spot lifetime
+of every band; the memory that refills it holds the same window, and each spot
+goes back up with the life it has LEFT, so nothing lingers on screen longer than
+it would have. What the option costs is that the refill arrives up to two seconds
+after the band change and in one burst, and that on an RBN-sized feed the
+memory's backstop can truncate what the radio would simply have kept. A 6600,
+8400 or 8600 has no reason to take that for a problem it does not have.
+
+Two levers are yours whether or not it is ticked, for the band you are *on*:
+untick the statuses you do not need under *Spot colours*, and shorten how long a
+spot is displayed.
+
 ## WSJT-X decodes on the panadapter
 
 Two kinds of marker can be pushed to the radio (Settings → CAT → FlexRadio):
