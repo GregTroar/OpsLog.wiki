@@ -273,11 +273,16 @@ nom que tu utilises déjà reçoit un numéro.
 
 ## Limites actuelles
 
-- **Rouleaux seulement.** Un format d'étiquette est une étiquette unique (les
-  rouleaux Brother DK et tout ce que tu définis), une par page. Les planches de
-  plusieurs étiquettes en colonnes et lignes ne sont pas encore gérées : il n'y
-  a donc pas de « commencer à l'étiquette n° » pour économiser une planche
-  entamée.
+- **Planches d'étiquettes (A4).** Pour une imprimante de bureau, coche
+  *Planche de plusieurs étiquettes* dans l'éditeur de format et indique les
+  colonnes et lignes (2 × 7 pour 14 étiquettes), la taille de la planche
+  (210 × 297 pour l'A4), la distance des bords haut et gauche à la première
+  étiquette, et les écarts entre étiquettes. *Taille d'étiquette depuis la
+  planche* calcule la largeur et la hauteur à partir de ces valeurs. À
+  l'impression, la case à côté de *Imprimer* dit sur quelle étiquette de la
+  première planche commencer, pour ne pas gâcher une planche entamée. Imprime
+  le PDF en **taille réelle (100 %)**, jamais « ajuster à la page », sinon les
+  étiquettes glissent hors des cases.
 - **Pas encore d'étiquettes adresse.** Le côté enveloppe — acheminement,
   récupération des adresses, étiquettes retour — n'est pas construit. Le badge
   QRZ est le dépannage.

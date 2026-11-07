@@ -265,10 +265,14 @@ you already use gets a number after it.
 
 ## Current limits
 
-- **Roll stock only.** Label sizes are a single label (the Brother DK rolls and
-  anything you define), one per page. Sheets of several labels in columns and
-  rows are not supported yet, so there is no "start printing at label number"
-  to save a part-used sheet.
+- **Sheets of labels (A4).** For an office printer, tick *Sheet of several
+  labels* in the label size editor and give the columns and rows (2 × 7 for
+  14 labels), the sheet size (210 × 297 for A4), the distance from the top and
+  left edges to the first label, and the gaps between labels. *Label size from
+  the sheet* computes the label width and height from those figures. When
+  printing, the box next to *Print* says which label of the first sheet to
+  start on, so a part-used sheet is not wasted. Print the PDF at **actual size
+  (100 %)**, never "fit to page", or the labels drift off their stickers.
 - **No address labels yet.** The envelope side — routing, fetching addresses,
   return-address labels — is not built. The QRZ badge is the stopgap.
 - **Nothing is uploaded.** This is paper. LoTW, eQSL and the rest live in
