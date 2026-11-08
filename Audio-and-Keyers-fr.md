@@ -122,12 +122,15 @@ de l'audio, et ce n'est pas proposé. La tonalité doit être **entre 400 et
 - **Une station** — le modèle complet sur la station écoutée. La copie la plus
   profonde ; le bon choix derrière un filtre étroit.
 - **Plusieurs stations** — chaque signal CW de la bande passante audio a sa
-  ligne, marquée de sa tonalité (jusqu'à quatre). Ouvre le filtre pour lui
+  ligne, marquée de sa tonalité (jusqu'à quatre), dans le widget **CW —
+  plusieurs stations** (bouton à côté de l'oreille) ; la bande garde une ligne,
+  la plus récente. Ouvre le filtre pour lui
   donner de quoi séparer.
 - **Pile-up (IQ FlexRadio)** — OpsLog demande l'IQ à la radio (sans le driver
   DAX) et décode une fenêtre à côté du DX, par défaut **de +0,5 à +6,5 kHz** ;
-  des valeurs négatives regardent en dessous. Chaque appelant a sa ligne avec sa
-  fréquence, et la station écoutée garde sa ligne **DX** en tête. Quand une
+  des valeurs négatives regardent en dessous, et **seulement en split**. Chaque
+  appelant a sa ligne avec sa fréquence dans le widget, et la bande affiche la
+  station écoutée (**DX**) avec, au bout, l'endroit où le DX écoute. Quand une
   station de la fenêtre envoie **5NN / 599 / TU**, c'est celle que le DX vient de
   contacter : la ligne *Le DX écoute ≈ 14027,20 kHz* dit où il écoute. Mets la
   radio en **split**, le DX sur la tranche de réception. Avec le bouton **599**

@@ -110,12 +110,14 @@ Flex. Not *DAX IQ*: that is IQ, not audio, and is not offered. The tone must be
 - **One station** — the full model on the station you listen to. The deepest
   copy; the right choice behind a narrow filter.
 - **Several stations** — every CW signal in the audio passband gets its own
-  line, labelled with its tone (up to four). Open the filter to give it
+  line, labelled with its tone (up to four), in the **CW — several stations**
+  widget (button beside the ear); the strip keeps one line, the latest. Open the filter to give it
   something to separate.
 - **Pile-up (FlexRadio IQ)** — OpsLog asks the radio for its IQ (no DAX driver
   needed) and decodes a window beside the DX, by default **+0.5 to +6.5 kHz**;
-  negative values look below. Every caller gets a line with its frequency, and
-  the station you listen to keeps its own **DX** line on top. When a station in
+  negative values look below, and **only in split**. Every caller gets a line
+  with its frequency in the widget, while the strip shows the station you
+  listen to (**DX**) and, at its right end, where the DX listens. When a station in
   the window sends **5NN / 599 / TU**, it is the one the DX just worked, so the
   line *DX listens ≈ 14027.20 kHz* tells you where he is listening. Put the
   radio in **split** with the DX on the receive slice. With the panel's **599**
