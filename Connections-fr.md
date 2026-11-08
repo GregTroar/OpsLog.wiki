@@ -22,6 +22,7 @@ voir [Dépannage](Troubleshooting-fr) pour savoir où vit le journal.
 | Service | Qui l'envoie | Usage |
 |---|---|---|
 | **WSJT-X / JTDX / MSHV** | ces logiciels, port 2237 | Journaliser leurs QSO automatiquement, suivre l'indicatif DX travaillé, et afficher leurs décodages. Le multicast est normal ici. |
+| **Protocole WSJT-X en TCP** (section à part, *Entrant TCP*) | YONIQ (SSTV), port 52001 | Les mêmes messages WSJT-X, sur une connexion TCP ; les QSO loggués sont enregistrés comme ceux de WSJT-X. |
 | **ADIF en UDP** | JTAlert, GridTracker, FLDIGI | Un enregistrement ADIF texte par QSO journalisé. |
 | **N1MM Logger+** | N1MM | Son enregistrement de contact en XML. |
 | **Indicatif distant** | DXHunter et similaires | Un indicatif — et éventuellement une fréquence et un mode — à charger dans le formulaire et sur lequel s'accorder. |

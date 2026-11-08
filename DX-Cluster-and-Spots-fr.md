@@ -101,8 +101,28 @@ déclenche que pour les stations françaises sur 20 m.
 
 ### Ce que fait une règle qui se déclenche
 
-**Son**, **visuel** et **courriel**, dans n’importe quelle combinaison. Le
-courriel part par le compte SMTP des réglages.
+**Son**, **visuel**, **courriel** et **lampe**, dans n’importe quelle
+combinaison. Le courriel part par le compte SMTP des réglages.
+
+Sous la liste des règles, deux réglages communs à toutes les règles :
+
+- **Son des alertes** — ton propre fichier WAV, MP3 ou OGG et son volume ; sans
+  fichier, le carillon à deux tons intégré. **Tester** joue exactement ce
+  qu’une alerte jouera.
+- **Blynclight** — une lampe USB Embrava Blynclight, pour les règles où
+  **Lampe** est cochée : sa couleur, si elle clignote, et combien de secondes
+  elle reste allumée. La ligne dit si une lampe est branchée ; **Tester**
+  l’allume. Sous Linux, la lampe demande une règle udev avant qu’OpsLog puisse
+  lui écrire :
+
+  ```
+  # /etc/udev/rules.d/99-blynclight.rules
+  SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2c0d", MODE="0666"
+  SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0e53", MODE="0666"
+  ```
+
+  puis `sudo udevadm control --reload` et rebrancher la lampe. Indisponible
+  sous macOS.
 
 Deux choses empêchent une règle de devenir du bruit :
 

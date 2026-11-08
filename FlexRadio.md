@@ -82,6 +82,11 @@ The marker text is configurable, and several can be given, comma-separated; add
 the old-report marker to chase those too. Right-click the marker to change it.
 It works on a FlexRadio and on a TCI radio.
 
+**Without a skimmer:** the CW decoder's *Pile-up* mode decodes the pile-up from
+the radio's IQ and feeds its reports to the same button — see
+[[Audio and Keyers]] (*CW decoder*). The offset is typed beside the button and
+confirmed with Enter.
+
 ## Reaching the radio from away: SmartLink
 
 **Settings → CAT → FlexRadio → Reach the radio through SmartLink.** For a radio

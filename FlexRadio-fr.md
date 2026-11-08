@@ -90,6 +90,11 @@ par des virgules ; ajoute le marqueur des reports anciens pour les chasser
 aussi. Clic droit sur le marqueur pour le changer. Fonctionne sur un FlexRadio
 et sur une radio TCI.
 
+**Sans skimmer :** le mode *Pile-up* du décodeur CW décode le pile-up depuis
+l'IQ de la radio et envoie ses reports au même bouton — voir
+[Audio et manipulateurs](Audio-and-Keyers-fr) (*Décodeur CW*). L'offset se tape
+à côté du bouton et se valide avec Entrée.
+
 ## Joindre la radio de loin : SmartLink
 
 **Réglages → CAT → FlexRadio → Joindre la radio par SmartLink.** Pour une radio

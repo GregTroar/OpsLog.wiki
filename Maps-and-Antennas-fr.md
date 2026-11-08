@@ -87,6 +87,7 @@ pas de rotor ; elle en choisit un parmi ceux-là.
 | Type | Axes | Connexion | Notes |
 |---|---|---|---|
 | **PstRotator** | Az, ou Az + Él | UDP | Active l'écouteur UDP de PstRotator (Setup → Communication → UDP). Coche *Ce rotor a un axe d'élévation* si le pylône derrière PstRotator en a un — PstRotator lui-même transmettra l'élévation à un rotor incapable de s'en servir. |
+| **Hamlib rotctld** | Az, ou Az + Él | TCP, port 4533 | OpsLog est client d'un rotctld déjà lancé et relié au contrôleur (sur ce PC, un Raspberry Pi au pied du pylône…). Coche *Ce rotor a un axe d'élévation* si le pylône en a un. |
 | **Rotator Genius** (4O3A) | Az | TCP, port 9006 | Natif. *Rotator n°* choisit lequel des deux le boîtier pilote ; *Deux rotors* ajoute le second comme rotor à part entière. |
 | **GS-232 azimut** (microHAM ARCO, ERC) | Az | LAN ou USB | Règle le CONTROL PROTOCOL du contrôleur sur *Yaesu GS-232A*. Un **ERC** doit être en émulation GS-232, **pas** en Hy-Gain DCU-1. |
 | **ERC-M de DF9GR** | Az + Él | COM USB ou LAN | L'interface azimut/élévation pour un **Yaesu G-5500** et ses cousins. Émulation GS-232, 19200 bauds d'origine. Choisis celle-ci plutôt que l'entrée GS-232 azimut : c'est elle qui indique à OpsLog que le pylône a un moteur d'élévation. |

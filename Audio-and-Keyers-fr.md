@@ -94,6 +94,47 @@ indicatif vide → F1 (CQ) ; indicatif saisi → F2 (report), le focus passe au
 RST ; Entrée dans le RST → F3 (TU), qui enregistre si la macro contient
 `<LOGQSO>`.
 
+## Décodeur CW
+
+Le bouton oreille de la barre d'outils l'allume et l'éteint. Une ligne sous les
+notifications affiche le texte décodé ; la lettre la plus récente reste vers le
+milieu de la ligne. Les indicatifs y sont **cliquables** : un clic remplit la
+saisie et lance la recherche, rien n'est émis. La vitesse (wpm) s'affiche au
+bout de chaque ligne, vide quand le signal est trop faible pour être chronométré.
+
+Il ne tourne qu'en **CW** : dans tout autre mode la ligne se masque et le
+décodeur s'arrête, et les deux reviennent au prochain passage en CW. Sans CAT,
+il tourne toujours.
+
+Le moteur est **DeepCW**, un réseau de neurones entraîné sur du vrai CW (licence
+MIT, github.com/e04/deepcw-engine). Il est téléchargé une fois, au premier usage
+(15 Mo), dans le dossier de données. Il copie proprement jusque vers -6 dB dans
+2,5 kHz.
+
+**Entrée audio** (Réglages → Décodeur CW) : laisse *Depuis la radio* pour
+prendre l'audio du récepteur réglé dans Réglages → Audio, ou choisis le
+périphérique, par ex. *DAX RX 1* sur une Flex. Pas *DAX IQ* : c'est de l'IQ, pas
+de l'audio, et ce n'est pas proposé. La tonalité doit être **entre 400 et
+1200 Hz**.
+
+**Mode :**
+
+- **Une station** — le modèle complet sur la station écoutée. La copie la plus
+  profonde ; le bon choix derrière un filtre étroit.
+- **Plusieurs stations** — chaque signal CW de la bande passante audio a sa
+  ligne, marquée de sa tonalité (jusqu'à quatre). Ouvre le filtre pour lui
+  donner de quoi séparer.
+- **Pile-up (IQ FlexRadio)** — OpsLog demande l'IQ à la radio (sans le driver
+  DAX) et décode une fenêtre à côté du DX, par défaut **de +0,5 à +6,5 kHz** ;
+  des valeurs négatives regardent en dessous. Chaque appelant a sa ligne avec sa
+  fréquence, et la station écoutée garde sa ligne **DX** en tête. Quand une
+  station de la fenêtre envoie **5NN / 599 / TU**, c'est celle que le DX vient de
+  contacter : la ligne *Le DX écoute ≈ 14027,20 kHz* dit où il écoute. Mets la
+  radio en **split**, le DX sur la tranche de réception. Avec le bouton **599**
+  du panneau allumé, ta fréquence d'émission suit ces reports, plus son
+  offset — voir [FlexRadio](FlexRadio-fr) (*Chasser le pile-up*) ; plus besoin
+  de SDC. Si le panadapter n'a pas de canal DAX IQ, OpsLog lui donne le canal 1.
+
 ## Manipulateur vocal numérique (DVK)
 
 Enregistre des messages vocaux **F1–F6** et émets-les. Règle les périphériques

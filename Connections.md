@@ -22,6 +22,7 @@ that does not work can be diagnosed rather than guessed at — see
 | Service | Sends it | Use |
 |---|---|---|
 | **WSJT-X / JTDX / MSHV** | those programs, port 2237 | Log their QSOs automatically, follow the DX call being worked, and show their decodes. Multicast is normal here. |
+| **WSJT-X protocol over TCP** (own section, *Inbound TCP*) | YONIQ (SSTV), port 52001 | The same WSJT-X messages, over a TCP connection; the logged QSOs are recorded like WSJT-X ones. |
 | **ADIF over UDP** | JTAlert, GridTracker, FLDIGI | A text ADIF record per logged QSO. |
 | **N1MM Logger+** | N1MM | Its XML contact record. |
 | **Remote callsign** | DXHunter and similar | A callsign — and optionally a frequency and mode — to load into the entry form and tune to. |

@@ -85,6 +85,44 @@ macro by QSO stage instead of logging: empty callsign → F1 (CQ); callsign
 entered → F2 (report), focus jumps to RST; Enter in RST → F3 (TU), which logs
 if the macro contains `<LOGQSO>`.
 
+## CW decoder
+
+The ear button in the toolbar switches it on and off. A line under the notices
+shows the decoded text; the newest letter stays near the middle of the line.
+Callsigns in it are **clickable**: one click fills the entry and looks the call
+up, nothing is transmitted. The sending speed (wpm) is shown at the end of each
+line, blank when the signal is too weak to time.
+
+It only runs in **CW**: in any other mode the line hides and the decoder stops,
+and both come back on the next CW. Without CAT it always runs.
+
+The engine is **DeepCW**, a neural network trained on real CW (MIT licence,
+github.com/e04/deepcw-engine). It is downloaded once, on first use (15 MB), into
+the data folder. It copies cleanly down to about -6 dB in 2.5 kHz.
+
+**Audio input** (Settings → CW decoder): leave it on *From radio* to use the
+receiver audio set in Settings → Audio, or pick the device, e.g. *DAX RX 1* on a
+Flex. Not *DAX IQ*: that is IQ, not audio, and is not offered. The tone must be
+**between 400 and 1200 Hz**.
+
+**Mode:**
+
+- **One station** — the full model on the station you listen to. The deepest
+  copy; the right choice behind a narrow filter.
+- **Several stations** — every CW signal in the audio passband gets its own
+  line, labelled with its tone (up to four). Open the filter to give it
+  something to separate.
+- **Pile-up (FlexRadio IQ)** — OpsLog asks the radio for its IQ (no DAX driver
+  needed) and decodes a window beside the DX, by default **+0.5 to +6.5 kHz**;
+  negative values look below. Every caller gets a line with its frequency, and
+  the station you listen to keeps its own **DX** line on top. When a station in
+  the window sends **5NN / 599 / TU**, it is the one the DX just worked, so the
+  line *DX listens ≈ 14027.20 kHz* tells you where he is listening. Put the
+  radio in **split** with the DX on the receive slice. With the panel's **599**
+  button on, your transmit frequency follows those reports, plus its offset —
+  see [[FlexRadio]] (*Chasing the pile-up*); no SDC needed. If the panadapter
+  has no DAX IQ channel, OpsLog gives it channel 1.
+
 ## Digital Voice Keyer (DVK)
 
 Record **F1–F6** voice messages and transmit them. Set the audio devices, PTT

@@ -93,8 +93,26 @@ stations on 20 m.
 
 ### What a rule does when it fires
 
-**Sound**, **visual** and **e-mail**, in any combination. The e-mail goes
-through the SMTP account in Settings.
+**Sound**, **visual**, **e-mail** and **light**, in any combination. The
+e-mail goes through the SMTP account in Settings.
+
+Under the rule list, two settings shared by every rule:
+
+- **Alert sound** — your own WAV, MP3 or OGG file and its volume; without one,
+  the built-in two-tone chime. **Test** plays exactly what an alert will.
+- **Blynclight** — an Embrava Blynclight USB light, for the rules with
+  **Light** ticked: its colour, whether it flashes, and how many seconds it
+  stays on. The line says whether a light is plugged in; **Test** lights it.
+  On Linux the light needs a udev rule before OpsLog may write to it:
+
+  ```
+  # /etc/udev/rules.d/99-blynclight.rules
+  SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2c0d", MODE="0666"
+  SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0e53", MODE="0666"
+  ```
+
+  then `sudo udevadm control --reload` and plug the light in again. Not
+  available on macOS.
 
 Two things keep a rule from becoming noise:
 
