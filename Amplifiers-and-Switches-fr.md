@@ -368,6 +368,50 @@ relais de chaque carte configurée reçoit une règle :
 | **Désactivé** | OpsLog ne touche jamais ce relais. |
 | **Bande** | ON tant que la bande courante est une de celles que tu coches. |
 | **Fréquence** | ON tant que la fréquence est à l'intérieur d'une plage en kHz que tu saisis. |
+| **Horaire** | ON dans une plage horaire quotidienne, quoi que fasse la radio. |
+| **Azimut** | ON tant qu'un rotor pointe dans un secteur. |
+
+**+ plage horaire** sur une règle Bande ou Fréquence ajoute la plage comme
+seconde condition : les deux doivent être vraies — « 160m et de 18:00 à 07:00 »,
+c'est une antenne de réception pour la nuit. Une plage dont le début est après
+la fin passe minuit. Les heures sont locales sauf si **UTC** est coché. Les
+boutons de jours choisissent les jours où la plage **s'ouvre** (aucun = tous les
+jours) : une plage du samedi soir tient encore à 02:00 le dimanche. L'horloge est
+vérifiée toutes les 30 secondes, et une plage illisible laisse le relais où il est.
+
+**+ azimut** ajoute un secteur, en degrés, lu sur un rotor donné ou sur le rotor
+actif. Le début est inclus et la fin exclue, donc deux secteurs voisins ne sont
+jamais actifs ensemble ; un début plus grand que la fin passe par le nord
+(315 – 45). Un four square 40 m, ce sont quatre relais, chacun « Bande 40m +
+azimut » sur son quart.
+
+Pour une antenne orientée par relais et non par un moteur, ajoute un rotor de
+type **Virtuel** dans Réglages → Rotor. Il n'a pas de connexion : la rose, le
+clic sur la carte, l'orientation automatique sur l'indicatif saisi et le suivi
+de bande le bougent comme n'importe quel rotor, et sa direction est gardée d'un
+lancement à l'autre.
+
+**Rien n'est commuté en émission.** Un changement qui arrive pendant le TX est
+appliqué dès que la radio repasse en réception.
+
+### Directions (antennes commutées)
+
+Quand une direction est une **combinaison** de relais, une règle par relais ne
+peut pas l'exprimer. **Directions** est un tableau : une ligne par direction,
+son secteur, et une coche pour chaque relais que cette ligne ferme. Tout relais
+du tableau non coché sur la ligne est ouvert.
+
+| Direction | Secteur | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|---|
+| NE | 0 – 90 | ✓ | ✓ | ✓ | |
+| SE | 90 – 180 | | | | |
+| SW | 180 – 270 | | | ✓ | ✓ |
+| NW | 270 – 360 | ✓ | | | ✓ |
+
+Chaque tableau a un rotor (en général un virtuel) et, en option, ses bandes.
+Hors de ses bandes, sans direction connue, ou dans un trou entre les secteurs,
+le tableau laisse ses relais où ils sont. Un relais présent dans un tableau
+l'emporte sur une règle par relais sur la même sortie.
 
 Exemple — un commutateur d'antennes trois voies sur une carte KMTronic :
 

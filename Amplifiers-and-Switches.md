@@ -341,6 +341,49 @@ board gets a rule:
 | **Off** | OpsLog never touches this relay. |
 | **Band** | ON while the current band is one of the bands you tick. |
 | **Frequency** | ON while the frequency is inside a kHz range you type. |
+| **Time** | ON inside a daily window, whatever the radio does. |
+| **Azimuth** | ON while a rotor points into a sector. |
+
+**+ time window** on a Band or Frequency rule adds the window as a second
+condition: both must hold — "160m and from 18:00 to 07:00" is a receive antenna
+for the night. A window whose start is later than its end runs past midnight.
+Times are local unless **UTC** is ticked. Day buttons pick the days the window
+**opens** on (none = every day): a Saturday night window still holds at 02:00 on
+Sunday. The clock is checked every 30 seconds, and a window that cannot be read
+leaves the relay where it is.
+
+**+ azimuth** adds a sector, in degrees, read from one rotor or from whichever
+is active. The start is included and the end is not, so two neighbouring
+sectors are never on together; a start larger than the end runs through north
+(315 – 45). A four square on 40 m is four relays, each "Band 40m + azimuth" on
+its own quarter.
+
+For an antenna steered by relays rather than a motor, add a rotor of type
+**Virtual** in Settings → Rotator. It has no connection: the compass, the map
+click, the auto-turn on the call being entered and the band follow move it like
+any other, and its direction is kept across a restart.
+
+**Nothing is switched while transmitting.** A change that arrives during TX is
+applied as soon as the radio is back in receive.
+
+### Directions (switched arrays)
+
+When a direction is a **combination** of relays, a rule per relay cannot say
+it. **Directions** is a table instead: one row per direction, its sector, and
+a tick for each relay that row closes. Every relay of the table not ticked on
+the row is opened.
+
+| Direction | Sector | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|---|
+| NE | 0 – 90 | ✓ | ✓ | ✓ | |
+| SE | 90 – 180 | | | | |
+| SW | 180 – 270 | | | ✓ | ✓ |
+| NW | 270 – 360 | ✓ | | | ✓ |
+
+Each table has a rotor (usually a virtual one) and, optionally, its bands.
+Outside its bands, with no known direction, or in a gap between the sectors,
+the table leaves its relays where they are. A relay in a table overrides a
+per-relay rule on the same output.
 
 Example — a three-way antenna switch on a KMTronic board:
 
