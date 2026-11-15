@@ -54,7 +54,7 @@ third-party control program in between unless you want one.
 | Digital modes | [[Digital Modes and GridTracker]] · [[Connections]] |
 | Station hardware | [[Amplifiers and Switches]] · [[Audio and Keyers]] |
 | Satellites | [[Satellites]] |
-| Events & contests | [[Contest Logging]] · [[Net Control]] · [[Multi-Operator Live Status]] |
+| Events & contests | [[Contest Logging]] · [[Net Control]] · [[Multi-Operator Live Status]] · [[OpsLog On Air]] |
 | Confirmations | [[Awards]] · [[QSL Management]] · [[QSL Card Designer]] |
 | Configuration | [[Settings and Data]] · [[Security]] · [[Profiles and Databases]] · [[Platforms]] |
 | Something wrong? | [[Troubleshooting]] · [[Performance]] (it feels slow) |

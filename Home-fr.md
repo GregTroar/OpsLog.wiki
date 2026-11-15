@@ -57,7 +57,7 @@ sans programme de contrôle tiers entre les deux, à moins que tu n'en veuilles 
 | Modes numériques | [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr) · [Connexions](Connections-fr) |
 | Matériel de station | [Amplis et commutateurs](Amplifiers-and-Switches-fr) · [Audio et manipulateurs](Audio-and-Keyers-fr) |
 | Satellites | [Satellites](Satellites-fr) |
-| Événements et contests | [Contest](Contest-Logging-fr) · [Net Control](Net-Control-fr) · [Multi-opérateur en direct](Multi-Operator-Live-Status-fr) |
+| Événements et contests | [Contest](Contest-Logging-fr) · [Net Control](Net-Control-fr) · [Multi-opérateur en direct](Multi-Operator-Live-Status-fr) · [OpsLog On Air](OpsLog-On-Air-fr) |
 | Confirmations | [Diplômes](Awards-fr) · [Gestion des QSL](QSL-Management-fr) · [Créateur de cartes QSL](QSL-Card-Designer-fr) |
 | Configuration | [Réglages et données](Settings-and-Data-fr) · [Sécurité](Security-fr) · [Profils et bases de données](Profiles-and-Databases-fr) · [Windows, Linux et macOS](Platforms-fr) |
 | Quelque chose ne va pas ? | [Dépannage](Troubleshooting-fr) · [Si OpsLog est lent](Performance-fr) |

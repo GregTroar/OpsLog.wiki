@@ -35,6 +35,7 @@
 - [[Contest Logging]]
 - [[Net Control]]
 - [[Multi-Operator Live Status]]
+- [[OpsLog On Air]]
 - [[Connections]]
 - [[Digital Modes and GridTracker]]
 
@@ -87,6 +88,7 @@
 - [Contest](Contest-Logging-fr)
 - [Net Control](Net-Control-fr)
 - [Multi-opérateur en direct](Multi-Operator-Live-Status-fr)
+- [OpsLog On Air](OpsLog-On-Air-fr)
 - [Connexions](Connections-fr)
 - [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr)
 
