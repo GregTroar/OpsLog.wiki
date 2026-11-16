@@ -23,7 +23,9 @@ QSO.
 
 ## Mise en place
 
-1. Obtenir une **clé d’abonné** (abonnement : 12 € / an) auprès de F4BPO.
+1. Obtenir sa **clé** : OpsLog On Air est **gratuit en échange d’un don** à OpsLog
+   (**Aide → ♥ Soutenir OpsLog**). Indiquer son indicatif avec le don, et F4BPO
+   envoie la clé.
 2. **Préférences → Services externes → OPSLOG ON AIR.**
 3. Cocher **Publier mon statut on air** et coller la clé.
 4. Laisser **Adresse du service** vide (c’est `https://onair.f4bpo.com`).
@@ -53,7 +55,7 @@ Décocher la case arrête tout envoi ; le badge passe OFFLINE.
 | Message | Signification |
 |---|---|
 | `HTTP 401 unknown key` | clé mal saisie |
-| `HTTP 402 subscription ended` | abonnement expiré |
+| `HTTP 402 subscription ended` | clé expirée — en demander une nouvelle à F4BPO |
 | `HTTP 403 this key is for …` | l’indicatif station du profil n’est pas celui de la clé |
 | `no station callsign` | remplir **Préférences → Station** |
 

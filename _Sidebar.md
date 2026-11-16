@@ -49,6 +49,7 @@
 - [[Settings and Data]]
 - [[Security]]
 - [[Performance]]
+- [[FAQ]]
 - [[Troubleshooting]]
 
 ---
@@ -102,4 +103,5 @@
 - [Réglages et données](Settings-and-Data-fr)
 - [Sécurité](Security-fr)
 - [Si OpsLog est lent](Performance-fr)
+- [FAQ](FAQ-fr)
 - [Dépannage](Troubleshooting-fr)

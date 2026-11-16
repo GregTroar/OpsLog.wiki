@@ -21,7 +21,9 @@ radio is connected). The badge flips to ON AIR a few seconds after you log.
 
 ## Set it up
 
-1. Get a **subscriber key** (subscription: 12 € / year) from F4BPO.
+1. Get your **key**: OpsLog On Air is **free, in return for a donation** to OpsLog
+   (**Help → ♥ Support OpsLog**). Mention your callsign with the donation and
+   F4BPO sends you the key.
 2. **Settings → External services → OPSLOG ON AIR.**
 3. Tick **Publish my on-air status** and paste the key.
 4. Leave **Service address** empty (it is `https://onair.f4bpo.com`).
@@ -51,7 +53,7 @@ last QSO. Untick the box and nothing more is sent; the badge goes OFFLINE.
 | Message | Meaning |
 |---|---|
 | `HTTP 401 unknown key` | the key is mistyped |
-| `HTTP 402 subscription ended` | the subscription has expired |
+| `HTTP 402 subscription ended` | the key has expired — ask F4BPO for a new one |
 | `HTTP 403 this key is for …` | the profile's station callsign is not the one the key was issued for |
 | `no station callsign` | fill in **Settings → Station** |
 
