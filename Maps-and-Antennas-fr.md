@@ -157,6 +157,19 @@ et se réaccordent immédiatement quand tu cliques un spot, avec trois modes —
   SteppIR 20 m-6 m ne fait rien. Abaisse la borne basse (à 6, par exemple) pour
   une SteppIR équipée de l'option 40 m.
 
+### Rotation intelligente
+
+Réglages → Rotator, sur le rotor qui porte l’antenne motorisée :
+**Rotation intelligente**. L’antenne inverse son diagramme en une seconde, donc
+OpsLog compare la rotation jusqu’au cap avec la rotation jusqu’au cap opposé,
+et prend la plus courte. Exemple : mât à 70°, DX à 250° — le rotor reste vers
+70° et l’antenne passe en **180°**.
+
+- La rotation est comptée comme le rotor la fait, sans traverser sa butée.
+- Le cap n’est inversé que s’il fait gagner plus de 20° de course.
+- Le bidirectionnel n’est pas touché, et rien ne change tant que la position du
+  rotor est inconnue.
+
 ### Comment le contrôleur est câblé
 
 Un **contrôleur SteppIR est en RS-232 série**, sur le port DB9 **DATA OUT**.

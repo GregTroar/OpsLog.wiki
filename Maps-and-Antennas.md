@@ -149,6 +149,19 @@ when you click a spot, with three modes — **Normal**, **180° reverse**,
   completely alone, so tuning to 30 m on a 20 m–6 m SteppIR does nothing.
   Lower the bottom edge (e.g. to 6) for a SteppIR with the 40 m option.
 
+### Intelligent rotation
+
+Settings → Rotator, on the rotor that carries the motorized antenna:
+**Intelligent rotation**. The antenna can reverse its pattern in a second, so
+OpsLog compares the turn to the bearing with the turn to its reciprocal, and
+takes the shorter one. Example: mast at 70°, DX at 250° — the rotor stays near
+70° and the antenna goes to **180°**.
+
+- The turn is counted the way the rotor travels, without crossing its end stop.
+- The bearing is only reversed when it saves more than 20° of travel.
+- Bidirectional is left alone, and nothing changes while the rotor's position
+  is unknown.
+
 ### How the controller is wired
 
 A **SteppIR controller is RS-232 serial**, on the **DATA OUT** DB9 port.

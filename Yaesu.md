@@ -77,6 +77,40 @@ With the native backend connected, a console tab (and a Main-view pane) gives:
 Sliders only respond to the mouse wheel after you click them, so scrolling the
 panel can't change the transmit power by accident.
 
+## Spectrum scope and waterfall (FT-710)
+
+The **Scope** button at the top of the console shows the radio's own scope
+and a waterfall. Click either one to tune the radio there.
+
+The scope does not come over CAT. The radio sends it on a second USB chip,
+an FTDI **FT4222**, which only shows up once the radio is told to:
+
+1. On the radio: **MENU → OPERATION SETTING → GENERAL → SCU-LAN10 = ON**.
+2. **Switch the radio off and on**, then **unplug and replug the USB cable**.
+   Windows sees the FT4222 only after both.
+3. Check in Device Manager that an **FT4222** device is listed (USB
+   `0403:601C`), next to the CAT COM ports and the USB audio.
+4. Install FTDI's **LibFT4222** library (ftdichip.com, "LibFT4222"), or copy
+   **LibFT4222-64.dll** next to `OpsLog.exe`. The plain FTDI driver does not
+   include it.
+5. In OpsLog, open the Yaesu console and click **Scope**.
+
+The span and the scope mode are the ones set on the radio. Use **Center**
+mode: the frequency scale is exact there. In Cursor mode it is approximate.
+
+If a red message appears next to the button:
+
+- *LibFT4222-64.dll not found*: step 4.
+- *no FT4222 on USB*: steps 1 to 3, and close any other program reading the
+  scope (710 Console, POTACAT, the N1MM bridge…). Only one program can read
+  it at a time.
+
+Windows only. The CAT link is not affected: the scope has its own USB channel.
+
+The FTDX10 and FTDX101 do not send their scope over USB: it comes out of the
+rear ACC socket and needs extra hardware to reach a PC, so the button cannot
+show it on those radios.
+
 ## CW with the rig's own keyer
 
 A CW engine sends your macros with the radio's internal keyer (CAT `KY`) — no

@@ -83,6 +83,43 @@ principale) donne :
 Les curseurs ne répondent à la molette qu'après un clic, pour qu'un défilement
 du panneau ne change pas la puissance d'émission par accident.
 
+## Scope et cascade (FT-710)
+
+Le bouton **Scope** en haut de la console affiche le scope de la radio et une
+cascade. Un clic sur l'un ou l'autre accorde la radio à cet endroit.
+
+Le scope ne passe pas par le CAT. La radio l'envoie sur une seconde puce USB,
+une FTDI **FT4222**, qui n'apparaît que si on le demande à la radio :
+
+1. Sur la radio : **MENU → OPERATION SETTING → GENERAL → SCU-LAN10 = ON**.
+2. **Éteindre et rallumer la radio**, puis **débrancher et rebrancher le câble
+   USB**. Windows ne voit le FT4222 qu'après les deux.
+3. Vérifier dans le Gestionnaire de périphériques qu'un périphérique
+   **FT4222** est listé (USB `0403:601C`), à côté des ports COM du CAT et de
+   l'audio USB.
+4. Installer la bibliothèque **LibFT4222** de FTDI (ftdichip.com,
+   « LibFT4222 »), ou copier **LibFT4222-64.dll** à côté d'`OpsLog.exe`. Le
+   simple pilote FTDI ne la contient pas.
+5. Dans OpsLog, ouvrir la console Yaesu et cliquer sur **Scope**.
+
+L'étendue et le mode du scope sont ceux réglés sur la radio. Utiliser le mode
+**Center** : l'échelle de fréquence y est exacte. En mode Cursor elle est
+approximative.
+
+Si un message rouge apparaît à côté du bouton :
+
+- *LibFT4222-64.dll not found* : étape 4.
+- *no FT4222 on USB* : étapes 1 à 3, et fermer tout autre programme qui lit
+  le scope (710 Console, POTACAT, le pont N1MM…). Un seul programme peut le
+  lire à la fois.
+
+Windows seulement. Le lien CAT n'est pas touché : le scope a son propre canal
+USB.
+
+Les FTDX10 et FTDX101 n'envoient pas leur scope par l'USB : il sort par la
+prise ACC à l'arrière et demande un matériel en plus pour arriver au PC, le
+bouton ne peut donc pas l'afficher sur ces radios.
+
 ## La CW avec le keyer de la radio
 
 Un moteur CW envoie tes macros avec le keyer interne de la radio (commande CAT
