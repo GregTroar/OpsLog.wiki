@@ -34,7 +34,7 @@ radio is connected). The badge flips to ON AIR a few seconds after you log.
 The line looks like:
 
 ```html
-<a href="https://onair.f4bpo.com/F4BPO"><img src="https://onair.f4bpo.com/F4BPO.svg" alt="OpsLog on air"></a>
+<div align="center" style="text-align:center"><a href="https://onair.f4bpo.com/F4BPO"><img src="https://onair.f4bpo.com/F4BPO.svg" alt="OpsLog on air"></a></div>
 ```
 
 The callsign is the **station callsign** of the active profile

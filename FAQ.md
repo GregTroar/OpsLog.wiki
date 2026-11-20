@@ -28,3 +28,19 @@ Still nothing? Each upload attempt is written in OpsLog's log with the
 service's answer — **Help → Send log to F4BPO**.
 
 See also [[QSL Management]].
+
+## Exporting only part of the log (ADIF)
+
+**File → Export ADIF** exports the whole logbook. To export only part of it (a
+period, a band, a callsign, a contest…), go through the **Recent QSOs** list:
+
+1. Open the **QSO filter** above the list and set your conditions (field,
+   operator, value; several conditions with AND / OR).
+2. Right-click in the list → **Export**:
+   - **Export filtered view to ADIF (no limit)**: every QSO matching the
+     filter, including those the list does not show;
+   - or **Ctrl+A** to select all, then right-click → **Export selected to
+     ADIF**.
+
+The "with OpsLog fields" variants add the award references; Cabrillo and Excel
+are in the same menu.

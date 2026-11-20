@@ -36,7 +36,7 @@ QSO.
 La ligne ressemble à :
 
 ```html
-<a href="https://onair.f4bpo.com/F4BPO"><img src="https://onair.f4bpo.com/F4BPO.svg" alt="OpsLog on air"></a>
+<div align="center" style="text-align:center"><a href="https://onair.f4bpo.com/F4BPO"><img src="https://onair.f4bpo.com/F4BPO.svg" alt="OpsLog on air"></a></div>
 ```
 
 L’indicatif est l’**indicatif station** du profil actif

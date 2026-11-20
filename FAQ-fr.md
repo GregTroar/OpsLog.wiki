@@ -28,3 +28,20 @@ Toujours rien ? Chaque tentative d’envoi est écrite dans le journal d’OpsLo
 avec la réponse du service — **Aide → Envoyer le journal à F4BPO**.
 
 Voir aussi [Gestion des QSL](QSL-Management-fr).
+
+## Exporter une partie du log seulement (ADIF)
+
+**Fichier → Exporter ADIF** exporte tout le journal. Pour n'en sortir qu'une
+partie (une période, une bande, un indicatif, un contest…), passer par la liste
+des **QSO récents** :
+
+1. Ouvrir le **Filtre QSO** au-dessus de la liste et poser ses conditions
+   (champ, opérateur, valeur ; plusieurs conditions en ET / OU).
+2. Clic droit dans la liste → **Exporter** :
+   - **Exporter la vue filtrée en ADIF (sans limite)** : tous les QSO du
+     filtre, même ceux que la liste n'affiche pas ;
+   - ou **Ctrl+A** pour tout sélectionner, puis clic droit →
+     **Exporter la sélection en ADIF**.
+
+Les variantes « avec les champs OpsLog » ajoutent les références de diplômes ;
+Cabrillo et Excel sont dans le même menu.
