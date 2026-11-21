@@ -145,10 +145,10 @@ audio, la méthode de PTT et les gains dans Réglages → Audio.
 
 - Méthode de **PTT** : CAT (quel que soit le backend actif — tous prennent en
   charge le PTT), RTS, DTR, ou aucune (VOX).
-- **PTT pour le data** (Kenwood seulement) envoie `TX1` (ACC2/USB) au lieu de
-  `TX` (le micro de façade) — la seconde commande d'émission de la famille
-  TS-590. Sans elle, la radio émet en écoutant un micro devant lequel personne
-  ne parle. Aucun autre backend ne fait cette distinction.
+- **L'audio du keyer arrive sur l'entrée DATA / USB** fait émettre avec la
+  commande *data* de la radio au lieu de la commande ordinaire (Kenwood et
+  Yaesu seulement — voir
+  [Quel PTT pour les modes numériques](#quel-ptt-pour-les-modes-numériques)).
 - L'**Auto CQ** répète un message étiqueté CQ sur un minuteur jusqu'à ce que tu
   l'arrêtes.
 - Le DVK refuse d'émettre sur les modes non phonie — pas de parole en FT8.
@@ -156,6 +156,36 @@ audio, la méthode de PTT et les gains dans Réglages → Audio.
   bon niveau même depuis un micro enregistré faiblement. Si la radio n'émet
   presque rien, vérifie son réglage d'entrée arrière (sur un FTDX10 : SSB MOD
   SOURCE = REAR).
+
+## Quel PTT pour les modes numériques
+
+**Réglages → Modes numériques → PTT** fait passer la radio en émission pour le
+FT8/FT4, le RTTY, le PSK et le WSPR d'OpsLog. Kenwood et Yaesu ont **deux**
+commandes CAT d'émission :
+
+| Radio | Commande ordinaire | Commande data |
+|---|---|---|
+| Kenwood (TS-590, TS-890…) | `TX0` — micro de façade | `TX1` — ACC2 / USB |
+| Yaesu (CAT natif) | `TX1` — celle de WSJT-X | `MX1` — MOX |
+| Toutes les autres radios | un seul PTT, le même pour les deux | |
+
+Les quatre choix :
+
+- **Auto** — le PTT du manipulateur vocal s'il est en RTS ou DTR ; s'il est en
+  CAT (ou pas réglé), la **commande data**.
+- **CAT (entrée data)** — toujours la **commande data**.
+- **Comme le manipulateur vocal** — exactement le PTT du manipulateur vocal
+  (Réglages → Audio), y compris sa case *L'audio du keyer arrive sur l'entrée
+  DATA / USB* : cochée = commande data, décochée = commande ordinaire.
+- **Aucun (VOX)** — OpsLog ne commute pas, c'est le VOX de la radio.
+
+**Le test PTT marche mais le FT8 n'émet pas** (ou émet sans puissance) : la
+commande data ne convient pas à cette radio. Choisis **Comme le manipulateur
+vocal** avec la case DATA / USB **décochée** — la commande ordinaire, comme
+WSJT-X. Vu sur un Yaesu FTX-1.
+
+Sur un Kenwood c'est l'inverse : la commande ordinaire ouvre le micro de
+façade, garde **CAT (entrée data)** ou **Auto**.
 
 ## Enregistrement audio des QSO
 

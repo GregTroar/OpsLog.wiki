@@ -132,15 +132,43 @@ method and gains in Settings → Audio.
 
 - **PTT** method: CAT (whichever backend is active — every one supports PTT),
   RTS, DTR, or none (VOX).
-- **PTT for data** (Kenwood only) sends `TX1` (ACC2/USB) instead of `TX` (the
-  front microphone) — the TS-590 family's second transmit command. Without it
-  the radio transmits while listening to a microphone nobody is speaking into.
-  No other backend makes the distinction.
+- **Keyer audio arrives on the DATA / USB input** keys with the radio's *data*
+  transmit command instead of the ordinary one (Kenwood and Yaesu only — see
+  [Which PTT for the digital modes](#which-ptt-for-the-digital-modes)).
 - **Auto CQ** repeats a CQ-labelled message on a timer until you stop it.
 - The DVK refuses to transmit on non-phone modes — no speech on FT8.
 - A **message level** control (Settings → Audio) drives the rig at the right
   level even from a quietly recorded microphone. If the rig transmits almost
   nothing, check its rear-input setting (on an FTDX10: SSB MOD SOURCE = REAR).
+
+## Which PTT for the digital modes
+
+**Settings → Digital modes → PTT** keys the radio for OpsLog's own FT8/FT4,
+RTTY, PSK and WSPR. Kenwood and Yaesu have **two** CAT transmit commands:
+
+| Radio | Ordinary key | Data key |
+|---|---|---|
+| Kenwood (TS-590, TS-890…) | `TX0` — front microphone | `TX1` — ACC2 / USB |
+| Yaesu (native CAT) | `TX1` — the one WSJT-X uses | `MX1` — MOX |
+| Every other radio | one PTT, the same for both | |
+
+The four choices:
+
+- **Auto** — the voice keyer's PTT when it is RTS or DTR; when it is CAT (or
+  not set), the **data key**.
+- **CAT (data input)** — always the **data key**.
+- **Same as the voice keyer** — exactly the voice keyer's PTT
+  (Settings → Audio), including its *Keyer audio arrives on the DATA / USB
+  input* box: ticked = data key, unticked = ordinary key.
+- **None (VOX)** — OpsLog does not key; the radio's VOX does.
+
+**Test PTT works but FT8 does not transmit** (or transmits with no power): the
+data key is the wrong one for that radio. Choose **Same as the voice keyer**
+with the DATA / USB box **unticked** — the ordinary key, as WSJT-X does. Seen
+on a Yaesu FTX-1.
+
+On a Kenwood it is the other way round: the ordinary key opens the front
+microphone, so keep **CAT (data input)** or **Auto**.
 
 ## QSO audio recording
 
