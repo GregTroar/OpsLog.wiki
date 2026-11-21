@@ -44,3 +44,16 @@ period, a band, a callsign, a contest…), go through the **Recent QSOs** list:
 
 The "with OpsLog fields" variants add the award references; Cabrillo and Excel
 are in the same menu.
+
+## The radio transmits in FT8 but puts out no power (Yaesu FTX-1…)
+
+OpsLog keys it with the wrong command for that radio. On a Yaesu, the default
+digital-mode PTT sends `MX1` (MOX), and an FTX-1 then transmits no modulation;
+WSJT-X uses `TX1`. Set both PTTs:
+
+1. **Settings → Audio → Voice keyer messages → PTT method**: **CAT**, box
+   **Keyer audio arrives on the DATA / USB input** unticked.
+2. **Settings → Digital modes → PTT**: **Same as the voice keyer**.
+
+See [[Yaesu]] (*FT8 / digital modes transmit with no audio*) and
+[[Audio and Keyers]] (*Which PTT for the digital modes*).

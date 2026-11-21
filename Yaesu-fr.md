@@ -47,6 +47,23 @@ L'ADIF n'enregistre que *RTTY*, et la radio a les deux bandes latérales. OpsLog
 règle **RTTY-L** par défaut, la convention ancienne ; une option permet
 **RTTY-U** si ton interface FSK ou ton décodeur veut la supérieure.
 
+## FT8 / modes numériques : émission sans audio (FTX-1)
+
+La radio passe en émission mais ne sort rien. La commande « data » d'OpsLog sur
+un Yaesu est `MX1` (MOX), et le FTX-1 émet alors sans modulation. Il faut
+`TX1`, la commande de WSJT-X — règle **les deux** PTT :
+
+1. **Réglages → Audio → Messages du manipulateur vocal → Méthode PTT** :
+   **CAT (la liaison radio)**, case **L'audio du keyer arrive sur l'entrée
+   DATA / USB** **décochée**.
+2. **Réglages → Modes numériques → PTT** : **Comme le manipulateur vocal**.
+   Ni *Auto* ni *CAT (entrée data)* : les deux envoient `MX1`.
+
+Le test PTT (étape 1) utilise alors la même commande que le FT8. Si la radio
+émet toujours sans modulation, vérifie que sa source de modulation en mode DATA
+est sur **USB**. Détail :
+[Quel PTT pour les modes numériques](Audio-and-Keyers-fr#quel-ptt-pour-les-modes-numériques).
+
 ## La console Yaesu
 
 Avec le backend natif connecté, un onglet de console (et un volet de la vue

@@ -44,6 +44,21 @@ ADIF records only *RTTY*, and the rig has both sidebands. OpsLog sets **RTTY-L**
 by default, the older convention; there is a switch for **RTTY-U** if your FSK
 controller or decoder wants the upper one.
 
+## FT8 / digital modes transmit with no audio (FTX-1)
+
+The radio goes into transmit but puts out nothing. OpsLog's default data key on
+a Yaesu is `MX1` (MOX), and an FTX-1 transmits no modulation with it. Use
+`TX1`, the command WSJT-X uses — set **both** PTTs:
+
+1. **Settings → Audio → Voice keyer messages → PTT method**: **CAT (the radio
+   link)**, with **Keyer audio arrives on the DATA / USB input** **unticked**.
+2. **Settings → Digital modes → PTT**: **Same as the voice keyer**.
+   Not *Auto* nor *CAT (data input)*: both send `MX1`.
+
+Test PTT (step 1) now uses the same command as FT8. If it still transmits
+silently, check the radio's modulation source for DATA mode is **USB**.
+Details: [Which PTT for the digital modes](Audio-and-Keyers#which-ptt-for-the-digital-modes).
+
 ## The Yaesu console
 
 With the native backend connected, a console tab (and a Main-view pane) gives:

@@ -45,3 +45,16 @@ des **QSO récents** :
 
 Les variantes « avec les champs OpsLog » ajoutent les références de diplômes ;
 Cabrillo et Excel sont dans le même menu.
+
+## La radio passe en émission en FT8 mais ne sort aucune puissance (Yaesu FTX-1…)
+
+OpsLog la commute avec la mauvaise commande pour ce poste. Sur un Yaesu, le PTT
+des modes numériques envoie par défaut `MX1` (MOX), et le FTX-1 émet alors sans
+modulation ; WSJT-X utilise `TX1`. Règle les deux PTT :
+
+1. **Réglages → Audio → Messages du manipulateur vocal → Méthode PTT** :
+   **CAT**, case **L'audio du keyer arrive sur l'entrée DATA / USB** décochée.
+2. **Réglages → Modes numériques → PTT** : **Comme le manipulateur vocal**.
+
+Voir [Yaesu](Yaesu-fr) (*FT8 / modes numériques : émission sans audio*) et
+[Audio et manipulateurs](Audio-and-Keyers-fr) (*Quel PTT pour les modes numériques*).
