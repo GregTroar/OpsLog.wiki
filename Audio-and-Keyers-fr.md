@@ -166,7 +166,7 @@ commandes CAT d'émission :
 | Radio | Commande ordinaire | Commande data |
 |---|---|---|
 | Kenwood (TS-590, TS-890…) | `TX0` — micro de façade | `TX1` — ACC2 / USB |
-| Yaesu (CAT natif) | `TX1` — celle de WSJT-X | `MX1` — MOX |
+| Yaesu (CAT natif) | `TX1` — celle de WSJT-X | `TX1` aussi depuis la 0.51.55 (c'était `MX1`, le MOX, qui commute le FTX-1 sur son micro) |
 | Toutes les autres radios | un seul PTT, le même pour les deux | |
 
 Les quatre choix :

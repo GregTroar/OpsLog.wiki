@@ -149,7 +149,7 @@ RTTY, PSK and WSPR. Kenwood and Yaesu have **two** CAT transmit commands:
 | Radio | Ordinary key | Data key |
 |---|---|---|
 | Kenwood (TS-590, TS-890…) | `TX0` — front microphone | `TX1` — ACC2 / USB |
-| Yaesu (native CAT) | `TX1` — the one WSJT-X uses | `MX1` — MOX |
+| Yaesu (native CAT) | `TX1` — the one WSJT-X uses | `TX1` too since 0.51.55 (it was `MX1`, MOX, which keys an FTX-1 on its microphone) |
 | Every other radio | one PTT, the same for both | |
 
 The four choices:

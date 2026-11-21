@@ -48,9 +48,10 @@ Cabrillo et Excel sont dans le même menu.
 
 ## La radio passe en émission en FT8 mais ne sort aucune puissance (Yaesu FTX-1…)
 
-OpsLog la commute avec la mauvaise commande pour ce poste. Sur un Yaesu, le PTT
-des modes numériques envoie par défaut `MX1` (MOX), et le FTX-1 émet alors sans
-modulation ; WSJT-X utilise `TX1`. Règle les deux PTT :
+Passe en 0.51.55 ou plus récente : OpsLog commute désormais un Yaesu avec `TX1`
+pour les modes numériques, comme WSJT-X. Les versions précédentes envoyaient
+`MX1` (MOX), qui sur un FTX-1 ouvre le micro. Sur une version plus ancienne,
+règle les deux PTT :
 
 1. **Réglages → Audio → Messages du manipulateur vocal → Méthode PTT** :
    **CAT**, case **L'audio du keyer arrive sur l'entrée DATA / USB** décochée.
@@ -58,3 +59,8 @@ modulation ; WSJT-X utilise `TX1`. Règle les deux PTT :
 
 Voir [Yaesu](Yaesu-fr) (*FT8 / modes numériques : émission sans audio*) et
 [Audio et manipulateurs](Audio-and-Keyers-fr) (*Quel PTT pour les modes numériques*).
+
+## OpsLog peut-il utiliser plusieurs écrans ?
+
+Non. OpsLog est une seule fenêtre : ses panneaux ne se détachent pas pour aller
+sur un autre écran.

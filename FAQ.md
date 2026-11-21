@@ -47,9 +47,9 @@ are in the same menu.
 
 ## The radio transmits in FT8 but puts out no power (Yaesu FTX-1…)
 
-OpsLog keys it with the wrong command for that radio. On a Yaesu, the default
-digital-mode PTT sends `MX1` (MOX), and an FTX-1 then transmits no modulation;
-WSJT-X uses `TX1`. Set both PTTs:
+Update to 0.51.55 or later: OpsLog now keys a Yaesu with `TX1` for the digital
+modes, as WSJT-X does. Older versions sent `MX1` (MOX), which on an FTX-1 opens
+the microphone. On an older version, set both PTTs:
 
 1. **Settings → Audio → Voice keyer messages → PTT method**: **CAT**, box
    **Keyer audio arrives on the DATA / USB input** unticked.
@@ -57,3 +57,8 @@ WSJT-X uses `TX1`. Set both PTTs:
 
 See [[Yaesu]] (*FT8 / digital modes transmit with no audio*) and
 [[Audio and Keyers]] (*Which PTT for the digital modes*).
+
+## Can OpsLog use several screens?
+
+No. OpsLog is a single window: its panels cannot be detached and moved to
+another monitor.

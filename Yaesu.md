@@ -46,9 +46,12 @@ controller or decoder wants the upper one.
 
 ## FT8 / digital modes transmit with no audio (FTX-1)
 
-The radio goes into transmit but puts out nothing. OpsLog's default data key on
-a Yaesu is `MX1` (MOX), and an FTX-1 transmits no modulation with it. Use
-`TX1`, the command WSJT-X uses — set **both** PTTs:
+The radio goes into transmit but puts out nothing. **Since 0.51.55 OpsLog keys
+a Yaesu with `TX1` for the digital modes**, the command WSJT-X uses: update
+first. Before, the data key was `MX1` (MOX), which on an FTX-1 opens the
+microphone instead of taking the computer's audio.
+
+On an older version, set **both** PTTs to `TX1`:
 
 1. **Settings → Audio → Voice keyer messages → PTT method**: **CAT (the radio
    link)**, with **Keyer audio arrives on the DATA / USB input** **unticked**.
