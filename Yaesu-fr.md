@@ -52,7 +52,9 @@ règle **RTTY-L** par défaut, la convention ancienne ; une option permet
 La radio passe en émission mais ne sort rien. **Depuis la 0.51.55, OpsLog
 commute un Yaesu avec `TX1` pour les modes numériques**, la commande de WSJT-X :
 mets d'abord à jour. Avant, la commande « data » était `MX1` (MOX), qui sur un
-FTX-1 ouvre le micro au lieu de prendre l'audio de l'ordinateur.
+FTX-1 ouvre le micro au lieu de prendre l'audio de l'ordinateur. Une radio qui
+ne prend l'audio de l'ordinateur qu'en MOX : coche **Réglages → CAT → Modes
+numériques en MOX (MX1)**.
 
 Sur une version plus ancienne, règle **les deux** PTT sur `TX1` :
 

@@ -49,7 +49,9 @@ controller or decoder wants the upper one.
 The radio goes into transmit but puts out nothing. **Since 0.51.55 OpsLog keys
 a Yaesu with `TX1` for the digital modes**, the command WSJT-X uses: update
 first. Before, the data key was `MX1` (MOX), which on an FTX-1 opens the
-microphone instead of taking the computer's audio.
+microphone instead of taking the computer's audio. A radio that only takes the
+computer's audio when keyed with MOX: tick **Settings → CAT → Digital modes key
+with MOX (MX1)**.
 
 On an older version, set **both** PTTs to `TX1`:
 
