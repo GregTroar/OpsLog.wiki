@@ -62,3 +62,27 @@ See [[Yaesu]] (*FT8 / digital modes transmit with no audio*) and
 
 No. OpsLog is a single window: its panels cannot be detached and moved to
 another monitor.
+
+## QO-100: which band is a contact logged on?
+
+**13 cm, the uplink** — not 3 cm, where you hear it. That is the ADIF
+convention: `FREQ` is where you transmit, `FREQ_RX` where you listen, and the
+band follows `FREQ`. It is what LoTW and the QO-100 logs expect, and it is why
+a QO-100 entity you have already worked must not come up as a new band.
+
+Two ways to set the station up. Pick one.
+
+**The satellite panel.** QO-100 is in OpsLog's bird list with both transponders
+— narrowband linear and the wideband DATV one. The contact is filed with
+`SAT_NAME`, the uplink as its frequency and the downlink as its receive
+frequency, with no offsets to type in anywhere.
+
+**The two transverter offsets.** **Settings → CAT → Transverter offset**, then
+*TX offset* and *RX offset*. A single offset is for a transverter that sends
+and receives on the same band; QO-100 is the case where the two differ, so the
+RX offset is a field of its own. Leaving it at **0** means *the same as the TX
+offset*, which on QO-100 files the contact as 13 cm both ways.
+
+With either route the rig reads 2400.xxx MHz on transmit and 10489.xxx MHz on
+receive, and the worked-before checks — the Digital decodes window, Wait &
+Pounce, the band map — all judge the contact on 13 cm.

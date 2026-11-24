@@ -84,11 +84,12 @@ reopens on the screen it was closed on.
 - **Web publish** — writes your log as a file for a website: a standalone HTML
   page or a CSV, kept locally and optionally uploaded by FTP. It is refreshed
   when you log a QSO and, if you set an interval, on a timer.
-- **Folder sync** — point every OpsLog at the **same** folder, one your PCs
+- **Sync Across PCs** — point every OpsLog at the **same** folder, one your PCs
   already synchronise (Seafile, OneDrive, Dropbox, a NAS share). Each machine
   writes what it logs there and reads the others'. The databases themselves are
   never shared, so this is not a substitute for the MySQL logbook
-  ([[Profiles and Databases]]).
+  ([[Profiles and Databases]]). Setting it up, in order, and the one folder you
+  must never synchronise: [[Sync Across PCs]].
 - **QSL sent via** — older OpsLog versions, and many ADIF imports, stored the
   *sending method* (bureau, direct, electronic) in the field where the QSL
   **manager** belongs. OpsLog offers once to move those to the proper

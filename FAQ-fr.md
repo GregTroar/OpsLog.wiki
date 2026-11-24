@@ -64,3 +64,27 @@ Voir [Yaesu](Yaesu-fr) (*FT8 / modes numériques : émission sans audio*) et
 
 Non. OpsLog est une seule fenêtre : ses panneaux ne se détachent pas pour aller
 sur un autre écran.
+
+## QO-100 : sur quelle bande un contact est-il enregistré ?
+
+**13 cm, la montée** — pas 3 cm, où on l'entend. C'est la convention ADIF :
+`FREQ` est là où on émet, `FREQ_RX` là où on écoute, et la bande suit `FREQ`.
+C'est ce qu'attendent LoTW et les logs QO-100, et c'est pourquoi une entité
+QO-100 déjà contactée ne doit pas ressortir en nouvelle bande.
+
+Deux façons de configurer la station. Au choix.
+
+**Le panneau satellites.** QO-100 figure dans la liste des satellites d'OpsLog
+avec ses deux transpondeurs — le linéaire à bande étroite et le DATV à large
+bande. Le contact est enregistré avec `SAT_NAME`, la montée comme fréquence et
+la descente comme fréquence de réception, sans aucun offset à saisir.
+
+**Les deux offsets de transverter.** **Réglages → CAT → Décalage transverter**,
+puis *Offset TX* et *Offset RX*. Un offset unique convient à un transverter qui
+émet et reçoit sur la même bande ; QO-100 est le cas où les deux diffèrent, d'où
+un champ RX distinct. Le laisser à **0** signifie *comme l'offset TX*, ce qui
+sur QO-100 enregistre le contact en 13 cm des deux côtés.
+
+Dans les deux cas le poste affiche 2400,xxx MHz en émission et 10489,xxx MHz en
+réception, et les contrôles « déjà contacté » — fenêtre des décodages
+numériques, file d'attente, bandmap — jugent tous le contact sur 13 cm.

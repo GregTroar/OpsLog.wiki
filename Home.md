@@ -57,6 +57,7 @@ third-party control program in between unless you want one.
 | Events & contests | [[Contest Logging]] · [[Net Control]] · [[Multi-Operator Live Status]] · [[OpsLog On Air]] |
 | Confirmations | [[Awards]] · [[QSL Management]] · [[QSL Card Designer]] |
 | Configuration | [[Settings and Data]] · [[Security]] · [[Profiles and Databases]] · [[Platforms]] |
+| Use it on two PCs | [[Sync Across PCs]] (one operator, a shack PC and a laptop) |
 | Something wrong? | [[FAQ]] · [[Troubleshooting]] · [[Performance]] (it feels slow) |
 
 ## Design in one line

@@ -97,7 +97,7 @@ fermée.
   une page HTML autonome ou un CSV, conservé en local et envoyé par FTP si tu le
   souhaites. Il est rafraîchi à chaque QSO enregistré et, si tu règles un
   intervalle, périodiquement.
-- **Synchronisation par dossier** — fais pointer chaque OpsLog vers le **même**
+- **Synchro entre PC** ([la page](Sync-Across-PCs-fr)) — fais pointer chaque OpsLog vers le **même**
   dossier, un que tes PC synchronisent déjà (Seafile, OneDrive, Dropbox, un
   partage NAS). Chaque machine y écrit ce qu'elle enregistre et lit celui des
   autres. Les bases de données elles-mêmes ne sont jamais partagées : ce n'est
