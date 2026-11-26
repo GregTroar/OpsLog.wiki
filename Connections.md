@@ -259,9 +259,11 @@ on a 192.168.1.x network, port **12060**.
 That is why it has a row of its own. An operator copying the N1MM row and
 typing the amplifier's address gets silence, with nothing to see at either end.
 
-OpsLog drives nothing else on this amplifier: RF-POWER publishes no control
-protocol for it, so there is no status card and no OPERATE button — the band
-follows, and the rest is done on the amplifier.
+This row only makes the band follow. Since firmware 2.x the amplifier also
+runs a REST API (port 8080), and OpsLog uses it for the status card and the
+OPERATE / STANDBY button: add the amplifier under **Settings → Amplifier**,
+brand **RF-KIT**, with its own IP address. The two are independent — keep this
+row for band-following.
 
 ### N1MM Logger+: edits and deletes, not just new contacts
 

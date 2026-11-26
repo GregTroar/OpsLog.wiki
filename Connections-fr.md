@@ -267,9 +267,11 @@ sa propre IP : `192.168.1.255` sur un réseau 192.168.1.x, port **12060**.
 D'où une ligne à lui. Recopier la ligne N1MM en tapant l'adresse de l'ampli
 donne le silence, sans rien à voir d'un côté ni de l'autre.
 
-OpsLog ne commande rien d'autre sur cet ampli : RF-POWER ne publie aucun
-protocole de contrôle, donc pas de carte d'état ni de bouton OPERATE — la bande
-suit, le reste se fait sur l'ampli.
+Cette ligne ne fait que suivre la bande. Depuis le firmware 2.x, l'ampli a
+aussi une API REST (port 8080), qu'OpsLog utilise pour la carte d'état et le
+bouton OPERATE / STANDBY : ajoute l'ampli dans **Réglages → Amplificateur**,
+marque **RF-KIT**, avec sa propre adresse IP. Les deux sont indépendants —
+garde cette ligne pour le suivi de bande.
 
 ### N1MM Logger+ : les modifications et les suppressions, pas seulement les nouveaux contacts
 

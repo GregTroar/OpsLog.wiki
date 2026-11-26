@@ -58,6 +58,16 @@ the microphone. On an older version, set both PTTs:
 See [[Yaesu]] (*FT8 / digital modes transmit with no audio*) and
 [[Audio and Keyers]] (*Which PTT for the digital modes*).
 
+## No audio out in FT8 / RTTY since an update, works with VOX (Kenwood TS-890…)
+
+Since 0.51.52, OpsLog keys a Kenwood with `TX1` (DATA SEND) for the digital
+modes, whatever the voice keyer's PTT. Older versions could send `TX0` (SEND),
+the microphone key. `TX1` takes its audio from the input set in the radio's
+menu for **data communication**: set that input to **USB** (on a TS-890:
+*Audio Input Line Selection for Data Communication* → USB).
+
+See [[Audio and Keyers]] (*Which PTT for the digital modes*).
+
 ## Can OpsLog use several screens?
 
 No. OpsLog is a single window: its panels cannot be detached and moved to
