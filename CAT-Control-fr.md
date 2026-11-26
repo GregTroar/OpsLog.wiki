@@ -304,6 +304,18 @@ pour fonctionner du tout. Donc :
   qu'OpsLog ouvre le port.
 - **Icom CI-V** les a toujours baissées.
 
+### Un port PTT séparé
+
+**Réglages → CAT → Port PTT séparé** passe en émission par **RTS ou DTR d'un
+port COM dédié** au lieu de la commande CAT — le port PTT d'une interface à
+côté du câble CAT, comme le « PTT method RTS/DTR » de WSJT-X. Il est
+enregistré avec la radio : chacune de **Plusieurs radios** garde le sien.
+
+Une fois réglé, il sert à tout ce qui passe en émission par le CAT : FT8 et
+RTTY, le voice keyer en PTT CAT, le partage CAT et le raccourci PTT. Ce ne peut
+pas être le port CAT lui-même, déjà ouvert : pour lui, utilise le réglage de
+ligne PTT propre à la radio (Icom, Xiegu).
+
 ## Trace du protocole
 
 Réglages → CAT peut journaliser le **protocole brut** (chaque trame CI-V, ou

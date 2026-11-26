@@ -288,6 +288,18 @@ OpsLog connects. Others need the lines **high** to work at all. So:
   the port.
 - **Icom CI-V** has always dropped them.
 
+### A separate PTT port
+
+**Settings → CAT → Separate PTT port** keys the transmitter on **RTS or DTR
+of a COM port of its own** instead of by CAT command — an interface's PTT port
+beside the CAT cable, as WSJT-X's "PTT method RTS/DTR". It is saved with the
+radio, so each one in **More than one radio** keeps its own.
+
+Set, it is used by everything that keys through CAT: FT8 and RTTY, the voice
+keyer on CAT PTT, the shared CAT and the PTT hotkey. It cannot be the CAT port
+itself, which is already open: for that, use the radio's own PTT-line setting
+(Icom, Xiegu).
+
 ## Protocol trace
 
 Settings → CAT can log the **raw protocol** (every CI-V frame, or every Kenwood

@@ -170,6 +170,31 @@ on a Yaesu FTX-1.
 On a Kenwood it is the other way round: the ordinary key opens the front
 microphone, so keep **CAT (data input)** or **Auto**.
 
+## RTTY: AFSK or FSK
+
+The RTTY panel's **AFSK / FSK** switch chooses how an over is sent.
+
+- **AFSK** — OpsLog plays the two tones to the radio, which is in USB-D or a
+  data mode. Set the TX level with the slider.
+- **FSK** — the radio is in its **RTTY** mode and makes the signal itself:
+  its own shift, its narrow RTTY filter, no audio level or ALC to set. OpsLog
+  only keys its FSK input on a serial line.
+
+For FSK choose the **port** and the **line**:
+
+- **CAT port** — the line on the port OpsLog's CAT already holds. This is the
+  one for a radio with a single USB port, like the IC-7300.
+- **A COM port** — a port of its own: an interface's FSK output, or the
+  radio's second USB port.
+- **RTS or DTR** — the one the radio's menu keys FSK with: Icom *USB Keying
+  (RTTY)*, Yaesu *RPTT / FSK* on the Enhanced or Standard port, Kenwood *COM
+  FSK*.
+- **Invert** — tick it if the other station copies garbage.
+
+The PTT stays the one in **Settings → Digital modes → PTT**. It cannot be RTS
+or DTR on the same COM port as the FSK line: key the PTT by CAT. Receiving does
+not change — the decoder still reads the audio.
+
 ## QSO audio recording
 
 Continuous rolling capture. On **Log QSO** the contact is saved to a per-QSO
