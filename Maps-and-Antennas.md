@@ -10,7 +10,7 @@ are **draggable** (double-click one to even that row or column out), and every
 cell takes its own pane:
 
 the great-circle map, the locator (street) map, the FT decodes map, the
-propagation (MUF) map, the cluster grid, the worked-before grid, recent QSOs,
+**globe**, the propagation (MUF) map, the propagation wheel, the cluster grid, the worked-before grid, recent QSOs,
 the watch list, the FT decodes list, the **FlexRadio** controls, the **Icom**,
 **Yaesu**, **Elecraft/Kenwood**, **SunSDR (TCI)** or **remote** console, or the
 **Net control** panel.
@@ -49,15 +49,46 @@ it is.
 An OSM street map centred on the contacted grid square — handy for local /
 portable contacts. No API key.
 
+## FT decodes map
+
+The squares decoded on FT8/FT4 drawn on a map. **Grey line**, a switch beside
+the basemaps, adds the day/night terminator and the twilight band — on this map
+it says where the next stations will come from.
+
+## Globe
+
+**Globe — live spots** is a Main-view pane, and also a tab of its own
+(**Tools → Globe**) when the Earth should have the whole window. Every live
+cluster spot is a dot on a 3-D Earth, **coloured by band**: one dot per callsign
+and band, so a station heard on 20 m and on 40 m is two dots, fanned out around
+its country. It shows the same spots as the cluster list, so the band, mode and
+continent filters you set there apply here too.
+
+- **Drag** to turn the globe, the **wheel** to zoom. Hover a dot for its spots;
+  **double-click** it to put the radio on that spot.
+- **Rotate** spins the Earth slowly; it is off until you press it.
+- **Satellite imagery** wraps a photographed Earth round the globe. When it
+  cannot be loaded (*Imagery unavailable*), the drawn vector Earth is used
+  instead, which needs nothing from the network.
+- **Centre on my station** brings back your own side of the planet — the globe
+  also opens on it.
+- **How far back the spots go** steps through 15, 30 and 60 minutes and **∞**
+  (everything the cluster list holds). Older dots fade before they go.
+
+The night side follows the Sun, with a soft twilight, and paths are drawn from
+your QTH.
+
 ## Rotators
 
 An azimuthal-equidistant **click-to-turn** compass; the current heading and
 target are shown. The needle follows a turning antenna smoothly — OpsLog polls
 faster while the position is changing and backs off once it is parked.
 
-**Two rotors** can be configured (two towers, or a Rotator Genius driving two).
-A Rotor 1 / 2 selector appears on the compass; OpsLog turns and displays the
-one you pick.
+**Two rotors** of any type can be configured — two towers, an ARCO and a
+Rotator Genius side by side, or a Rotator Genius driving two. A Rotor 1 / 2
+selector appears on the compass; OpsLog turns and displays the one you pick.
+Set each one to *Motorized* only if it carries the Ultrabeam/SteppIR, so the
+boom and pattern paths appear for that one alone.
 
 **From the keyboard.** `Ctrl+F10` turns the antenna short path to the station in
 the entry field, `Alt+F10` long path — DXLog's keys. Both work while you are
@@ -73,6 +104,55 @@ controller is given an azimuth and an elevation together and there is no "leave
 the azimuth alone" in that pair, so OpsLog re-states where the antenna is
 pointing rather than sending it to north. During a satellite pass the tracker
 drives the axis itself — see [Satellites](Satellites).
+
+### AUTO: the antenna follows the station
+
+The **AUTO** badge on the compass turns the antenna when you **leave the call
+field**: the bearing to that station is known by then, and leaving the field is
+the moment you have settled on it. Click the badge to switch it on or off;
+**right-click** it for the settings:
+
+- **How many degrees** the antenna must be off before it turns — 15 by default,
+  about the beamwidth of a monoband yagi. Under that it is already pointing
+  there, and a rotor setting off for three degrees only wears its mechanics.
+- **Only on bands that have a rotor** — no turn on a band whose antenna does not
+  rotate. A band counts when it is ticked in the **Rotor** column of
+  **Settings → Bands** (nothing ticked there means every band) or when it is one
+  of the active rotor's bands (below).
+
+Each rotor keeps its own AUTO switch: a four square may follow every station
+while the yagi on the other mast does not. If you leave the field before the
+lookup has found a bearing, the turn happens as soon as it arrives. When AUTO
+does not turn, the diagnostic log says why.
+
+### Bands and offsets per mast
+
+In **Settings → Rotators**, each rotor has a row of **Bands**: tick the bands
+its antennas cover. A band belongs to one rotor at a time — one taken by
+another rotor shows its name, and a click moves it here. On a **band change**,
+the compass switches to the rotor that carries the new band; two masts on the
+same band are still yours to pick on the compass.
+
+Two corrections, in degrees:
+
+- **Offset °**, per rotor — the difference between what the controller says and
+  where the antenna really points (a sensor bolted on a few degrees out, or
+  PstRotator showing a corrected heading the protocol does not carry). It is
+  added to every reading and taken off every order.
+- **An offset per band**, in the box under each ticked band, added to the rotor
+  offset — for a 40 m dipole fixed at 90° to the tribander on the same mast,
+  pointing the dipole means turning the mast to where the dipole faces.
+
+### Rotor presets and the compact widget
+
+The rotor widget's **quick-turn buttons** are shown next to the dial
+(Settings → Rotators). Their azimuths start out computed from your own square,
+so they point at those regions **from here** — change either field, or clear a
+name to drop the button; **Recompute from my square** starts them again.
+
+**Compact mode** shows only the dial and the short/long-path azimuths; the
+quick-turn buttons, the azimuth box and Stop are hidden, and you turn the
+antenna from the bearing pill in the entry strip instead.
 
 ### Types (Settings → Rotator)
 

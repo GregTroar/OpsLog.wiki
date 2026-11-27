@@ -235,7 +235,9 @@ It is **one** console for every radio, not the station's own panel sent down
 the wire. The station reduces whatever it has — Icom, FlexRadio, Yaesu,
 Elecraft/Kenwood or SunSDR — to the same set of controls, and converts each one
 back to its own radio when you move it. So it looks the same and works the same
-whichever radio is at the far end.
+whichever radio is at the far end. On a FlexRadio, Yaesu or Icom station you
+get the radio's own panel as well — see [The station's own console,
+too](#the-stations-own-console-too).
 
 You can also dock it in the Main view like the other consoles:
 **Preferences ▸ General ▸ Main view**.
@@ -288,6 +290,31 @@ through a queue behind your hand and land where you were a second ago. The
 control shows where you put it straight away; if the radio refuses the value it
 drops back within a second or so.
 
+### The station's own console, too
+
+When the station's radio is a **FlexRadio**, a **Yaesu** or an **Icom** (USB or
+network), the position also gets **that radio's own console tab** — the same
+Flex, Yaesu or Icom panel you have at home, with its controls going down the
+link to the radio. The station says which radio it drives and the matching
+console appears; nothing to set at the position.
+
+The station decides what it will run: it keeps a list of that console's controls
+for the radio it actually has, and refuses any name that is not on it.
+
+Two kinds of control are treated differently, on purpose:
+
+- **Refused**: the ones that **key the transmitter and leave it keyed** — the
+  Flex **MOX** and **TUNE** buttons, and the Icom console's PTT. Transmitting
+  goes through PTT, which the station watches with the dead-man switch (see
+  [Safety](#safety-what-happens-when-things-go-wrong)); a console button that
+  holds the radio in transmit would bypass it. Use the PTT key.
+- **Allowed**: an **ATU tune** — Flex ATU, Icom TUNE, Yaesu ATU. A tuning cycle
+  lasts a few seconds and ends by itself whether it found a match or not, and
+  transmitting into a 3:1 mismatch is the worse of the two risks.
+
+An **Elecraft / Kenwood** or **SunSDR** station has no console tab at the
+position: use the Remote Console above.
+
 ---
 
 ## The station's rotators and amplifiers
@@ -304,7 +331,8 @@ configured at the station.
 
 ### The station grants each family, and nothing is assumed
 
-**Settings → CAT**, under the shared secret: two boxes, **both off until the
+**Settings → CAT**, under the shared secret: **A position may also drive** —
+**the rotators**, **the amplifiers**. Two boxes, **both off until the
 station's owner ticks them.** Turning somebody else's antenna, or putting their
 amplifier on the air, is granted and not assumed — a position that asks without
 permission gets a refusal that names what was refused, rather than a silence.
@@ -378,7 +406,9 @@ Beyond that:
   the same dial.
 - **A remote position cannot touch the station's logbook or settings.** The list
   of things it may ask for is explicit and short — frequency, mode, PTT, split,
-  a spot, a CW message, a voice message — and anything else is refused.
+  a spot, a CW message, a voice message, the console controls the station lists
+  for its own radio, and the rotators and amplifiers only if the station ticked
+  them — and anything else is refused.
 - **Every refused connection is logged with its address.** A port that controls a
   radio will be probed; you are entitled to see it happening.
 
@@ -432,17 +462,44 @@ Leave it empty on a local network, where the radio's own default is right.
 
 ## Sound quality, and why
 
-The audio is **8 kHz, mono**, compressed about four to one — roughly 32 kbit/s
-each way. That works on a phone hotspot.
+The audio is **8 kHz, mono**, in 20 ms frames, whatever the codec. 8 kHz is not
+a compromise: single-sideband speech lives inside 4 kHz, so this captures
+everything the radio can pass and nothing it cannot.
 
-8 kHz is not a compromise: single-sideband speech lives inside 4 kHz, so this
-captures everything the radio can pass and nothing it cannot. Measured over the
-link, speech comes through at 21–26 dB signal to noise across the range where it
-has its energy, falling off towards 3 kHz.
+### The codec: "Audio sent as"
 
-Latency is roughly **200–300 ms** one way: a little capture, a little buffer, a
-little network. Comfortable on phone, and the reason CW sends text rather than
-tone.
+**Settings ▸ CAT**, on the remote station panel. The figures include the packet
+headers — they are what your connection has to carry.
+
+| Choice | What it is |
+|---|---|
+| **Opus (~55 kbit/s, best voice)** | clearly better voice than *Compressed* for the same bandwidth, and a lost frame is rebuilt by the codec instead of leaving a hole — which on transmit is a click on the air. Both ends must run a version that has it |
+| **Compressed (~55 kbit/s)** | the default |
+| **Clear voice (~90 kbit/s)** | keeps its accuracy at the top of the voice band, where *Compressed* loses it — the metallic edge on consonants |
+| **Uncompressed (~150 kbit/s)** | no codec at all |
+
+**Each end sets what it sends**: the station's choice is the receive audio you
+hear, the position's is your microphone. A change takes effect on the next
+transmission.
+
+### The audio buffer
+
+**Audio buffer**, beside the codec: **40, 80, 120 or 160 ms** (80 by default).
+It is how much audio each end keeps ahead in its sound card. More means fewer
+clicks and more delay; the right value depends on the machine and the path.
+It takes effect **at once**, so you can find it by ear while listening.
+
+### Recording what you hear
+
+**Record 10 s of the audio** writes the last thing before the sound card — at a
+position the receive audio going to your speakers, at the station the
+microphone going into the radio — and shows the file's path. A clean file says
+the fault is outside OpsLog; send it with a report either way.
+
+### Latency
+
+Roughly **200–300 ms** one way: a little capture, the buffer above, a little
+network. Comfortable on phone, and the reason CW sends text rather than tone.
 
 > **Do not monitor yourself through the radio.** Your own voice would come back
 > a third of a second late and be unusable. Listen to your own sidetone locally.
@@ -460,7 +517,8 @@ tone.
 | **LINKED**, you transmit, the station shows TX, **nobody hears you** | the station's *To radio* device is not set, or your *Recording device* is not |
 | Sound arrives **chopped** | look at *lost* on the link panel. If it is climbing, the connection is the problem, not OpsLog |
 | Sound drifts **later and later** | look at *audio buffer*. If it climbs to the cap, the two sound cards disagree about what a second is — the buffer will trim itself, with a click |
-| The **rig console tabs** do nothing | expected, see below |
+| A console button answers *not available on a remote station: it keys the transmitter* | expected for MOX, TUNE and the console PTT — use the PTT key. See [The station's own console, too](#the-stations-own-console-too) |
+| No console tab for the station's radio | the station is an Elecraft / Kenwood or a SunSDR — use the Remote Console |
 | *An operating position is already connected* | somebody else is on the link, or a previous session has not timed out yet. Wait a few seconds |
 
 The station's log records every connection, every refusal and the address it
@@ -470,15 +528,14 @@ came from. That file is the first place to look.
 
 ## What is not there yet
 
-**The station's own rig console tabs** — the full Icom, FlexRadio, Yaesu and
-Elecraft panels, with their scopes, notches, filter widths and every DSP
-setting the radio has — do **not** appear at the operating position. Use the
-Remote Console above instead: it carries the controls you reach for while
-operating, on any of the five radios. The rest stays at the station, where the
-radio is.
+**The Elecraft / Kenwood and SunSDR console tabs** do not appear at the
+operating position — the FlexRadio, Yaesu and Icom ones do (see [The station's
+own console, too](#the-stations-own-console-too)). On those two, use the Remote
+Console, which carries the controls you reach for while operating.
 
-Not carried at all: the **panadapter and waterfall**. Spots you click still
-appear on the station's, but the picture does not come back.
+Not carried at all: the **panadapter, waterfall and spectrum scope** pictures,
+including the scope inside a console tab. Spots you click still appear on the
+station's panadapter, but the picture does not come back.
 
 Everything else works: the entry strip, the frequency and mode, PTT, split, the
 DX cluster, double-clicking a spot, the band map, the awards, the logbook, the

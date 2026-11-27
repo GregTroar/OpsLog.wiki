@@ -17,6 +17,12 @@ Main-tab pane.
   everywhere, like *Y*.
 - A **Distance (km)** column (also in Worked-before) is computed from the QSO's
   own locator pair.
+- An **Owner callsign** column shows ADIF `OWNER_CALLSIGN` (hidden until you
+  pick it in **Columns**).
+- **Settings → General → Frequency display** shows logged frequencies to the
+  hertz, **Hz (14.025.350)**, or to the kHz, **kHz (14.025)**, here and in
+  Worked-before. Only the display changes: the log keeps the frequency to the
+  hertz either way.
 - There are **no per-column header filters** — they only ever searched the rows
   on screen, which made a QSO further back in the log look missing. Use the
   advanced filter, which queries the whole logbook.
@@ -167,3 +173,6 @@ A plain word matches the **start** of a callsign: `4S` finds 4S7AB.
 | `F?BPO` | F4BPO — `?` is exactly one character |
 
 `*` stands for any run of characters, `?` for exactly one.
+
+The **calendar** beside the search box shows the QSOs of one day (UTC), alone or
+together with a callsign. **Clear** resets both.

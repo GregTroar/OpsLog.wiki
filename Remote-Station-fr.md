@@ -246,7 +246,9 @@ C'est **une seule** console pour toutes les radios, et non le panneau propre de
 la station envoyé par le fil. La station réduit ce qu'elle a — Icom, FlexRadio,
 Yaesu, Elecraft/Kenwood ou SunSDR — au même jeu de contrôles, et reconvertit
 chacun vers sa propre radio quand tu le déplaces. Cela a donc la même allure et
-fonctionne pareil, quelle que soit la radio au bout.
+fonctionne pareil, quelle que soit la radio au bout. Sur une station FlexRadio,
+Yaesu ou Icom, tu as en plus le panneau propre de la radio — voir [La console
+propre de la station, aussi](#la-console-propre-de-la-station-aussi).
 
 Tu peux aussi l'ancrer dans la vue principale comme les autres consoles :
 **Préférences ▸ Général ▸ Vue principale**.
@@ -302,6 +304,32 @@ pas là où tu étais une seconde plus tôt. Le contrôle montre tout de suite o
 l'as mis ; si la radio refuse la valeur, il revient en arrière en une seconde
 environ.
 
+### La console propre de la station, aussi
+
+Quand la radio de la station est une **FlexRadio**, une **Yaesu** ou une
+**Icom** (USB ou réseau), le poste reçoit aussi **l'onglet console de cette
+radio** — le même panneau Flex, Yaesu ou Icom que chez toi, dont les commandes
+partent par la liaison vers la radio. La station dit quelle radio elle pilote
+et la console correspondante apparaît ; rien à régler au poste.
+
+C'est la station qui décide ce qu'elle exécute : elle tient la liste des
+commandes de cette console pour la radio qu'elle a réellement, et refuse tout
+nom qui n'y figure pas.
+
+Deux sortes de commandes sont traitées différemment, exprès :
+
+- **Refusées** : celles qui **mettent l'émetteur en émission et l'y laissent** —
+  les boutons **MOX** et **TUNE** de la Flex, et le PTT de la console Icom.
+  L'émission passe par le PTT, que la station surveille avec l'homme mort (voir
+  [Sécurité](#sécurité--ce-qui-se-passe-quand-ça-va-mal)) ; un bouton de console
+  qui tient la radio en émission le contournerait. Utilise la touche PTT.
+- **Autorisé** : un **accord d'ATU** — ATU Flex, TUNE Icom, ATU Yaesu. Un cycle
+  d'accord dure quelques secondes et s'arrête tout seul, qu'il ait trouvé un
+  accord ou non, et émettre avec 3 de ROS est le pire des deux risques.
+
+Une station **Elecraft / Kenwood** ou **SunSDR** n'a pas d'onglet console au
+poste : utilise la console distante ci-dessus.
+
 ---
 
 ## Les rotors et les amplis de la station
@@ -317,7 +345,8 @@ la même liste, et chaque commande atteint l'appareil configuré à la station.
 
 ### La station autorise chaque famille, et rien n'est supposé
 
-**Réglages → CAT**, sous le secret partagé : deux cases, **toutes deux
+**Réglages → CAT**, sous le secret partagé : **Un poste peut aussi piloter** —
+**les rotors**, **les amplis**. Deux cases, **toutes deux
 décochées jusqu'à ce que le propriétaire de la station les coche.** Tourner
 l'antenne de quelqu'un d'autre, ou mettre son ampli sur l'air, s'autorise et ne
 se suppose pas — un poste qui demande sans l'autorisation reçoit un refus qui
@@ -394,8 +423,10 @@ Au-delà de ça :
   deux personnes qui tournent le même bouton.
 - **Un poste distant ne peut pas toucher le journal ni les réglages de la
   station.** La liste de ce qu'il peut demander est explicite et courte —
-  fréquence, mode, PTT, split, un spot, un message CW, un message vocal — et tout
-  le reste est refusé.
+  fréquence, mode, PTT, split, un spot, un message CW, un message vocal, les
+  commandes de console que la station liste pour sa propre radio, et les rotors
+  et les amplis seulement si la station les a cochés — et tout le reste est
+  refusé.
 - **Chaque connexion refusée est journalisée avec son adresse.** Un port qui
   pilote une radio sera sondé ; tu as le droit de le voir arriver.
 
@@ -449,18 +480,48 @@ ouvert, ce qui est la meilleure réponse pour la plupart des gens.
 
 ## La qualité du son, et pourquoi
 
-L'audio est en **8 kHz, mono**, compressé environ quatre fois — à peu près
-32 kbit/s dans chaque sens. Cela passe sur un partage de connexion mobile.
-
+L'audio est en **8 kHz, mono**, en trames de 20 ms, quel que soit le codec.
 8 kHz n'est pas un compromis : la parole en bande latérale unique vit à
 l'intérieur de 4 kHz, donc cela capture tout ce que la radio sait passer et rien
-de ce qu'elle ne sait pas passer. Mesurée sur la liaison, la parole passe à
-21-26 dB de rapport signal/bruit sur la plage où elle a son énergie, en
-décroissant vers 3 kHz.
+de ce qu'elle ne sait pas passer.
 
-La latence est d'environ **200-300 ms** dans un sens : un peu de capture, un peu
-de tampon, un peu de réseau. Confortable en phonie, et la raison pour laquelle la
-CW envoie du texte plutôt que du son.
+### Le codec : « Audio envoyé en »
+
+**Réglages ▸ CAT**, sur le panneau de la station distante. Les débits comptent
+les en-têtes des paquets — c'est ce que ta connexion doit transporter.
+
+| Choix | Ce que c'est |
+|---|---|
+| **Opus (~55 kbit/s, la meilleure voix)** | une voix nettement meilleure que *Compressé* pour le même débit, et une trame perdue est reconstruite par le codec au lieu de laisser un trou — qui à l'émission part en clic sur l'air. Les deux bouts doivent être dans une version qui l'a |
+| **Compressé (~55 kbit/s)** | le réglage par défaut |
+| **Voix claire (~90 kbit/s)** | garde sa précision en haut de la bande vocale, là où *Compressé* la perd — le côté métallique sur les consonnes |
+| **Non compressé (~150 kbit/s)** | aucun codec |
+
+**Chaque bout règle ce qu'il envoie** : le choix de la station, c'est l'audio de
+réception que tu entends ; celui du poste, c'est ton micro. Un changement prend
+effet à la prochaine émission.
+
+### Le tampon audio
+
+**Tampon audio**, à côté du codec : **40, 80, 120 ou 160 ms** (80 par défaut).
+C'est ce que chaque bout garde d'avance dans sa carte son. Plus, c'est moins de
+clics et plus de retard ; la bonne valeur dépend de la machine et du chemin.
+C'est effectif **immédiatement**, donc tu peux le trouver à l'oreille en
+écoutant.
+
+### Enregistrer ce que tu entends
+
+**Enregistrer 10 s de l'audio** écrit la dernière chose avant la carte son — au
+poste, l'audio de réception qui part vers tes haut-parleurs ; à la station, le
+micro qui entre dans la radio — et affiche le chemin du fichier. Un fichier
+propre dit que le défaut est en dehors d'OpsLog ; envoie-le avec ton rapport
+dans tous les cas.
+
+### Latence
+
+Environ **200-300 ms** dans un sens : un peu de capture, le tampon ci-dessus, un
+peu de réseau. Confortable en phonie, et la raison pour laquelle la CW envoie du
+texte plutôt que du son.
 
 > **Ne t'écoute pas à travers la radio.** Ta propre voix reviendrait un tiers de
 > seconde plus tard et serait inutilisable. Écoute ton propre sidetone en local.
@@ -478,7 +539,8 @@ CW envoie du texte plutôt que du son.
 | **LIÉ**, tu émets, la station montre TX, **personne ne t'entend** | le périphérique *Vers la radio* de la station n'est pas réglé, ou ton *périphérique d'enregistrement* ne l'est pas |
 | Le son arrive **haché** | regarde *perdues* sur le panneau de liaison. Si ça monte, c'est la connexion le problème, pas OpsLog |
 | Le son dérive **de plus en plus tard** | regarde le *tampon audio*. S'il monte jusqu'au plafond, les deux cartes son ne sont pas d'accord sur ce qu'est une seconde — le tampon se rognera tout seul, avec un clic |
-| Les **onglets de console radio** ne font rien | c'est attendu, voir ci-dessous |
+| Un bouton de console répond *not available on a remote station: it keys the transmitter* | c'est attendu pour MOX, TUNE et le PTT de la console — utilise la touche PTT. Voir [La console propre de la station, aussi](#la-console-propre-de-la-station-aussi) |
+| Pas d'onglet console pour la radio de la station | la station est une Elecraft / Kenwood ou une SunSDR — utilise la console distante |
 | *An operating position is already connected* | quelqu'un d'autre est sur la liaison, ou une session précédente n'a pas encore expiré. Attends quelques secondes |
 
 Le journal de la station enregistre chaque connexion, chaque refus et l'adresse
@@ -488,16 +550,15 @@ d'où il venait. Ce fichier est le premier endroit à regarder.
 
 ## Ce qui n'y est pas encore
 
-**Les onglets de console radio propres à la station** — les panneaux Icom,
-FlexRadio, Yaesu et Elecraft complets, avec leurs scopes, leurs notchs, leurs
-largeurs de filtre et chaque réglage DSP de la radio — n'apparaissent **pas** au
-poste d'opération. Utilise la console distante ci-dessus à la place : elle porte
-les contrôles vers lesquels on tend la main en trafiquant, sur n'importe laquelle
-des cinq radios. Le reste reste à la station, là où est la radio.
+**Les onglets console Elecraft / Kenwood et SunSDR** n'apparaissent pas au
+poste d'opération — ceux de la FlexRadio, de la Yaesu et de l'Icom, si (voir
+[La console propre de la station, aussi](#la-console-propre-de-la-station-aussi)).
+Sur ces deux-là, utilise la console distante, qui porte les contrôles vers
+lesquels on tend la main en trafiquant.
 
-Pas transporté du tout : le **panadapter et le waterfall**. Les spots que tu
-cliques apparaissent toujours sur celui de la station, mais l'image ne revient
-pas.
+Pas transporté du tout : les images du **panadapter, du waterfall et du scope**,
+y compris le scope d'un onglet console. Les spots que tu cliques apparaissent
+toujours sur le panadapter de la station, mais l'image ne revient pas.
 
 Tout le reste fonctionne : le bandeau de saisie, la fréquence et le mode, le PTT,
 le split, le cluster DX, le double-clic sur un spot, la carte de bande, les

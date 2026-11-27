@@ -9,6 +9,10 @@ half-works: the decodes arrive one day and not the next, with nothing changed.
 There is one cause and one fix. The cause is **unicast**; the fix is
 **multicast**.
 
+> **No WSJT-X at all?** OpsLog decodes and transmits FT8, FT4, FT2, RTTY, PSK
+> and WSPR by itself: see [[Digital Modes in OpsLog]]. Its decodes land in the
+> same FT decodes list, so everything below about that list applies to them.
+
 ---
 
 ## Unicast and multicast, in one minute
@@ -209,6 +213,33 @@ two programs on one unicast port.
 
 ---
 
+## The FT decodes table
+
+The **FT decodes** list (Digital tab) merges every decoder feeding OpsLog —
+WSJT-X, JTDX, MSHV and OpsLog's own, shown as **OpsLog**. A click on a heading
+sorts, within each period.
+
+**Columns** opens *Decode columns*: tick the ones to show. **Message** is always
+there. The **RX** column (which receiver heard it) appears only while more than
+one decoder is feeding the list.
+
+| Column | What it shows |
+|---|---|
+| **Dist** | the distance from your square to his, in your distance unit. Rounded to whole units: a 4-character square is tens of kilometres wide. Needs your own locator |
+| **State** | the US state, with a badge saying where it came from: **FCC** (the offline FCC ULS database), **CALLBOOK** (QRZ.com / HamQTH, looked up this session) or **LOG** (the state this station is already logged with) |
+| **County** | the US county, from the offline ULS database once it is downloaded (see [US counties](Awards#us-counties-cq-usa-ca)). In colour when it is a county you still need |
+| **Status** | the badges: new entity, band, mode, slot, grid, prefix, state, zone, county, **POTA** |
+
+**A station calling you** gets a green **to you** badge and a green row. It is
+shown whatever the filters say: a reply nobody sees is a QSO nobody makes.
+
+**POTA** means the station is activating a park **you have never worked**. It
+shows on FT8 / FT4 / FT2 decodes too: a decode carries no park, so OpsLog looks
+the callsign up in the live list of activators — the one that tags the cluster
+spots — and the station does not need to be spotted on the cluster.
+
+---
+
 ## Auto-call
 
 **Settings → DXHunter → Auto-call.** OpsLog answers the best station on the air
@@ -333,6 +364,7 @@ the log says.
 ---
 ## Related
 
+- [[Digital Modes in OpsLog]] — the built-in FT8/FT4/FT2, RTTY, PSK and WSPR
 - [[Connections]] — every inbound and outbound row, and what each service does
 - [[Logging Basics]] — what happens when a QSO arrives from WSJT-X
 - [[Troubleshooting]] — where the log lives

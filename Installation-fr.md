@@ -62,8 +62,14 @@ Plus de détails : **[Windows, Linux et macOS](Platforms-fr)**, et
 
 ## Premier lancement
 
-Quelle que soit la plateforme : tu choisis une **langue** (anglais / français) et
-OpsLog crée sa base locale.
+Quelle que soit la plateforme : tu choisis une **langue** parmi les cinq drapeaux
+du premier écran — **anglais, français, allemand, espagnol ou néerlandais** — et
+OpsLog crée sa base locale. Tu peux en changer à tout moment dans **Réglages →
+Général → Langue** ; c'est immédiat, sans redémarrage.
+
+Les notes *Nouveautés* et ce manuel existent en anglais et en français.
+**Aide → Manuel (le wiki)** ouvre le manuel français quand l'interface est en
+français, l'anglais sinon.
 
 > **Où sont mes données ?** Un dossier `data/` contient tout — la configuration
 > SQLite, le journal local, les modèles de QSL, les enregistrements, les

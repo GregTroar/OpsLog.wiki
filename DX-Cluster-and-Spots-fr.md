@@ -29,6 +29,16 @@ une couleur à un nœud repeint les spots déjà à l'écran, pas seulement les
 suivants. Un spot venu d'un nœud que tu as depuis supprimé garde la couleur
 avec laquelle il est arrivé.
 
+### Connecter et déconnecter
+
+Au-dessus des spots, **Tout connecter** et **Tout déconnecter** agissent sur
+tous les serveurs d'un coup, et chaque serveur a sa **pastille** : sa couleur dit
+s'il est connecté, et un clic coupe ou rouvre cette seule session sans ouvrir les
+Réglages (l'info-bulle donne son état, ses tentatives, son adresse et sa dernière
+erreur). Un serveur déconnecté garde sa pastille, pour pouvoir le reconnecter.
+Les boutons et les pastilles sont dans l'onglet Cluster et dans le volet cluster
+de la vue principale.
+
 ## La barre latérale de filtres
 
 Une **barre latérale de filtres** qui s'affiche ou se masque (partagée par
@@ -51,9 +61,7 @@ Chaque spot est coloré selon son **statut** par rapport à ton journal :
 
 Clique un spot pour **accorder la radio** (l'indicatif est mis dans le bandeau
 de saisie). Une **carte de bande** multi-bande montre des bandeaux façon
-panadapter par bande — ses sous-bandes CW / data / phonie utilisent leurs
-propres teintes vérifiées pour le daltonisme, et **Ctrl+↑ / Ctrl+↓** saute au
-spot suivant au-dessus ou en dessous de la fréquence courante et l'accorde.
+panadapter par bande — voir *La carte de bande* plus bas.
 
 **NOUVELLE ZONE** signale une zone CQ (WAZ) encore manquante. La pastille
 porte le numéro de zone, et affiche `ZONE BANDE` quand la zone est travaillée
@@ -68,6 +76,30 @@ Les spots **POTA** sont étiquetés avec leur référence de parc (via
 La matrice de bandes du bandeau de saisie peut aussi afficher le **rang ClubLog
 Most Wanted** (Réglages → Général) : une pastille `MW #rang` à côté du nom de
 l'entité, personnalisée pour ton indicatif, rafraîchie chaque jour.
+
+## La carte de bande
+
+Des bandeaux façon panadapter, un par bande, dans l'onglet **Bandmap** et en
+carte ancrée à côté du journal. Ses sous-bandes CW / data / phonie utilisent
+leurs propres teintes vérifiées pour le daltonisme, et **Ctrl+↑ / Ctrl+↓** saute
+au spot suivant au-dessus ou en dessous de la fréquence courante et l'accorde.
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| **CHASSE** | N'affiche que les spots qu'il y a une raison de travailler : nouvelle entité, bande, mode ou créneau, nouveau préfixe, carré, comté ou state que tu chasses, et ta liste de veille. Les autres sont comptés en pied de carte. Actif par défaut ; un clic affiche tous les spots. |
+| **FIT** / **Ajuster à la bande** | Dimensionne la carte pour afficher toute la bande d'un bord à l'autre. |
+| **Masquer FTx** | Masque tous les spots numériques (FT8/FT4/JS8/…) sur toutes les cartes. |
+
+**CHASSE** et **FIT** se règlent séparément pour l'onglet Bandmap et pour la
+carte ancrée : tu peux ajuster toutes les colonnes de l'onglet et garder la carte
+ancrée zoomée. Les deux sont mémorisés.
+
+Les stations de la liste de veille portent un badge **WL** vif sur la carte, en
+plus de leur propre couleur de statut.
+
+Par défaut, les filtres du cluster réduisent aussi la carte de bande. Décoche
+**Filtrer aussi le bandmap** dans le panneau de filtres du cluster pour réduire
+la liste pendant que la carte continue de montrer toute la bande.
 
 ## Envoyer un spot
 
@@ -131,22 +163,72 @@ Deux choses empêchent une règle de devenir du bruit :
 - **Ignorer une station déjà travaillée** sur cette bande et ce mode.
 
 Les alertes actives sont une **cloche discrète** dans le bandeau de saisie ;
-un clic ouvre la liste. Les règles sont gardées par machine, pas dans le
+un clic ouvre la liste des **Alertes récentes**. Clique une alerte pour accorder
+la radio sur ce spot (fréquence et mode) et remplir l'indicatif ; **Effacer**
+vide la liste. Les règles sont gardées par machine, pas dans le
 journal : elles disent comment tu veux être interrompu, ce qui n’est pas une
 propriété du carnet.
+
 ## La watchlist
 
-Les indicatifs que tu chasses, avec les spots de chacun en dessous et ce que
-chaque spot vaut pour toi.
+**Outils → Watchlist…** l'ouvre en onglet. Les indicatifs que tu chasses, avec
+les spots de chacun en dessous et ce que chaque spot vaut pour toi — les mêmes
+badges NOUVEAU que le cluster, et **Manquant !** ou **Contacté** par créneau. Une
+station en train d'être spottée porte **ON AIR**.
 
 - Une entrée nue correspond **exactement** à cet indicatif.
 - Termine-la par `*` pour une **famille** : `VK9*` attrape tous les VK9…,
   `RI0SP*` les formes portables de l'expédition.
+- Commence-la par `*` pour toutes les **formes préfixées** : `*F4BPO` attrape
+  TM/F4BPO et FM/F4BPO.
+- **Clic droit sur un spot** du cluster → **Ajouter à la liste de veille**. Une
+  station déjà suivie affiche **Déjà dans la liste de veille**.
+- La cloche d'une entrée (**M'alerter quand cette station est spottée**) la fait
+  passer par le circuit d'alerte normal.
 - **Ajout auto comme contest** : tout indicatif spotté *contenant* un texte que
   tu donnes rejoint la watchlist tout seul, en entrée contest. Vide la désactive,
   et les entrées déjà collectées restent.
 - Une **station contest** est jugée sur la **journée UTC** courante — à 00:00
   UTC chaque créneau redevient à faire.
+
+### Filtres
+
+À côté de la recherche et des pastilles **Tous / DX / Contest**, deux
+sélecteurs, **Bandes** et modes, acceptent chacun plusieurs valeurs : coche 15, 20
+et 30 m et CW et FT8 ensemble. Les bandes proposées sont les tiennes. Tout se
+combine : un spot doit passer la famille, la recherche, les modes et les bandes.
+
+### Nettoyage automatique
+
+**Réglages → DXHunter → Nettoyer la liste de veille automatiquement** : un
+indicatif déjà spotté qui reste silencieux pendant le nombre de **jours sans
+spot** que tu fixes est retiré. Un indicatif jamais spotté est conservé.
+Désactivé par défaut.
+
+### Le widget ancré et les badges
+
+Le bouton cloche de la barre du haut affiche un panneau **Watchlist — en l'air et
+à faire** à côté du formulaire de saisie. Il suit les filtres de la watchlist et
+ceux du cluster (son en-tête affiche **filtré** quand ils masquent quelque
+chose). Clique une station pour t'y caler.
+
+Les stations suivies sont aussi marquées partout où elles apparaissent : un badge
+**VEILLE** dans la liste du cluster, un badge **WL** sur la carte de bande, et
+leur propre couleur sur le panadapter Flex.
+
+## DXpéditions
+
+**Outils → DXpéditions** ouvre deux flux côte à côte :
+
+- **Opérations annoncées** — la liste ADXO de NG3K, chaque opération jugée
+  contre ton journal avec le badge que le cluster lui donnerait (nouveau DXCC,
+  nouvelle bande, …). **Seulement ce qu'il me manque** masque le reste. Une
+  opération en cours porte **EN COURS**.
+- **Actualités DX** — les titres de DX-World ; les indicatifs d'un titre en sont
+  extraits.
+
+**Surveiller** ajoute les indicatifs d'une opération à la watchlist
+(**Surveillé** une fois fait). **Actualiser** recharge les flux.
 
 ## Ouvertures de bande
 
@@ -184,6 +266,10 @@ colonne POTA verte, avec un badge **NOUVEAU POTA** pour un parc que tu n'as pas
 travaillé. Désactive-le et le badge, le filtre et la colonne disparaissent — un
 spot qui est à la fois nouvelle bande et nouveau parc n'affiche alors que
 *NOUVELLE BANDE*.
+
+**NOUVEAU POTA** veut dire un parc jamais contacté dans ton journal, et les
+décodages FT8/FT4/FT2 le montrent aussi, même quand la station n'est pas au
+cluster.
 
 ## Sources de spots externes
 

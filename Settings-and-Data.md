@@ -37,25 +37,93 @@ would take away with it.
 
 ## Settings map
 
-| Section | What |
+The Settings window has four groups in its left-hand tree. Each line below is
+one section, in the order the tree shows them.
+
+### Finding a setting: the search box
+
+At the top of the tree, **Search settings…** narrows it as you type. It matches
+a section's name **and what its panel says**, so you can type the word you are
+looking for rather than guess where it lives: `baud` finds Rotators and CAT
+Interface. The groups holding a hit open by themselves; clear the box to get the
+whole tree back. *Nothing found* means no panel uses that word.
+
+### User Configuration
+
+| Section | What it configures |
 |---------|------|
-| **General** | language, theme, date format (US / FR / Standard), Main-view panes, digital-modes grouping, Super Check Partial, ClubLog exceptions & Most Wanted |
-| **Station** | your callsign, grid, name, address (my-station ADIF) — hand-corrected CQ/ITU zones stay corrected |
-| **CAT** | radio backend + connection, CAT sharing (rigctld), protocol trace ([[CAT Control]]) |
-| **Lookup** | QRZ.com / HamQTH credentials |
-| **Audio** | DVK / recorder devices, PTT, gains and levels, RX monitor |
-| **CW Keyer** | engine (WinKeyer / Serial / Icom / Flex CWX / Yaesu / TCI), macros, ESM |
-| **External services** | LoTW (TQSL), QRZ, eQSL, ClubLog, HRDLog, POTA, Cloudlog/Wavelog |
-| **Email** | SMTP for eQSL-by-email and *Send log to F4BPO* |
-| **Amplifier / Tuner Genius / Antenna Genius / Rotator / Antenna** | station hardware ([[Amplifiers and Switches]] · [[Maps and Antennas]]) |
-| **Database** | settings DB + this profile's logbook, rename/relocate |
-| **Backup** | database + ADIF backup at shutdown |
+| **Station Information** | your station, operator and owner callsigns, name, grid, country, zones, address, and your own SOTA / POTA / IOTA / WWFF / SIG — stamped as MY_* on each QSO |
+| **Profiles** | create, duplicate, delete and activate station profiles ([[Profiles and Databases]]) |
+| **Operating Conditions** | your rigs and the antennas on each, per band — fills MY_RIG and MY_ANTENNA ([[Getting Started]]) |
+| **Band Plan** | band edges and mode segments per IARU region, and whether the mode follows the frequency ([[CAT Control]]) |
+| **Satellites** | your satellite antenna site, pass predictions, element updates and the rotator that tracks ([[Satellites]]) |
+| **Confirmations** | the QSL / eQSL / LoTW status every new QSO starts with ([Default confirmation statuses](#default-confirmation-statuses)) |
+| **Awards** | which awards you track, and the Russian districts (RDA) list ([[Awards]]) |
+| **External Services** | QRZ.com, Club Log, HRDLog.net, eQSL, LoTW, Cloudlog/Wavelog, CRX Cloud, DXNode, HAMLOG.online, HamQTH, POTA and OpsLog On Air, each with its own upload timing ([[QSL Management]] · [[OpsLog On Air]]) |
+
+### Software Configuration
+
+| Section | What it configures |
+|---------|------|
+| **General** | language, date and frequency display, IARU region, theme, Main-view panes, Super Check Partial, digital-modes grouping, update check and beta code, password encryption, ClubLog exceptions and Most Wanted ([[Security]]) |
+| **Appearance** | row colours by QSL status, alternate row colours, the entry strip at the bottom, band/mode matrix colours, LoTW users on the band map |
+| **E-mail (SMTP)** | the mail server, and the messages for recordings and OpsLog QSL cards ([[QSL Management]]) |
+| **Callsign Lookup** | QRZ.com / HamQTH as Primary and Failsafe, display options, the lookup cache |
+| **Lists → Bands** | the bands the interface offers ([below](#bands-and-modes-your-lists-everywhere)) |
+| **Lists → Modes & Default RST** | the modes offered, their default RST, and the RST lists ([below](#bands-and-modes-your-lists-everywhere)) |
+| **DX Cluster** | telnet nodes (the first enabled one is the master), band-opening watch ([[DX Cluster and Spots]]) |
+| **DXHunter** | what you hunt — new or unconfirmed, POTA, SOTA, counties, prefixes, states, zones, grids — plus Chase new, the PSK Reporter analysis, the watch list and auto-call ([[Digital Modes and GridTracker]]) |
+| **Connections** | inbound and outbound UDP, and custom messages on band change, QSO, rotator or lookup ([[Connections]]) |
+| **ADIF → ADIF Monitor** | ADIF files and drop folders watched for QSOs logged by other programs (fldigi, N1MM, VarAC), imported as they appear |
+| **ADIF → ADIF POST** | web endpoints each logged QSO is posted to as ADIF |
+| **Sync Across PCs** | the shared folder your PCs exchange contacts through ([[Sync Across PCs]]) |
+| **Web Publishing** | your log as an HTML page or CSV, optionally uploaded ([below](#web-publishing)) |
+| **Database** | the settings database and this profile's logbook (SQLite or MySQL), rename, relocate, compact, and the backup at shutdown ([[Profiles and Databases]]) |
+| **Autostart** | programs launched with OpsLog, and optionally closed with it |
+
+### Maintenance
+
+| Section | What it configures |
+|---------|------|
+| **Databases** | the reference data on disk — cty.dat, Club Log exceptions, LoTW users, MASTER.SCP, US counties, Japanese licences, RDA — each with its date, an **Update** button and an **Auto** refresh; and [club membership](#club-membership) |
+| **US Counties** | download the FCC ULS database, and fill county, state and grid on existing US QSOs ([[Awards]]) |
+| **Japanese Licences** | download the Japanese licence register, and fill prefecture and JCC/JCG on existing Japanese QSOs |
+
+### Hardware Configuration
+
+| Section | What it configures |
+|---------|------|
+| **CAT Interface** | radio backend and connection, CAT sharing, the remote station link ([[CAT Control]] · [[Remote Station]]) |
+| **Rotators** | one or several rotators: type, connection, range, dial ([[Maps and Antennas]]) |
+| **CW Keyer** | keyer engine, ESM, macros, speed following ([[Audio and Keyers]]) |
+| **microHAM** | keyer memories through the microHAM Router control port — Windows only |
+| **Ultrabeam / Steppir** | motorised antenna control ([[Maps and Antennas]]) |
+| **Antenna Switches** | Antenna Genius (4O3A) or qro.cz Easy Controller ([[Amplifiers and Switches]]) |
+| **Antenna Tuners** | Tuner Genius XL ([[Amplifiers and Switches]]) |
+| **Amplifiers** | one or several amplifiers — PowerGenius XL, SPE Expert, ACOM, Elecraft KPA, OM Power, RF2K-S ([[Amplifiers and Switches]]) |
+| **Power Supplies** | a Modbus RTU bench supply on a serial port ([[Amplifiers and Switches]]) |
+| **Wattmeters** | TelePost LP-100A or MetroPWR FX773 / FX775 ([[Amplifiers and Switches]]) |
+| **FlexRadio** | per-band antennas and power, panadapter width per mode, spot colours — only shown when CAT is a Flex ([[FlexRadio]]) |
+| **Relay Auto-Control** | Station Control relays switched by frequency, band, time or azimuth ([[Amplifiers and Switches]]) |
+| **Audio Devices** | sound cards for the voice keyer, recorder, monitor and remote link, PTT, levels ([[Audio and Keyers]]) |
+| **CW Decoder** | the receiver audio input and decoding mode ([[Audio and Keyers]]) |
+| **Digital modes** | OpsLog's own FT8/FT4/FT2, WSPR, RTTY and PSK decoder and transmitter: audio in and out, PTT ([[Digital Modes in OpsLog]]) |
 
 ## Appearance & language
 
-Four themes (Warm light, Warm dark, Graphite dark, High contrast) plus **Auto**
-(follows the OS); fresh installs start dark. Full **English / French** UI with
-a first-run flag chooser and a switcher in Settings → General. **Ctrl + wheel**
+Fourteen themes — light ones (Warm, Cool, Sage, Nordic, Sahara), dark ones
+(Dim slate, Warm, Graphite, Indigo, Ocean, Plum, DXHunter, DXHunter orange) and
+High contrast — plus **Auto** (follows the OS), in **Settings → General →
+Theme**; fresh installs start in Graphite dark.
+
+The interface comes in **English, French, German, Spanish and Dutch**: five
+flags at first launch, and the same five under **Settings → General →
+Language**, which switches at once. A string not yet translated shows in
+English. The *What's new* notes and this wiki are English and French only;
+**Help → Manual (the wiki)** opens the French wiki in a French interface and the
+English one otherwise.
+
+**Ctrl + wheel**
 zooms the whole UI (remembered; Ctrl+0 resets). The window title bar is drawn
 by OpsLog — drag the top bar to move, double-click to maximise — and the window
 reopens on the screen it was closed on.
@@ -81,9 +149,8 @@ reopens on the screen it was closed on.
 - **LoTW user list** — downloads ARRL's public list of LoTW users and their
   last-upload date, which is what puts the colour-coded LoTW badge beside a
   callsign: green under a week, amber one to four weeks, red over thirty days.
-- **Web publish** — writes your log as a file for a website: a standalone HTML
-  page or a CSV, kept locally and optionally uploaded by FTP. It is refreshed
-  when you log a QSO and, if you set an interval, on a timer.
+- **Web publish** — writes your log as a file for a website, kept locally and
+  optionally uploaded. See [Web publishing](#web-publishing) below.
 - **Sync Across PCs** — point every OpsLog at the **same** folder, one your PCs
   already synchronise (Seafile, OneDrive, Dropbox, a NAS share). Each machine
   writes what it logs there and reads the others'. The databases themselves are
@@ -94,6 +161,44 @@ reopens on the screen it was closed on.
   *sending method* (bureau, direct, electronic) in the field where the QSL
   **manager** belongs. OpsLog offers once to move those to the proper
   `QSL_SENT_VIA` field.
+
+## Web publishing
+
+**Settings → Web Publishing** turns your log into a file a website can show, and
+tick **Publish the log to a file** to start it.
+
+**The file**
+
+- **Format** — an **HTML page** (one standalone file, nothing else to upload) or
+  a **CSV**.
+- **Output folder** and **File name** — where the local copy goes; the name
+  defaults to `log.html` or `log.csv`.
+- **Page title** — blank uses your callsign.
+- **Last N QSOs** — how many of your most recent contacts go in (100 by
+  default).
+- **Refresh every** — in minutes; **0** means only when a QSO is logged.
+
+**Columns** — **Choose columns…** opens a searchable list of every field a QSO
+carries, plus **one column per award** — the built-in ones and those you made —
+holding the reference that contact counts for. A new award is in the list the
+moment it exists. Click a chosen column to remove it; the order shown is the
+order in the file. Choose with care: the page is public, and the list includes
+addresses and e-mail.
+
+**Upload by FTP** — optional. **Protocol**: **FTP** (not encrypted), **FTPS**
+(FTP over TLS) or **SFTP** (over SSH); then **Server / port**, **User**,
+**Password**, **Remote folder** and **Remote file name**. With SFTP the
+**server fingerprint** is recorded on first contact and checked every time
+after; **Forget** clears it if the server's key really changed. **Test
+connection** checks the settings without uploading anything.
+
+**When it publishes** — when you log a QSO, OpsLog waits 15 seconds before
+writing, so a run of contacts gives one upload rather than one per QSO; and on
+the timer if you set one. **Publish now** does it at once, and **Last run**
+shows when it last went out, or the error.
+
+On the published HTML page, a click on a column header sorts the table, a
+second reverses it and a third puts it back in the order it was published in.
 
 ## Club membership
 

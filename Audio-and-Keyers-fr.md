@@ -94,6 +94,46 @@ indicatif vide → F1 (CQ) ; indicatif saisi → F2 (report), le focus passe au
 RST ; Entrée dans le RST → F3 (TU), qui enregistre si la macro contient
 `<LOGQSO>`.
 
+### Vitesse, démarrage et clavier
+
+Réglages → Manipulateur CW contient aussi :
+
+- **Connecter le manipulateur au démarrage d’OpsLog** — le WinKeyer ou le
+  keyer série monte avec le programme au lieu d'attendre d'être connecté à la
+  main.
+- **Suivre la vitesse du correspondant (décodeur CW)** — le manipulateur émet
+  à la vitesse que le [décodeur CW](#décodeur-cw) lit chez le correspondant,
+  **plus les WPM réglés à côté** (négatif = plus lent) : entendu à 27 avec +3,
+  tu émets à 30. Il n'agit qu'en CW, jamais pendant que tu émets, par WPM
+  entier et au plus une fois toutes les 3 secondes, pour que la vitesse ne
+  tremble pas à chaque lettre. **Contest : seulement en S&P, pas en RUN** garde
+  ta propre vitesse pendant que tu lances appel.
+- **Alt+K** passe de l'indicatif à la case de texte CW du manipulateur et
+  inversement, comme dans N1MM et Win-Test — du texte libre dans un pile-up
+  sans la souris. Un WinKeyer encore éteint est d'abord connecté.
+- **Clé basée (maintenir)**, sur le moteur port série — maintient la ligne de
+  manipulation tant que le bouton est enfoncé. Un keyer série qui se connecte
+  et ne manipule rien peut venir de la mauvaise ligne, de la polarité, du menu
+  PC KEYING de la radio ou du câble : regarde le voyant TX de la radio en
+  changeant un seul de ces points. Elle se relâche quand tu lâches le bouton,
+  et le keyer la relâche de lui-même après dix secondes de toute façon.
+
+**Outils → Les manipulateurs suivent le mode (SSB → vocal, CW → CW)** ouvre le
+manipulateur vocal et masque le manipulateur CW quand la radio passe en phonie,
+et l'inverse en CW. Il n'agit qu'à un changement de famille : tu peux toujours
+ouvrir l'un ou l'autre à la main ensuite ; les modes numériques n'y touchent
+pas.
+
+### Quand le port COM du manipulateur est refusé
+
+Windows n'ouvre un port COM que pour un programme à la fois. Quand on donne au
+WinKeyer ou au keyer série le **port CAT**, ou le **port PTT séparé** du CAT
+(Réglages → CAT), OpsLog nomme désormais ce réglage au lieu d'un simple « accès
+refusé ». Une radio à deux ports COM manipule la CW sur **l'autre** : sur un
+Yaesu, le port **Enhanced** est le CAT et le port **Standard** porte la ligne de
+manipulation CW — ne mets donc pas aussi le PTT séparé du CAT sur le port
+Standard.
+
 ## Décodeur CW
 
 Le bouton oreille de la barre d'outils l'allume et l'éteint. Une ligne sous les
@@ -117,7 +157,9 @@ périphérique, par ex. *DAX RX 1* sur une Flex. Pas *DAX IQ* : c'est de l'IQ, p
 de l'audio, et ce n'est pas proposé. La tonalité doit être **entre 400 et
 1200 Hz**.
 
-**Mode :**
+**Mode** — dans Réglages → Décodeur CW, ou dans la liste au bout de la ligne
+du décodeur, pour qu'un contest passe de l'un à l'autre sans ouvrir les
+réglages :
 
 - **Une station** — le modèle complet sur la station écoutée. La copie la plus
   profonde ; le bon choix derrière un filtre étroit.
@@ -126,8 +168,8 @@ de l'audio, et ce n'est pas proposé. La tonalité doit être **entre 400 et
   plusieurs stations** (bouton à côté de l'oreille) ; la bande garde une ligne,
   la plus récente. Ouvre le filtre pour lui
   donner de quoi séparer.
-- **Pile-up (IQ FlexRadio)** — OpsLog demande l'IQ à la radio (sans le driver
-  DAX) et décode une fenêtre à côté du DX, par défaut **de +0,5 à +6,5 kHz** ;
+- **Pile-up (IQ radio : Flex, TCI)** — OpsLog demande l'IQ à la radio (une
+  FlexRadio, sans le driver DAX, ou une radio TCI) et décode une fenêtre à côté du DX, par défaut **de +0,5 à +6,5 kHz** ;
   des valeurs négatives regardent en dessous, et **seulement en split**. Chaque
   appelant a sa ligne avec sa fréquence dans le widget, et la bande affiche la
   station écoutée (**DX**) avec, au bout, l'endroit où le DX écoute. Quand une
@@ -137,6 +179,24 @@ de l'audio, et ce n'est pas proposé. La tonalité doit être **entre 400 et
   du panneau allumé, ta fréquence d'émission suit ces reports, plus son
   offset — voir [FlexRadio](FlexRadio-fr) (*Chasser le pile-up*) ; plus besoin
   de SDC. Si le panadapter n'a pas de canal DAX IQ, OpsLog lui donne le canal 1.
+- **Skimmer (tout le panadapter : Flex, TCI)** — un skimmer de contest. L'IQ
+  de la radio (48 kHz autour du centre du panadapter) est découpé en huit
+  fenêtres de décodage, et chaque station CW copiée en train de donner son
+  indicatif devient un **spot** : sur la carte de bande, dans la liste du
+  cluster et, quand OpsLog dessine les spots sur la radio, sur le panadapter —
+  dans la couleur propre au skimmer, avec la vitesse dans le commentaire
+  (*CW 28 WPM skimmer*). Ils sont spotés « de » ton propre indicatif et jamais
+  envoyés à un cluster. Pendant un contest, une station déjà contactée sur la
+  bande est marquée **DUPE**. Le bouton **CQ** de la ligne du décodeur (ou
+  *Seulement les stations qui appellent CQ / TEST* dans les réglages) ne garde
+  que les stations qui lancent appel ; éteint, chaque station entendue donnant
+  son indicatif est spotée. *skim* sur la ligne compte les stations mises sur
+  la carte de bande.
+
+**Enregistrer une minute d'IQ.** En Pile-up et en Skimmer, le bouton rond de la
+ligne du décodeur enregistre une minute d'IQ brut de la radio — en split ou
+non — pour rejouer un pile-up que le décodeur n'a pas su copier. Le bouton
+dossier à côté ouvre l'endroit où le fichier est parti.
 
 ## Manipulateur vocal numérique (DVK)
 
@@ -156,6 +216,47 @@ audio, la méthode de PTT et les gains dans Réglages → Audio.
   bon niveau même depuis un micro enregistré faiblement. Si la radio n'émet
   presque rien, vérifie son réglage d'entrée arrière (sur un FTDX10 : SSB MOD
   SOURCE = REAR).
+
+## Keyer microHAM (Router)
+
+Un keyer microHAM — microKEYER, MK2R/MK2R+, DigiKeyer… — joue ses **propres
+mémoires** : phonie (DVK), CW et FSK. OpsLog les pilote par le **port de
+contrôle** que microHAM Router ouvre comme port COM virtuel, le même canal que
+N1MM et Win-Test. **Windows uniquement**, parce que Router l'est.
+
+**Réglages → microHAM :**
+
+- **Activer le contrôle microHAM** et le **Port de contrôle Router** (le port
+  COM virtuel que Router attribue au canal CONTROL du keyer).
+- **Pause boucle CQ (s)** — de 0 à 9 secondes entre deux répétitions d'un
+  message en boucle.
+- **Boutons de focus MK2R (SO2R)** — ajoute au widget les boutons de focus
+  radio.
+- **Noms des messages** — les libellés des neuf boutons.
+
+Ces réglages valent pour toute la station, pas par profil : c'est le boîtier
+posé sur le bureau. Router peut démarrer après OpsLog ; le port est retrouvé
+tout seul.
+
+Une fois activé, un bouton **microHAM** apparaît dans la barre d'outils et ouvre
+le widget :
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| **1 – 9** | Joue cette mémoire. |
+| **Stop** | Arrête le message en cours et vide la file. |
+| **Boucle**, puis un message | Le répète avec la pause réglée plus haut — la boucle de CQ. Le bouton en boucle est mis en évidence. |
+| **REC**, puis un message | Enregistre cette mémoire ; le bouton devient **Fin enreg.** |
+| **Fn 1 – 8** | Applique une Function enregistrée dans Router. |
+| **TX R1 / R2**, **RX R1 / R2 / ST** | Focus MK2R : quelle radio émet, laquelle tu entends, ou les deux en stéréo (avec la case SO2R cochée). |
+
+**Router suit le mode.** La commande de lecture ne dit pas phonie, CW ou FSK :
+Router joue la mémoire de son mode de keyer. Il n'apprend ce mode de la radio
+que s'il tient lui-même la liaison CAT ; avec OpsLog sur le CAT, c'est donc
+OpsLog qui le lui dit — SSB, AM et FM → phonie, CW → CW, RTTY → FSK, comme le
+fait N1MM. Les modes numériques par carte son ne changent rien.
+
+Une commande que Router refuse s'affiche au pied du widget.
 
 ## Quel PTT pour les modes numériques
 
@@ -296,21 +397,5 @@ l'accès au micro ; réponds oui, ou retrouve l'interrupteur plus tard dans
 Réglages Système → Confidentialité et sécurité → Microphone. Voir
 [Windows, Linux et macOS](Platforms-fr).
 
-## Présélections de rotor et widget compact
-
-Ce n'est pas de l'audio, mais ça vit à côté des manipulateurs à l'écran : les
-**présélections** du widget de rotor sont affichées à côté du cadran. Leurs
-azimuts sont au départ calculés depuis ton propre carré : ils visent donc ces
-régions **depuis ici** — modifie l'un ou l'autre champ, ou vide un nom pour
-retirer le bouton.
-
-Le mode **compact** n'affiche que le cadran et les azimuts courte et longue
-distance ; les boutons de rotation rapide, la case d'azimut et Stop sont masqués,
-et tu tournes l'antenne depuis la pastille de cap du bandeau de saisie.
-
-Deux **rotors indépendants** de n'importe quel type peuvent être configurés — un
-ARCO et un Rotator Genius côte à côte, par exemple. Un sélecteur Rotor 1/2 sur
-la boussole choisit celui qu'OpsLog tourne et affiche. Ne règle chacun sur
-*Motorisée* que s'il porte l'Ultrabeam/SteppIR, pour que le boom et les tracés de
-diagramme n'apparaissent que pour celui-là. Voir
-[Cartes et antennes](Maps-and-Antennas-fr).
+Le keyer microHAM fait exception : il a besoin de microHAM Router, qui n'existe
+que sous Windows.

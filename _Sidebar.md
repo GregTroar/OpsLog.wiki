@@ -14,6 +14,7 @@
 - [[Import and Export ADIF]]
 - [[Statistics]]
 - [[Profiles and Databases]]
+- [[Sync Across PCs]]
 
 **Radio control (CAT)**
 - [[CAT Control]]
@@ -38,6 +39,7 @@
 - [[OpsLog On Air]]
 - [[Connections]]
 - [[Digital Modes and GridTracker]]
+- [[Digital Modes in OpsLog]]
 
 **QSL & Awards**
 - [[Awards]]
@@ -68,6 +70,7 @@
 - [Import et export ADIF](Import-and-Export-ADIF-fr)
 - [Statistiques](Statistics-fr)
 - [Profils et bases de données](Profiles-and-Databases-fr)
+- [Synchro entre PC](Sync-Across-PCs-fr)
 
 **Pilotage radio (CAT)**
 - [Pilotage CAT](CAT-Control-fr)
@@ -92,6 +95,7 @@
 - [OpsLog On Air](OpsLog-On-Air-fr)
 - [Connexions](Connections-fr)
 - [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr)
+- [Modes numériques dans OpsLog](Digital-Modes-in-OpsLog-fr)
 
 **QSL et diplômes**
 - [Diplômes](Awards-fr)

@@ -12,6 +12,10 @@ run in parallel), each with its own name and connection. Brands:
   Switching the amplifier **on and off** uses the remote-on control lines, so
   it needs the **USB (or RS-232) connection**, not a network bridge — the ON
   button works even while the amplifier is off and reporting nothing.
+
+  The older **Expert 1K-FA** is in the same list, at 9600 baud. It speaks
+  another dialect and is **experimental**: its support was written from SPE's
+  protocol document, so a report from an owner is welcome.
 - **ACOM** (500S / 600S / 700S / 1200S / 2020S) — serial or bridge.
   OPERATE/STANDBY/OFF, live power / SWR / PA temperature / band / fan.
   Power-ON is the one thing the **cable** decides. The amplifier's remote
@@ -49,8 +53,13 @@ run in parallel), each with its own name and connection. Brands:
   amplifier on the other end of its cable. The RJ45 on the amplifier itself
   is the link to that box and carries voltages that will destroy a network
   card: never into a switch or a PC.
+- **RF-KIT RF2K-S** — over its **REST API** (firmware 2.x), plain HTTP on port
+  **8080**: brand *RF-KIT*, with the amplifier's IP address. OPERATE/STANDBY,
+  the meters (forward and reflected power, SWR, temperature, voltage,
+  current), antennas **1 – 4** selectable, and the **error reset**. The external antenna is shown, not selected. There is **no power
+  on/off**: the API has none. Band-following is a separate thing — it stays on
+  the *RF2K-S amplifier* RadioInfo row of the UDP settings, see [[Connections]].
 
-Where the controls appear:
 
 - An **amplifier card** in the FlexRadio panel and in **Station Control**:
   OPERATE/STANDBY, ON/OFF, power level, output-power bar and live FWD /
@@ -191,6 +200,13 @@ Control:
   CGI. Give its IP address and pick the relay count; the **relay password** and
   **session ID** fields are only needed if you enabled them on the board's own
   web page — a factory board needs neither.
+- **Devantech ETH002 / ETH484 / ETH008 / ETH8020** (2, 4, 8 or 20 relays, LAN),
+  over their TCP protocol on port **17494** (write `ip:port` in Host for a
+  board moved off it). Pick the channel count to match the model. The
+  **password** is only needed if you set a TCP password on the board. It reads
+  its relays back, so the buttons follow the board. OpsLog connects for each
+  command rather than holding the board, which accepts few clients at once —
+  its own web page and phone app keep working.
 - **KMTronic USB** (1, 2, 4 or 8 relays) — the serial cousin of the WEB board
   above, on a COM port at 9600 baud. **It reads its relays back**, which no
   other USB board here does: the buttons follow the board even when something
@@ -433,7 +449,11 @@ For a switch driven by a URL or a UDP message rather than by a relay board, see
 
 ---
 
-## Wattmeter (TelePost LP-100A)
+## Wattmeters
+
+**Settings — Hardware — Wattmeters**, where the **Meter** list picks which one.
+
+### TelePost LP-100A
 
 **Settings — Hardware — Wattmeters.** A COM port and a speed (115200, which is
 the meter’s own and is not settable on it) and OpsLog reads the LP-100A over its
@@ -453,6 +473,23 @@ command that sets a mode.
 
 Reflected power and return loss are **derived from the SWR**, which is what the
 meter does in the other direction anyway: exact, not an approximation.
+
+### MetroPWR FX773 / FX775
+
+Read over its **USB port**, at **115200 baud** unless you changed the speed on
+the meter. The meter talks by itself; OpsLog only listens.
+
+It appears in the same three places as the LP-100A. The card shows **PEP** and
+**average** forward power (the meter measures both
+at once, so there is no mode button), reflected power, the **SWR**, the
+frequency it counts, the coupler **channel** (CH1 / CH2), its **supply**
+voltage, R / Z / X, and the positions of its two antenna switches, **A** and
+**B**.
+
+**Read only.** OpsLog shows where the switches are and never moves them: an
+antenna switched under power is the one costly mistake a wattmeter link can
+make. Change them on the meter.
+
 ## Bench power supply
 
 Settings → **Power supply**. A programmable supply on a serial port speaking

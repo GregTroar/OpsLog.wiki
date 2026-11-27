@@ -86,6 +86,29 @@ One warning: if your own CAT backend *is* TCI, ExpertSDR is probably already
 listening on 40001 on that PC — give the server another port, or share over
 Hamlib instead. OpsLog flags the clash.
 
+### Kenwood TS-2000 (TCP)
+
+For a program that can talk to a radio but not to rigctld, the third
+**Protocol** is **Kenwood TS-2000 (TCP)**, on `127.0.0.1:4533` by default. The
+TS-2000 is the profile nearly every logger and digital-mode program has. In the
+client, pick a Kenwood TS-2000 on a network (TCP) port.
+
+It answers what such programs ask: VFO A and B (`FA`, `FB`), the status frame
+(`IF`), the mode (`MD`), the receive and transmit VFO — `FT1` is split — PTT
+(`TX` / `RX`), and `ID`, `AI`, `PS`. Anything else gets `?;`, the radio's own
+answer, so the client does not wait out a timeout.
+
+The TS-2000 has no data mode, so **a digital mode reads as USB**. A client that
+then writes back the mode it was just told — WSJT-X does on every over — is
+**not passed on to the radio**: plain USB would take it out of USB-D.
+
+### The transmit state is published
+
+A rigctl client asking `t` gets **1 while the radio transmits**, and the N1MM
+**RadioInfo** datagram OpsLog sends ([[Connections]]) carries
+**IsTransmitting** — so a program watching the rig sees the TX, not only the
+frequency.
+
 > Never point two programs at the same COM port. If another logger or WSJT-X
 > opens the rig's port directly while OpsLog holds it, you get "port busy"
 > errors, garbled CI-V frames and erratic rig behaviour. One master — OpsLog —
@@ -100,6 +123,34 @@ to CAT keying.
 
 Pick a key you never type while logging — *Pause*, *ScrollLock*, or a footswitch
 mapped to one. OpsLog swallows the key, so it never lands in a field.
+
+## Radio macros
+
+Buttons that send **your own CAT commands** — a filter, an antenna, a menu
+setting, whatever your radio's manual says — over the CAT link OpsLog already
+holds. OpsLog does not interpret them: you know your radio, it only carries the
+bytes.
+
+The **Radio macros** button in the toolbar (shown while CAT is enabled) opens
+the widget. **+** creates a button; right-click one to edit, move or delete it.
+In the editor:
+
+- **Label**, and a colour.
+- **Command** — one per line, in the radio's own syntax: `FA00014074000;` then
+  `MD3;` on a Kenwood or Yaesu; hex on an Icom or Xiegu, either the bare
+  command (`1A 05 00 71 01`, framed for you) or a whole `FE FE … FD` frame.
+  `{wait 500}` on a line of its own pauses 500 ms.
+- **Test** sends it and shows what the radio answered (*Sent, no reply* when it
+  answers nothing, which most settings commands do).
+
+The buttons are kept **per CAT backend**, inside each profile: an Icom hex
+string sent to a Flex is noise, so changing the radio in Settings → CAT shows
+that radio's buttons, and changing back finds the old ones untouched. The two
+Icom links (USB and network) share one set.
+
+They work on the Kenwood, Elecraft, Yaesu, Icom, Xiegu, FlexRadio and TCI
+backends; on the others the widget says the backend does not take raw commands.
+A Kenwood that is switched off still takes a macro, so `PS1;` can power it on.
 
 ## The band plan, and the mode following the frequency
 

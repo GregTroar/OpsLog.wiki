@@ -10,6 +10,11 @@ lendemain, sans que rien n'ait changé.
 Il y a une cause et un remède. La cause est l'**unicast** ; le remède est le
 **multicast**.
 
+> **Pas de WSJT-X du tout ?** OpsLog décode et émet tout seul en FT8, FT4, FT2,
+> RTTY, PSK et WSPR : voir [Modes numériques dans OpsLog](Digital-Modes-in-OpsLog-fr).
+> Ses décodages arrivent dans la même liste des décodages FT, donc tout ce qui
+> suit sur cette liste vaut pour eux.
+
 ---
 
 ## L'unicast et le multicast, en une minute
@@ -222,6 +227,35 @@ marche jamais de façon fiable, c'est deux logiciels sur un même port unicast.
 
 ---
 
+## Le tableau des décodages FT
+
+La liste **Decodes FT** (onglet Digital) réunit tous les décodeurs qui
+alimentent OpsLog — WSJT-X, JTDX, MSHV et celui d'OpsLog, affiché **OpsLog**.
+Un clic sur un en-tête trie, à l'intérieur de chaque période.
+
+**Colonnes** ouvre *Colonnes des décodages* : coche celles à afficher.
+**Message** est toujours là. La colonne **RX** (quel récepteur l'a entendu)
+n'apparaît que lorsque plus d'un décodeur alimente la liste.
+
+| Colonne | Ce qu'elle montre |
+|---|---|
+| **Dist** | la distance de ton carré au sien, dans ton unité de distance. Arrondie à l'unité : un carré à 4 caractères fait des dizaines de kilomètres de large. Demande ton propre locator |
+| **État** | l'État américain, avec un badge qui dit d'où il vient : **FCC** (la base de licences FCC ULS hors ligne), **ANNUAIRE** (QRZ.com / HamQTH, consulté cette session) ou **LOG** (l'État avec lequel cette station est déjà enregistrée) |
+| **Comté** | le comté américain, d'après la base ULS hors ligne une fois téléchargée (voir [Les comtés américains](Awards-fr#les-comtés-américains-cq-usa-ca)). En couleur quand c'est un comté qui te manque |
+| **Statut** | les badges : nouvelle entité, bande, mode, slot, locator, préfixe, État, zone, comté, **POTA** |
+
+**Une station qui t'appelle** reçoit un badge vert **pour toi** et une ligne
+verte. Elle s'affiche quels que soient les filtres : une réponse que personne ne
+voit, c'est un QSO que personne ne fait.
+
+**POTA** signifie que la station active un parc **que tu n'as jamais
+contacté**. Il s'affiche aussi sur les décodages FT8 / FT4 / FT2 : un décodage
+ne porte pas de parc, alors OpsLog cherche l'indicatif dans la liste en direct
+des activateurs — celle qui marque les spots du cluster — et la station n'a pas
+besoin d'être spottée sur le cluster.
+
+---
+
 ## L'appel automatique
 
 **Réglages → DXHunter → Appel automatique.** OpsLog répond tout seul à la
@@ -359,6 +393,8 @@ quoi que dise le journal.
 ---
 ## Apparenté
 
+- [Modes numériques dans OpsLog](Digital-Modes-in-OpsLog-fr) — le FT8/FT4/FT2,
+  le RTTY, le PSK et le WSPR intégrés
 - [Connexions](Connections-fr) — chaque ligne entrante et sortante, et ce que
   fait chaque service
 - [Bases du log](Logging-Basics-fr) — ce qui se passe quand un QSO arrive de

@@ -57,8 +57,14 @@ More detail: **[[Platforms]]**, and `BUILDING-MACOS.md` in the repository.
 
 ## First launch
 
-Whichever platform: you pick a **language** (English / French) and OpsLog
-creates its local database.
+Whichever platform: you pick a **language** from the five flags on the first
+screen — **English, French, German, Spanish or Dutch** — and OpsLog creates its
+local database. You can change it at any time in **Settings → General →
+Language**; it applies at once, no restart.
+
+The *What's new* notes and this manual exist in English and French. **Help →
+Manual (the wiki)** opens the French manual when the interface is French, the
+English one otherwise.
 
 > **Where is my data?** A `data/` folder holds everything — the SQLite config,
 > the local logbook, QSL templates, recordings, backups and the diagnostic log.

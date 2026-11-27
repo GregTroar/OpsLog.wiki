@@ -2,7 +2,7 @@
 
 > 🇫🇷 Cette page en français : **[Import et export ADIF](Import-and-Export-ADIF-fr)**
 
-OpsLog is **ADIF 3.1.7 compliant**: a full field dictionary, 30 promoted columns,
+OpsLog is **ADIF 3.1.8 compliant**: a full field dictionary, 30 promoted columns,
 a generic "extra fields" editor for anything not promoted, and standard/all
 export modes.
 
@@ -79,16 +79,69 @@ Any valid ADIF field OpsLog doesn't promote to a column is preserved in a per-QS
 **extras** store — editable later and re-exported intact. Nothing valid is
 dropped.
 
+### A tag given twice
+
+When a record carries the same tag twice and one value is the other cut short,
+the more precise one is kept. Swisslog writes `GRIDSQUARE` twice — the
+6-character locator, then the same square in 4 — and the 6-character one is
+what you get. Contacts imported before this was fixed got the 4-character
+locator: import the same file again with **Update duplicates** and the full
+locators are written back onto them.
+
+## ADIF Monitor
+
+**Settings → ADIF Monitor** imports contacts made in another program — fldigi,
+N1MM, VarAC — as if they had been logged here: same enrichment, same duplicate
+check. Tick **Enable ADIF monitor**, then:
+
+- **Add ADIF file…** — a file that program keeps appending to. A newly added
+  file starts from its current end: what is already in it is **not** imported,
+  only the contacts written after.
+- **Drop folders** (**Add folder…**) — every ADIF file dropped in the folder is
+  imported whole, then moved to its **Archive** folder (**Change** picks
+  another). For loggers that write a new file name each time. Each folder has its
+  own **Send to external services (not LoTW)** box.
+
+A contact arriving without a frequency takes the rig's — but only when the radio
+is on the band the record names. fldigi, for one, writes no frequency when it
+has no rig control.
+
+## ADIF POST
+
+**Settings → ADIF POST** sends each logged QSO to web addresses of your own — a
+club page, an award server, your site — the way Log4OM's ADIF POST does, so the
+settings written for Log4OM carry over. **Add** a connection, then fill in:
+
+| Field | |
+|---|---|
+| **Connection name** / **Enabled** | its name, and whether it is used |
+| **Target URL** | the address |
+| **Method** | POST or GET |
+| **Parameters** | **Key** / **Value** pairs; `<ADIF>` in a value stands for the QSO as ADIF |
+| **Expected answer if OK** | the text the server answers when it took the contact (`OK`); empty: any success |
+
+**Test with the last QSO** tries it. A refusal is logged and shown in the notice
+bar, so a wrong password does not fail silently all evening.
+
 ## Export
 
 - **Whole log**, **selected rows**, or the **filtered view** (no limit) — see
   [[Recent QSOs and Filters]].
 - **Standard** mode exports the common promoted fields; **All** mode also
   exports every extra field; **Choose fields…** opens a picker that separates
-  the official ADIF 3.1.7 fields (by category) from the OpsLog / non-standard
+  the official ADIF 3.1.8 fields (by category) from the OpsLog / non-standard
   tags actually present in your log, with All/None per group. Your selection is
   remembered.
 - **Cabrillo** export for contest submission.
+
+### Excel (.xlsx)
+
+**File → Export Excel (.xlsx)…** writes the whole log; right-click in Recent
+QSOs for **Export selected to Excel** or **Export filtered view to Excel (no
+limit)**. On an award's page, the **Excel** button exports the contacts behind
+that award, with the reference each one counts for, under the page's filters.
+A spreadsheet is for reading — sorting, printing a list for a club — not for
+moving a log: ADIF stays the way between loggers.
 
 ## Round-trip safety
 

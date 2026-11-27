@@ -18,6 +18,12 @@ l'onglet principal.
   compte comme confirmé partout, comme un *Y*.
 - Une colonne **Distance (km)** (aussi dans « déjà contacté ») est calculée
   depuis la paire de locators du QSO lui-même.
+- Une colonne **Indicatif du propriétaire** affiche l'ADIF `OWNER_CALLSIGN`
+  (masquée tant que tu ne la choisis pas dans **Colonnes**).
+- **Réglages → Général → Affichage fréquence** montre les fréquences
+  journalisées au hertz, **Hz (14.025.350)**, ou au kHz, **kHz (14.025)**, ici et
+  dans « déjà contacté ». Seul l'affichage change : le journal garde la fréquence
+  au hertz dans les deux cas.
 - Il n'y a **pas de filtres par en-tête de colonne** — ils ne cherchaient que
   dans les lignes affichées, ce qui faisait paraître absent un QSO plus ancien
   dans le log. Utilise le filtre avancé, qui interroge tout le journal.
@@ -178,3 +184,6 @@ Un mot simple correspond au **début** d'un indicatif : `4S` trouve 4S7AB.
 | `F?BPO` | F4BPO — `?` est exactement un caractère |
 
 `*` remplace n'importe quelle suite de caractères, `?` exactement un.
+
+Le **calendrier** à côté de la case de recherche affiche les QSO d'un jour
+(UTC), seul ou avec un indicatif. **Effacer** remet les deux à zéro.

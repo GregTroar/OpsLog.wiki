@@ -13,6 +13,11 @@ Marques :
   Allumer et éteindre l'amplificateur passe par les lignes de télécommande, donc
   cela demande la connexion **USB (ou RS-232)**, pas un pont réseau — le bouton
   ON fonctionne même quand l'ampli est éteint et n'annonce rien.
+
+  L'ancien **Expert 1K-FA** est dans la même liste, à 9600 bauds. Il parle un
+  autre dialecte et reste **expérimental** : sa prise en charge est écrite
+  d'après le document de protocole de SPE, donc un retour d'un possesseur est
+  bienvenu.
 - **ACOM** (500S / 600S / 700S / 1200S / 2020S) — série ou pont.
   OPERATE/STANDBY/OFF, puissance / ROS / température PA / bande / ventilation en
   direct. L'allumage, lui, dépend entièrement du **câble** : les entrées de
@@ -55,6 +60,14 @@ Marques :
   l'amplificateur lui-même est la liaison vers ce boîtier et porte des
   tensions qui détruiront une carte réseau : jamais dans un switch ni dans
   un PC.
+- **RF-KIT RF2K-S** — par son **API REST** (firmware 2.x), en HTTP simple sur
+  le port **8080** : marque *RF-KIT*, avec l'adresse IP de l'ampli.
+  OPERATE/STANDBY, les mesures (puissance directe et réfléchie, ROS,
+  température, tension, courant), les antennes **1 à 4** sélectionnables, et
+  le **reset d'erreur**. L'antenne externe est affichée, pas sélectionnée. Il
+  n'y a **pas de marche/arrêt** : l'API n'en a pas. Le suivi de bande est une
+  autre affaire — il reste sur la ligne RadioInfo *Ampli RF2K-S* des réglages
+  UDP, voir [Connexions](Connections-fr).
 
 Où apparaissent les contrôles :
 
@@ -208,6 +221,14 @@ nommés dans Station Control :
   relais** et **identifiant de session** ne sont nécessaires que si tu les as
   activés sur la page web de la carte — une carte d'usine n'a besoin ni de l'un
   ni de l'autre.
+- **Devantech ETH002 / ETH484 / ETH008 / ETH8020** (2, 4, 8 ou 20 relais,
+  LAN), par leur protocole TCP sur le port **17494** (écris `ip:port` dans Hôte
+  pour une carte déplacée ailleurs). Choisis le nombre de voies selon le
+  modèle. Le **mot de passe** n'est utile que si tu as mis un mot de passe TCP
+  sur la carte. Elle relit l'état de ses relais : les boutons suivent la carte.
+  OpsLog se connecte à chaque commande au lieu de garder la carte, qui accepte
+  peu de clients à la fois — sa propre page web et son appli téléphone
+  continuent de marcher.
 - **KMTronic USB** (1, 2, 4 ou 8 relais) — la cousine série de la carte WEB
   ci-dessus, sur un port COM à 9600 bauds. **Elle relit l'état de ses relais**,
   ce qu'aucune autre carte USB d'ici ne fait : les boutons suivent la carte même
@@ -461,7 +482,12 @@ de relais, voir [Connexions](Connections-fr).
 
 ---
 
-## Wattmètre (TelePost LP-100A)
+## Wattmètres
+
+**Réglages — Matériel — Wattmètres**, où la liste **Appareil** choisit le
+wattmètre.
+
+### TelePost LP-100A
 
 **Réglages — Matériel — Wattmètres.** Un port COM et une vitesse (115200, celle
 de l’appareil, non modifiable dessus) et OpsLog lit le LP-100A par son port USB :
@@ -481,6 +507,23 @@ n’a pas de commande pour *choisir* un mode.
 
 La puissance réfléchie et la perte de retour sont **déduites du ROS**, ce que
 l’appareil fait de toute façon dans l’autre sens : exact, pas une approximation.
+
+### MetroPWR FX773 / FX775
+
+Lu par son **port USB**, à **115200 bauds** sauf si tu as changé la vitesse sur
+l'appareil. Le wattmètre parle tout seul ; OpsLog ne fait qu'écouter.
+
+Il apparaît aux trois mêmes endroits que le LP-100A. La carte affiche la
+puissance directe **PEP** et **moyenne** (l'appareil mesure
+les deux à la fois, donc pas de bouton de mode), la puissance réfléchie, le
+**ROS**, la fréquence qu'il compte, la **voie** du coupleur (CH1 / CH2), sa
+tension d'**alimentation**, R / Z / X, et la position de ses deux commutateurs
+d'antenne, **A** et **B**.
+
+**Lecture seule.** OpsLog montre où sont les commutateurs et ne les bouge
+jamais : une antenne commutée sous puissance est la seule erreur coûteuse que
+puisse faire une liaison avec un wattmètre. Change-les sur l'appareil.
+
 ## Alimentation de laboratoire
 
 Réglages → **Alimentation**. Une alimentation programmable sur un port série qui

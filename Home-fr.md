@@ -54,7 +54,7 @@ sans programme de contrôle tiers entre les deux, à moins que tu n'en veuilles 
 | Opérer d'ailleurs | [Station distante](Remote-Station-fr) (ta radio à la maison, toi n'importe où) · [Icom distant par internet](Remote-Icom-over-the-Internet-fr) |
 | Chasser le DX | [Cluster DX et spots](DX-Cluster-and-Spots-fr) · [Cartes et antennes](Maps-and-Antennas-fr) |
 | Savoir quand la bande est ouverte | [Prédiction Voacap](Voacap-Prediction-fr) (bande × heure sur un trajet) · [Propagation (carte MUF)](Propagation-MUF-Map-fr) (le monde) |
-| Modes numériques | [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr) · [Connexions](Connections-fr) |
+| Modes numériques | [Modes numériques dans OpsLog](Digital-Modes-in-OpsLog-fr) (FT8/FT4/FT2, RTTY, PSK, WSPR intégrés) · [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr) · [Connexions](Connections-fr) |
 | Matériel de station | [Amplis et commutateurs](Amplifiers-and-Switches-fr) · [Audio et manipulateurs](Audio-and-Keyers-fr) |
 | Satellites | [Satellites](Satellites-fr) |
 | Événements et contests | [Contest](Contest-Logging-fr) · [Net Control](Net-Control-fr) · [Multi-opérateur en direct](Multi-Operator-Live-Status-fr) · [OpsLog On Air](OpsLog-On-Air-fr) |

@@ -49,6 +49,27 @@ Short contacts on the high bands still happen every day: sporadic E, side
 scatter, and simply because FT8 hears far below what a voice contact needs. None
 of that is modelled here, so nothing is claimed about it.
 
+## The propagation wheel pane
+
+The Main view can hold a **Propagation wheel** pane (Settings → General →
+*Main view*). It is not the MUF map: it is the [[Voacap Prediction]] for the
+station in the entry field — **short path only**, since a pane is one picture;
+the long path is on the Voacap tab. It needs your locator and a callsign.
+
+The **Wheel / Grid** switch in the pane header picks the shape, and the pane
+remembers its own choice apart from the tab's:
+
+- **Wheel** — the 24 hours round a clock face, hour 0 at the top and clockwise,
+  one ring per band with the highest band outside. A spoke marks the hour it is
+  now, and the middle names the best band to call on right now, with its
+  percentage. The ring of the band the radio is on is **outlined**, and the
+  band names are repeated at the foot of the wheel, so you do not have to
+  follow a ring round to find which band it is.
+- **Grid** — the same numbers as the band × hour table, shortened to fit the
+  pane: the colour without the figures.
+
+The colours mean what you chose on the Voacap tab.
+
 ## See also
 
 - [[Voacap Prediction]] — the other half of the question. The map answers

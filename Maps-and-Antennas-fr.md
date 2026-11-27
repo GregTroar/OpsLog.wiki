@@ -9,8 +9,9 @@ La vue principale est une **grille de volets configurable** — jusqu'à
 *Vue principale*. Les séparateurs se **glissent** (double-clic sur l'un pour
 égaliser sa ligne ou sa colonne), et chaque case prend son propre volet :
 
-la carte grand-cercle, la carte de locator (rues), la carte des décodages FT, la
-carte de propagation (MUF), la grille du cluster, la grille « déjà contacté »,
+la carte grand-cercle, la carte de locator (rues), la carte des décodages FT, le
+**globe**, la carte de propagation (MUF), la roue de propagation, la grille du
+cluster, la grille « déjà contacté »,
 les QSO récents, la watchlist, la liste des décodages FT, les contrôles
 **FlexRadio**, la console **Icom**, **Yaesu**, **Elecraft/Kenwood**,
 **SunSDR (TCI)** ou **distante**, ou le panneau **Net Control**.
@@ -51,6 +52,39 @@ contests* pour l'armer — les attaches se règlent avant.
 Une carte de rues OSM centrée sur le carré du correspondant — pratique pour les
 contacts locaux ou portables. Pas de clé d'API.
 
+## Carte des décodages FT
+
+Les carrés décodés en FT8/FT4, dessinés sur une carte. **Grey line**, un bouton
+à côté des fonds de carte, ajoute le terminateur jour/nuit et la bande
+crépusculaire — sur cette carte, il dit d'où viendront les prochaines stations.
+
+## Globe
+
+**Globe — spots en direct** est un volet de la vue principale, et aussi un
+onglet à part entière (**Outils → Globe**) quand la Terre doit avoir toute la
+fenêtre. Chaque spot du cluster en direct est un point sur une Terre en 3D,
+**coloré par bande** : un point par indicatif et par bande, donc une station
+entendue sur 20 m et sur 40 m fait deux points, disposés en éventail autour de
+son pays. Il montre les mêmes spots que la liste du cluster : les filtres de
+bande, de mode et de continent que tu y as réglés s'appliquent ici aussi.
+
+- **Glisse** pour tourner le globe, la **molette** pour zoomer. Survole un
+  point pour voir ses spots ; **double-clique** dessus pour mettre la radio sur
+  ce spot.
+- **Faire tourner** fait tourner la Terre doucement ; c'est éteint tant que tu
+  n'appuies pas.
+- **Imagerie satellite** habille le globe d'une Terre photographiée. Quand elle
+  ne se charge pas (*Imagerie indisponible*), la Terre vectorielle dessinée
+  prend le relais, et elle n'a besoin de rien sur le réseau.
+- **Centrer sur ma station** ramène ton côté de la planète — le globe s'ouvre
+  aussi dessus.
+- **Ancienneté des spots affichés** passe par 15, 30 et 60 minutes et **∞**
+  (tout ce que contient la liste du cluster). Les points anciens pâlissent
+  avant de partir.
+
+Le côté nuit suit le Soleil, avec un crépuscule dégradé, et les trajets sont
+tracés depuis ton QTH.
+
 ## Les rotors
 
 Une boussole azimutale équidistante où l'on **clique pour tourner** ; le cap
@@ -58,9 +92,12 @@ courant et la cible sont affichés. L'aiguille suit une antenne en rotation en
 douceur — OpsLog interroge plus vite pendant que la position change et se calme
 une fois l'antenne à l'arrêt.
 
-**Deux rotors** peuvent être configurés (deux pylônes, ou un Rotator Genius qui
-en pilote deux). Un sélecteur Rotor 1 / 2 apparaît sur la boussole ; OpsLog
-tourne et affiche celui que tu choisis.
+**Deux rotors** de n'importe quel type peuvent être configurés — deux pylônes,
+un ARCO et un Rotator Genius côte à côte, ou un Rotator Genius qui en pilote
+deux. Un sélecteur Rotor 1 / 2 apparaît sur la boussole ; OpsLog tourne et
+affiche celui que tu choisis. Ne règle chacun sur *Motorisée* que s'il porte
+l'Ultrabeam/SteppIR, pour que le boom et les tracés de diagramme n'apparaissent
+que pour celui-là.
 
 **Au clavier.** `Ctrl+F10` tourne l'antenne en trajet court vers la station qui
 est dans le formulaire de saisie, `Alt+F10` en trajet long — les touches de
@@ -77,6 +114,59 @@ dans Contrôle station. Lever l'antenne conserve le cap où elle est déjà : on
 touche pas à l'azimut » dans ce couple — OpsLog réaffirme donc le cap plutôt que
 d'envoyer l'antenne au nord. Pendant un passage satellite, c'est le suivi qui
 pilote l'axe — voir [Satellites](Satellites-fr).
+
+### AUTO : l'antenne suit la station
+
+La pastille **AUTO** de la boussole tourne l'antenne quand tu **quittes le champ
+indicatif** : le cap vers cette station est connu à ce moment-là, et quitter le
+champ, c'est le moment où tu t'es décidé pour elle. Clique sur la pastille pour
+l'allumer ou l'éteindre ; **clic droit** pour ses réglages :
+
+- **De combien de degrés** l'antenne doit être décalée avant de tourner — 15
+  par défaut, à peu près l'ouverture d'une yagi monobande. En dessous, elle
+  vise déjà la station, et un rotor qui part pour trois degrés ne fait qu'user
+  sa mécanique.
+- **Seulement sur les bandes qui ont un rotor** — pas de rotation sur une bande
+  dont l'antenne ne tourne pas. Une bande compte quand elle est cochée dans la
+  colonne **Rotor** de **Réglages → Bandes** (rien de coché = toutes les
+  bandes) ou quand elle fait partie des bandes du rotor actif (ci-dessous).
+
+Chaque rotor garde son propre interrupteur AUTO : un four square peut suivre
+chaque station pendant que la yagi de l'autre mât ne le fait pas. Si tu quittes
+le champ avant que la recherche ait trouvé un cap, la rotation part dès qu'il
+arrive. Quand AUTO ne tourne pas, le journal de diagnostic dit pourquoi.
+
+### Bandes et décalages par mât
+
+Dans **Réglages → Rotors**, chaque rotor a une rangée de **Bandes** : coche
+les bandes que couvrent ses antennes. Une bande n'appartient qu'à un rotor à la
+fois — celle d'un autre rotor affiche son nom, et un clic la déplace ici. À un
+**changement de bande**, la boussole passe au rotor qui porte la nouvelle
+bande ; deux mâts sur la même bande, c'est toujours toi qui choisis sur la
+boussole.
+
+Deux corrections, en degrés :
+
+- **Décalage °**, par rotor — l'écart entre ce que dit le contrôleur et là où
+  l'antenne pointe vraiment (un capteur monté de travers de quelques degrés, ou
+  PstRotator qui affiche un cap corrigé que le protocole ne transporte pas). Il
+  est ajouté à chaque lecture et retiré de chaque ordre.
+- **Un offset par bande**, dans la case sous chaque bande cochée, ajouté à
+  celui du rotor — pour un dipôle 40 m fixé à 90° de la tribande sur le même
+  mât, viser avec le dipôle veut dire tourner le mât vers là où le dipôle
+  regarde.
+
+### Présélections de rotor et widget compact
+
+Les **boutons de rotation rapide** du widget de rotor sont affichés à côté du
+cadran (Réglages → Rotors). Leurs azimuts sont au départ calculés depuis ton
+propre carré : ils visent donc ces régions **depuis ici** — modifie l'un ou
+l'autre champ, ou vide un nom pour retirer le bouton ; **Recalculer depuis mon
+carré** les remet à zéro.
+
+Le **mode compact** n'affiche que le cadran et les azimuts courte et longue
+distance ; les boutons de rotation rapide, la case d'azimut et Stop sont masqués,
+et tu tournes l'antenne depuis la pastille de cap du bandeau de saisie.
 
 ### Les types (Réglages → Rotator)
 

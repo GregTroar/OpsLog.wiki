@@ -93,6 +93,32 @@ Une mise en garde : si ton propre backend CAT *est* en TCI,
 ExpertSDR écoute probablement déjà sur 40001 sur ce PC — donne un autre port au
 serveur, ou partage en Hamlib. OpsLog signale le conflit.
 
+### Kenwood TS-2000 (TCP)
+
+Pour un logiciel qui sait parler à une radio mais pas à rigctld, le troisième
+**Protocole** est **Kenwood TS-2000 (TCP)**, sur `127.0.0.1:4533` par défaut.
+Le TS-2000 est le profil que presque tous les carnets et logiciels de modes
+numériques proposent. Dans le client, choisis un Kenwood TS-2000 sur un port
+réseau (TCP).
+
+Il répond à ce que ces logiciels demandent : les VFO A et B (`FA`, `FB`), la
+trame d'état (`IF`), le mode (`MD`), les VFO de réception et d'émission —
+`FT1`, c'est le split — le PTT (`TX` / `RX`), et `ID`, `AI`, `PS`. Tout le reste
+reçoit `?;`, la réponse de la radio elle-même, pour que le client n'attende pas
+la fin d'un délai.
+
+Le TS-2000 n'a pas de mode data, donc **un mode numérique se lit USB**. Un
+client qui réécrit ensuite le mode qu'on vient de lui donner — WSJT-X le fait à
+chaque émission — **n'est pas transmis à la radio** : un USB simple la ferait
+sortir de l'USB-D.
+
+### L'état d'émission est publié
+
+Un client rigctl qui demande `t` reçoit **1 pendant que la radio émet**, et le
+datagramme N1MM **RadioInfo** qu'envoie OpsLog ([Connexions](Connections-fr))
+porte **IsTransmitting** — un logiciel qui surveille la radio voit l'émission,
+pas seulement la fréquence.
+
 > Ne fais jamais pointer deux logiciels sur le même port COM. Si un autre
 > carnet ou WSJT-X ouvre directement le port de la radio pendant qu'OpsLog le
 > tient, tu récoltes des erreurs « port occupé », des trames CI-V corrompues et
@@ -109,6 +135,37 @@ verrouillée si tu choisis le mode bascule. Elle utilise la méthode PTT de
 Prends une touche que tu ne tapes jamais en journalisant — *Pause*, *Arrêt
 défil.*, ou une pédale mappée dessus. OpsLog l'intercepte, donc elle n'atterrit
 jamais dans un champ.
+
+## Macros radio
+
+Des boutons qui envoient **tes propres commandes CAT** — un filtre, une
+antenne, un réglage de menu, ce que dit le manuel de ta radio — par la liaison
+CAT qu'OpsLog tient déjà. OpsLog ne les interprète pas : c'est toi qui connais
+ta radio, lui ne fait que transporter les octets.
+
+Le bouton **Macros radio** de la barre d'outils (affiché quand le CAT est
+activé) ouvre le widget. **+** crée un bouton ; clic droit sur un bouton pour le
+modifier, le déplacer ou le supprimer. Dans l'éditeur :
+
+- **Libellé**, et une couleur.
+- **Commande** — une par ligne, dans la syntaxe de la radio : `FA00014074000;`
+  puis `MD3;` sur un Kenwood ou un Yaesu ; de l'hexa sur un Icom ou un Xiegu,
+  soit la commande nue (`1A 05 00 71 01`, encadrée pour toi), soit une trame
+  `FE FE … FD` complète. `{wait 500}` seul sur une ligne fait une pause de
+  500 ms.
+- **Tester** l'envoie et affiche ce que la radio a répondu (*Envoyé, pas de
+  réponse* quand elle ne répond rien, ce que font la plupart des commandes de
+  réglage).
+
+Les boutons sont gardés **par backend CAT**, dans chaque profil : une chaîne
+hexa Icom envoyée à une Flex, c'est du bruit ; changer de radio dans
+Réglages → CAT affiche donc les boutons de cette radio, et revenir retrouve les
+anciens intacts. Les deux liaisons Icom (USB et réseau) partagent un même jeu.
+
+Ils fonctionnent sur les backends Kenwood, Elecraft, Yaesu, Icom, Xiegu,
+FlexRadio et TCI ; sur les autres, le widget dit que le backend n'accepte pas de
+commandes brutes. Un Kenwood éteint reçoit quand même une macro, donc `PS1;`
+peut l'allumer.
 
 ## Le plan de bande, et le mode qui suit la fréquence
 

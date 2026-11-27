@@ -196,23 +196,32 @@ auto-refreshes the **award** stats.
 - **LoTW upload** goes through **TQSL** (ARRL's signer) — set the TQSL path and
   station location in Settings.
 
-### Locators — the square the other station signed
+### LoTW differences — what the other station signed
 
-With **Ask for the QSL details too** ticked, the LoTW report carries the grid
-square of the station location each contact was signed under. That is the square
-the ARRL counted, and it is often not the one in your log: a locator usually
-comes from a callbook, and QRZ or HamQTH describe where the licence HOLDER
-lives. ZB0/VA3ITA worked from Gibraltar is logged in his Canadian square; four
-Ukrainian stations all carry the same directory default.
+With **QSL details** ticked, the LoTW report carries the station location each
+contact was signed under: locator, state, county, CQ zone, ITU zone and IOTA.
+That is what the ARRL counted, and it is often not what is in your log: a
+locator usually comes from a callbook, and QRZ or HamQTH describe where the
+licence HOLDER lives. ZB0/VA3ITA worked from Gibraltar is logged in his Canadian
+square; four Ukrainian stations all carry the same directory default.
 
-After the download, **Locators** lists every contact where the two name a
-different square — compared on four characters, so a subsquare is not a
-disagreement. Nothing has been changed. Tick the rows to take LoTW's value and
-press the button; untick the one whose square you copied off the air yourself,
-because that one beats every directory including LoTW's.
+After the download, the QSL Manager shows a **LoTW differences (n)** button. It
+opens **one list** of every field where LoTW and your log disagree — each row
+names its **Field** and shows the value **Here** and the one at **LoTW**:
+
+- Filter by field — **All**, **Locator**, **State**, **County**, **CQ zone**,
+  **ITU zone**, **IOTA** — or look at them all together.
+- Locators are compared on four characters, so a subsquare is not a
+  disagreement.
+- A field that is **empty in your log is not listed**: it is not wrong, and
+  filling thousands of blanks is another job.
+- **Nothing is written by the download itself.** Tick the rows to take LoTW's
+  value and press **Take LoTW's (n)** — one button for all the fields at once.
+  Untick the one you copied off the air yourself, because that one beats every
+  directory including LoTW's.
 
 This is where a VUCC that reads 135 here and 127 on the ARRL's own page comes
-from.
+from — and, for the state and county rows, a WAS or a county award.
 
 ## Paper QSL: sent, received, and how
 

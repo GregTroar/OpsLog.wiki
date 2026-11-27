@@ -51,6 +51,29 @@ sporadique, diffusion latérale, et simplement parce que le FT8 entend bien en
 dessous de ce qu'exige un contact en phonie. Rien de cela n'est modélisé ici,
 donc rien n'en est affirmé.
 
+## Le volet roue de propagation
+
+La vue principale peut accueillir un volet **Roue de propagation** (Réglages →
+Général → *Vue principale*). Ce n'est pas la carte MUF : c'est la
+[prédiction Voacap](Voacap-Prediction-fr) pour la station saisie — **chemin
+court seulement**, parce qu'un volet est une seule image ; le chemin long est
+dans l'onglet Voacap. Il faut ton locator et un indicatif.
+
+Le sélecteur **Roue / Grille** de l'en-tête du volet choisit la forme, et le
+volet retient son propre choix, à part de celui de l'onglet :
+
+- **Roue** — les 24 heures autour d'un cadran, l'heure 0 en haut et dans le
+  sens des aiguilles d'une montre, un anneau par bande avec la plus haute à
+  l'extérieur. Un rayon marque l'heure qu'il est, et le centre donne la
+  meilleure bande pour appeler maintenant, avec son pourcentage. L'anneau de la
+  bande où est la radio est **entouré**, et les noms de bande sont répétés en
+  bas de la roue : pas besoin de suivre un anneau sur un quart de tour pour
+  savoir quelle bande c'est.
+- **Grille** — les mêmes chiffres que le tableau bande × heure, raccourci pour
+  tenir dans le volet : la couleur sans les nombres.
+
+Les couleurs veulent dire ce que tu as choisi dans l'onglet Voacap.
+
 ## Voir aussi
 
 - [Prédiction Voacap](Voacap-Prediction-fr) — l'autre moitié de la question. La

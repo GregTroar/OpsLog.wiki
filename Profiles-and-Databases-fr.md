@@ -22,7 +22,7 @@ distincts** :
 
 | Base | Contenu | Emplacement |
 |------|---------|-------------|
-| **Base de réglages** (`settings.db`, ou `opslog.db` sur les anciennes installations) | réglages, profils, radios et antennes, nœuds cluster, cache de recherche, listes de diplômes, modèles de QSL | toujours le fichier **SQLite local** sous `data/` |
+| **Base de réglages** (`settings.db`, ou `opslog.db` sur les anciennes installations) | réglages, profils, radios et antennes, nœuds cluster, cache de recherche, listes de diplômes, modèles de QSL | toujours un fichier **SQLite local** — sous `data/`, sauf si tu as choisi un autre endroit dans Réglages → Base de données |
 | **Journal** (`logbook.db`) | tes QSO | là où pointe le profil actif — un fichier SQLite local **ou** un MySQL partagé |
 
 Garder les réglages en local rend l'interface instantanée même quand le journal
@@ -127,6 +127,19 @@ file, et les deux arrivent au retour.
 C'est aussi ce qui alimente le
 [multi-opérateur en direct](Multi-Operator-Live-Status-fr).
 
+### Le chat entre opérateurs
+
+Sur un journal MySQL partagé, un bouton de **chat** (une bulle) apparaît dans la
+barre du haut, avec le nombre de messages non lus. Il ouvre un panneau **Chat**
+où chaque opérateur du même journal peut écrire aux autres, et une liste
+**En ligne** de ceux qui ont OpsLog ouvert dessus. C'est la base elle-même qui
+transporte les messages — chaque OpsLog y cherche les nouveaux toutes les
+quelques secondes — donc aucun serveur en plus à installer. Un opérateur muet
+depuis deux minutes sort de la liste en ligne.
+
+Le chat n'existe que sur un journal MySQL : sur un journal SQLite local il n'y a
+personne d'autre à qui parler, et le bouton ne s'affiche pas.
+
 ## Quand la base n’est pas joignable
 
 Sur un MySQL partagé, le réseau est sur le chemin critique de chaque écriture :
@@ -157,6 +170,18 @@ croire qu’un contact refusé a été sauvé serait pire que de le perdre.
 
 > C’est une affaire MySQL. Un journal SQLite local ne peut pas être hors ligne,
 > donc rien de tout cela ne s’applique.
+
+### Une base de réglages sur un disque pas encore prêt
+
+Si tu as mis la **base de réglages** sur un dossier synchronisé, un partage
+réseau ou un disque USB, ce disque peut ne pas être encore là dans les premières
+secondes après le démarrage de Windows — et OpsLog lancé à l'ouverture de session
+peut arriver avant lui. OpsLog **attend désormais jusqu'à 20 secondes** que le
+fichier apparaisse. S'il reste injoignable, OpsLog tourne **pour cette seule
+session** sur sa base par défaut et le dit à l'écran ; il **n'oublie jamais** où
+est ta base, donc rien n'est perdu et le lancement suivant réessaie ton fichier.
+Redémarre OpsLog une fois le disque disponible.
+
 ## Sauvegardes
 
 **Sauvegarde base + ADIF à la fermeture**, en option (Réglages → Sauvegarde).

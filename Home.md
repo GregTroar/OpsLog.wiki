@@ -51,7 +51,7 @@ third-party control program in between unless you want one.
 | Operate from elsewhere | [[Remote Station]] (your radio at home, you anywhere) · [[Remote Icom over the Internet]] |
 | Chase DX | [[DX Cluster and Spots]] · [[Maps and Antennas]] |
 | Know when the band is open | [[Voacap Prediction]] (band × hour for one path) · [[Propagation MUF Map]] (the world) |
-| Digital modes | [[Digital Modes and GridTracker]] · [[Connections]] |
+| Digital modes | [[Digital Modes in OpsLog]] (FT8/FT4/FT2, RTTY, PSK, WSPR built in) · [[Digital Modes and GridTracker]] · [[Connections]] |
 | Station hardware | [[Amplifiers and Switches]] · [[Audio and Keyers]] |
 | Satellites | [[Satellites]] |
 | Events & contests | [[Contest Logging]] · [[Net Control]] · [[Multi-Operator Live Status]] · [[OpsLog On Air]] |

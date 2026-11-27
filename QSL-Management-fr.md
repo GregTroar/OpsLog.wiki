@@ -208,22 +208,34 @@ de **diplômes**.
 - L'**envoi LoTW** passe par **TQSL** (le signataire de l'ARRL) — règle le
   chemin de TQSL et la station location dans les réglages.
 
-### Locators — le carré signé par la station d'en face
+### Écarts LoTW — ce que la station d'en face a signé
 
-Avec **Demander aussi les détails QSL**, le rapport LoTW porte le carré de la
-station location sous laquelle chaque contact a été signé. C'est le carré que
-l'ARRL a compté, et ce n'est souvent pas celui de ton journal : un locator vient
-en général d'un annuaire, et QRZ ou HamQTH disent où HABITE le titulaire de la
-licence. ZB0/VA3ITA, en activité depuis Gibraltar, est logué dans son carré
-canadien ; quatre stations ukrainiennes portent le même carré par défaut.
+Avec **Détails QSL** coché, le rapport LoTW porte la station location sous
+laquelle chaque contact a été signé : locator, état, comté, zone CQ, zone ITU et
+IOTA. C'est ce que l'ARRL a compté, et ce n'est souvent pas ce qu'il y a dans ton
+journal : un locator vient en général d'un annuaire, et QRZ ou HamQTH disent où
+HABITE le titulaire de la licence. ZB0/VA3ITA, en activité depuis Gibraltar, est
+logué dans son carré canadien ; quatre stations ukrainiennes portent le même
+carré par défaut.
 
-Après le téléchargement, **Locators** liste les contacts où les deux ne nomment
-pas le même carré — comparé sur quatre caractères, un sous-carré n'est donc pas
-un désaccord. Rien n'a été modifié. Coche les lignes pour prendre la valeur de
-LoTW et appuie sur le bouton ; décoche celle dont tu as copié le carré toi-même
-sur l'air, celle-là bat tous les annuaires, y compris celui de LoTW.
+Après le téléchargement, le gestionnaire QSL affiche un bouton
+**Écarts LoTW (n)**. Il ouvre **une seule liste** de tous les champs où LoTW et
+ton journal ne sont pas d'accord — chaque ligne nomme son **Champ** et montre la
+valeur **Ici** et celle de **LoTW** :
 
-C'est de là que vient un VUCC qui affiche 135 ici et 127 sur la page de l'ARRL.
+- Filtre par champ — **Tous**, **Locator**, **État**, **Comté**, **Zone CQ**,
+  **Zone ITU**, **IOTA** — ou regarde-les tous ensemble.
+- Les locators sont comparés sur quatre caractères : un sous-carré n'est donc
+  pas un désaccord.
+- Un champ **vide dans ton journal n'est pas listé** : il n'est pas faux, et
+  remplir des milliers de cases vides est un autre travail.
+- **Le téléchargement lui-même n'écrit rien.** Coche les lignes pour prendre la
+  valeur de LoTW et appuie sur **Prendre celui de LoTW (n)** — un seul bouton
+  pour tous les champs d'un coup. Décoche celle dont tu as copié la valeur toi-même
+  sur l'air, celle-là bat tous les annuaires, y compris celui de LoTW.
+
+C'est de là que vient un VUCC qui affiche 135 ici et 127 sur la page de l'ARRL —
+et, pour les lignes état et comté, un WAS ou un diplôme des comtés.
 
 ## QSL papier : envoyée, reçue, et comment
 

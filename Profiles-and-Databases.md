@@ -19,7 +19,7 @@ Since 0.21.0 the settings and the QSOs live in **separate files**:
 
 | Store | What | Where |
 |-------|------|-------|
-| **Settings database** (`settings.db`, or `opslog.db` on older installs) | settings, profiles, rigs/antennas, cluster nodes, lookup cache, award lists, QSL templates | always the **local SQLite** file under `data/` |
+| **Settings database** (`settings.db`, or `opslog.db` on older installs) | settings, profiles, rigs/antennas, cluster nodes, lookup cache, award lists, QSL templates | always a **local SQLite** file — under `data/`, unless you chose another place in Settings → Database |
 | **Logbook** (`logbook.db`) | your QSOs | where the active profile points — a local SQLite file **or** shared MySQL |
 
 Keeping the settings local means the UI is instant even when the logbook is a
@@ -115,6 +115,18 @@ both arrive when it comes back.
 
 This is also what powers [[Multi-Operator Live Status]].
 
+### Chat between operators
+
+On a shared MySQL logbook a **chat** button (a speech bubble) appears in the top
+bar, with a count of unread messages. It opens a **Chat** panel where every
+operator on the same log can write to the others, and an **Online** list of who
+has OpsLog open on it. The database itself carries the messages — each OpsLog
+checks it for new ones every few seconds — so there is no extra server to set
+up. An operator silent for two minutes drops off the online list.
+
+Chat only exists on a MySQL logbook: on a local SQLite log there is nobody else
+to talk to, and the button does not show.
+
 ## When the database cannot be reached
 
 On a shared MySQL the network is on the critical path of every write: lose it
@@ -143,6 +155,17 @@ contact was saved would be worse than losing it.
 
 > This is a MySQL matter. A local SQLite logbook cannot go offline, so none of
 > it applies.
+
+### A settings database on a drive that is not ready
+
+If you put the **settings database** on a synced folder, a network share or a
+USB disk, that drive may not be there yet in the first seconds after Windows
+starts — and OpsLog launched at logon can get there first. OpsLog now **waits up
+to 20 seconds** for the file to appear. If it still cannot be reached, OpsLog
+runs **this one session** on its default database and says so on screen; it
+**never forgets** where your database is, so nothing is lost and the next launch
+tries your file again. Restart OpsLog once the drive is available.
+
 ## Backups
 
 Optional **database + ADIF backup at shutdown** (Settings → Backup). Regardless,

@@ -26,6 +26,15 @@ node a colour repaints the spots already on screen, not only the ones that
 arrive next. A spot from a node you have since deleted keeps the colour it
 arrived with.
 
+### Connecting and disconnecting
+
+Above the spots, **Connect all** and **Disconnect all** act on every server at
+once, and each server has its own **pill**: its colour says whether it is
+connected, and a click drops or reopens that one session without opening
+Settings (the tooltip gives its state, retries, address and last error). A
+disconnected server keeps its pill, so it can be reconnected. The buttons and
+pills appear in the Cluster tab and in the Main-view cluster pane.
+
 ## Filter sidebar
 
 A show/hide **filter sidebar** (shared by the Cluster tab and the Main pane):
@@ -45,9 +54,8 @@ Each spot is coloured by **status** relative to your log:
   matrix badges, matching how DXCC counts.
 
 Click a spot to **tune the rig** (fills the callsign into the entry strip). A
-multi-band **Band Map** shows panadapter-style strips per band — its CW / data
-/ phone sub-bands use their own colour-blind-checked hues, and **Ctrl+↑ /
-Ctrl+↓** jumps to the next spot above/below the current frequency and tunes it.
+multi-band **Band Map** shows panadapter-style strips per band — see
+*The band map* below.
 
 **NEW ZONE** marks a CQ zone (WAZ) still missing. The badge carries the zone
 number, and says `ZONE BAND` when the zone is worked elsewhere but not on this
@@ -60,6 +68,30 @@ Settings → DXHunter turns the hunt off, as for parks, counties and squares.
 The entry strip's band matrix can also show the **ClubLog Most Wanted rank**
 (Settings → General): an `MW #rank` pill next to the entity name, personalised
 to your callsign, refreshed daily.
+
+## The band map
+
+Panadapter-style strips, one per band, in the **Band Map** tab and as a map
+docked beside the log. Its CW / data / phone sub-bands use their own
+colour-blind-checked hues, and **Ctrl+↑ / Ctrl+↓** jumps to the next spot
+above/below the current frequency and tunes it.
+
+| Control | What it does |
+|---|---|
+| **CHASE** | Shows only the spots there is a reason to work: new entity, band, mode or slot, a new prefix, square, county or state you chase, and your watch list. The rest are counted in the footer. On by default; click it to show every spot. |
+| **FIT** / **Fit to band** | Sizes the map to show the whole band edge to edge. |
+| **Hide FTx** | Hides every digital (FT8/FT4/JS8/…) spot on every band map. |
+
+**CHASE** and **FIT** are set separately for the Band Map tab and for the docked
+map: you can fit every column in the tab and keep the docked one zoomed. Both are
+remembered.
+
+Watch-list stations wear a bright **WL** badge on the map, on top of their own
+status colour.
+
+By default the cluster's filters narrow the band map too. Untick **Also filter
+the band map** in the cluster filter panel to narrow the list while the map keeps
+showing the whole band.
 
 ## Sending a spot
 
@@ -121,21 +153,67 @@ Two things keep a rule from becoming noise:
 - **Skip a station already worked** on that band and mode.
 
 Active alerts are a discreet **bell in the entry strip**; click it for the
-list. The rules are kept per machine, not in the logbook: they are about how
+**Recent alerts** list. Click an alert to tune the rig to that spot (frequency
+and mode) and fill the callsign; **Clear** empties the list. The rules are kept per machine, not in the logbook: they are about how
 you want to be interrupted, which is not a property of the log.
+
 ## Watch list
 
-The callsigns you are hunting, with the spots for each one underneath and what
-each spot is worth to you.
+**Tools → Watchlist…** opens it as a tab. The callsigns you are hunting, with
+the spots for each one underneath and what each spot is worth to you — the same
+NEW badges as the cluster, and **Needed!** or **Worked** per slot. A station
+being spotted wears **ON AIR**.
 
 - A bare entry matches **exactly** that call.
 - End it with `*` for a **family**: `VK9*` catches every VK9…, `RI0SP*` the
   expedition's portable forms.
+- Start it with `*` for every **prefixed form**: `*F4BPO` catches TM/F4BPO and
+  FM/F4BPO.
+- **Right-click a spot** in the cluster → **Add to the watch list**. A station
+  already watched says **Already on the watch list**.
+- The bell on an entry (**Alert me when this station is spotted**) sends it
+  through the normal alert path.
 - **Auto-add as contest**: any spotted callsign *containing* a text you give
   joins the watch list by itself, as a contest entry. Empty switches it off, and
   entries already collected stay.
 - A **contest station** is judged against the current **UTC day** — at 00:00 UTC
   every slot can be worked again.
+
+### Filters
+
+Beside the search and the **All / DX / Contest** chips, two pickers, **Bands** and
+**Modes**, each take several values: tick 15, 20 and 30 m and CW and FT8
+together. The bands offered are your own. Everything combines: a spot has to pass
+the family, the search, the modes and the bands.
+
+### Cleaning it automatically
+
+**Settings → DXHunter → Clean the watch list automatically**: a callsign that has
+been spotted and then stays quiet for the number of **days without a spot** you
+set is removed. One never spotted is kept. Off by default.
+
+### The docked widget and the badges
+
+The bell button in the top bar shows a **Watch list — on the air and needed**
+panel beside the entry form. It obeys the watch list's filters and the cluster's
+(its header says **filtered** when they hide something). Click a station to tune
+to it.
+
+Watched stations are also marked wherever they appear: a **WATCH** badge in the
+cluster list, a **WL** badge on the band map, and their own colour on the Flex
+panadapter.
+
+## DXpeditions
+
+**Tools → DXpeditions** opens two feeds side by side:
+
+- **Announced operations** — NG3K's ADXO list, each one judged against your log
+  with the same badge the cluster would give it (new DXCC, new band, …).
+  **Only what I need** hides the rest. A running operation wears **ON AIR**.
+- **DX news** — DX-World's headlines; the callsigns in a title are picked out.
+
+**Watch** adds an operation's callsigns to the watch list (**Watched** once
+done). **Refresh** reloads the feeds.
 
 ## Band openings
 
@@ -169,6 +247,9 @@ Spots are tagged with the park reference from pota.app, in a green POTA column,
 with a **NEW POTA** badge for a park you have not worked. Switch it off and the
 badge, the filter and the column all go — a spot that is both a new band and a
 new park then reads *NEW BAND* alone.
+
+**NEW POTA** means a park never worked in your log, and the FT8/FT4/FT2 decodes
+show it too, even when the station is not on the cluster.
 
 ## External spot sources
 

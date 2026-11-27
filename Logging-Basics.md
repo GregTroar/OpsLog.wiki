@@ -18,9 +18,20 @@ save. Fields: callsign, RST tx/rx, name, QTH, grid, band, mode, TX/RX frequency
   time you worked the station**, and for US calls the offline **FCC (ULS)**
   database fills state, county and a 6-character grid as you type. A real
   QRZ/HamQTH hit still wins.
+- For **Japanese** calls, the offline **licence register** fills the prefecture
+  and the JCC/JCG number when those fields are blank, for the date of the
+  contact. Download it in **Settings → Maintenance → Japanese licences
+  (JCC / JCG)**; **Fill Japanese QSOs** there completes the contacts already in
+  the log. A **ULS** or **JA REG** badge says a licence register knows the call.
 - A green **NEW** badge appears on the County field (Info / F2) when the US
   county has never been worked.
 - **ESC** clears the callsign (and stops CW).
+- The small **padlock** beside **Comment** and **Note** keeps that field from one
+  QSO to the next instead of clearing it — a comment that says SSTV, a note that
+  says "solar power", true for the whole session. Only the lock is remembered
+  across launches, never the text.
+- A button in the top bar (**Hide the QSO entry and widgets**) puts the whole
+  entry row away to give the log the room; the same button brings it back.
 - **F1–F5** select the five tabs of the details panel — Stats, Info, Awards,
   Me, Extended — as the tab labels show. **While the CW keyer or the voice
   keyer is running**, F1–F12 send your macros instead, and the tabs move to
@@ -129,6 +140,15 @@ editor — every ADIF field across tabs: QSO info, contacted station's details,
 award refs, QSL info, contest, sat/prop, my station, and a generic **extra
 fields** editor for any ADIF field not promoted to a column.
 
+### Invalid QSO
+
+On the editor's **QSL Info** tab, **Invalid QSO — counts for nothing** keeps the
+contact in the log but takes it out of every award, the band/mode matrix and
+worked-before (it writes ADIF `QSO_COMPLETE = N`). The contact stays listed,
+struck through, in Recent QSOs and worked-before — that row is where the box is
+unticked again. Only this box strikes a contact out: a QSL status of *Ignore or
+invalid* (the `I` Log4OM writes for a service it does not use) does not.
+
 ## Bulk operations
 
 Select rows in Recent QSOs (a **Select all** button takes every displayed row),
@@ -159,12 +179,19 @@ same day or same minute) and lets you pick which to delete.
   profile. It is labelled with the active profile's **name**, because every
   profile of one operator carries the same callsign; the callsign and the
   locator are in its tooltip.
+- The **8 m** band (40 MHz) is known to OpsLog and is in the band plan.
 
 ## Manual entry — logging from paper
 
 **Manual entry** holds the frequency, the band, the mode and both times, so you
 can type a contact off a sheet of paper while the radio stays where it is. Switch
 it off and everything follows the rig again.
+
+## The Programs menu
+
+The **Programs** menu lists the programs set up in **Settings → Autostart** for
+the active profile: click one to start it (▶) or stop it (■) by hand. **Start
+all** and **Stop all** act on the whole list, **Configure…** opens the settings.
 
 ## The widget strip, in your own order
 

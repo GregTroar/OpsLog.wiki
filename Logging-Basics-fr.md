@@ -22,9 +22,22 @@ commentaire et note.
   la base **FCC (ULS)** hors ligne remplit l'état, le comté et un locator de
   6 caractères pendant la frappe. Un vrai résultat QRZ/HamQTH l'emporte quand
   même.
+- Pour les indicatifs **japonais**, le **registre des licences** hors ligne
+  remplit la préfecture et le numéro JCC/JCG quand ces champs sont vides, à la
+  date du contact. Télécharge-le dans **Réglages → Maintenance → Licences
+  japonaises (JCC / JCG)** ; **Compléter les QSO japonais** y complète les
+  contacts déjà dans le journal. Un badge **ULS** ou **JA REG** signale qu'un
+  registre de licences connaît l'indicatif.
 - Un badge vert **NEW** apparaît sur le champ Comté (Info / F2) quand le comté
   US n'a jamais été travaillé.
 - **ÉCHAP** efface l'indicatif (et arrête la CW).
+- Le petit **cadenas** à côté de **Commentaire** et **Note** conserve ce champ
+  d'un QSO à l'autre au lieu de le vider — un commentaire qui dit SSTV, une note
+  qui dit « alimentation solaire », vrais pour toute la session. Seul le cadenas
+  est mémorisé d'un lancement à l'autre, jamais le texte.
+- Un bouton de la barre du haut (**Masquer la saisie QSO et les widgets**) range
+  toute la rangée de saisie pour laisser la place au journal ; le même bouton la
+  fait revenir.
 - **F1–F5** choisissent les cinq onglets du panneau de détails — Stats, Info,
   Diplômes, Moi, Étendu — comme l'indiquent les libellés. **Quand le
   manipulateur CW ou le manipulateur vocal tourne**, F1–F12 envoient tes macros
@@ -138,6 +151,16 @@ infos QSL, contest, satellite et propagation, ma station, plus un éditeur
 générique de **champs supplémentaires** pour tout champ ADIF qui n'a pas de
 colonne dédiée.
 
+### QSO invalide
+
+Dans l'onglet **Infos QSL** de l'éditeur, **QSO invalide — ne compte pour rien**
+garde le contact dans le journal mais le sort de tous les diplômes, de la
+matrice bande/mode et du « déjà contacté » (il écrit `QSO_COMPLETE = N` en
+ADIF). Le contact reste listé, barré, dans les QSO récents et le « déjà
+contacté » — c'est sur cette ligne qu'on décoche la case. Seule cette case retire
+un contact : un statut QSL *Ignorer ou invalide* (le `I` que Log4OM écrit pour un
+service qu'il n'utilise pas) ne le fait pas.
+
 ## Opérations en masse
 
 Sélectionne des lignes dans les QSO récents (un bouton **Tout sélectionner**
@@ -170,12 +193,21 @@ supprimer.
   dessus pour changer de profil. Elle porte le **nom** du profil actif, parce que
   tous les profils d'un même opérateur ont le même indicatif ; l'indicatif et le
   locator sont dans son infobulle.
+- La bande des **8 m** (40 MHz) est connue d'OpsLog et figure dans le plan de
+  bande.
 
 ## Saisie manuelle — journaliser depuis du papier
 
 La **saisie manuelle** fige la fréquence, la bande, le mode et les deux heures,
 pour que tu puisses taper un contact depuis une feuille pendant que la radio
 reste où elle est. Désactive-la et tout suit à nouveau la radio.
+
+## Le menu Programmes
+
+Le menu **Programmes** liste les programmes réglés dans **Réglages → Démarrage
+auto** pour le profil actif : clique-en un pour le lancer (▶) ou l'arrêter (■) à
+la main. **Tout lancer** et **Tout arrêter** agissent sur toute la liste,
+**Configurer…** ouvre les réglages.
 
 ## La bande de widgets, dans ton ordre
 
