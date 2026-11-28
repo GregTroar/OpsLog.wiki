@@ -99,3 +99,33 @@ sur QO-100 enregistre le contact en 13 cm des deux côtés.
 Dans les deux cas le poste affiche 2400,xxx MHz en émission et 10489,xxx MHz en
 réception, et les contrôles « déjà contacté » — fenêtre des décodages
 numériques, file d'attente, bandmap — jugent tous le contact sur 13 cm.
+
+## FlexRadio : pas de mètres en se connectant par l'IP publique de la radio
+
+La radio est trouvée, le CAT marche, mais la barre des mètres reste sur
+*No meters yet — waiting for the radio's UDP stream…*. En **SmartLink**, tout
+fonctionne.
+
+**Pourquoi.** Les mètres ne passent pas par la liaison TCP : la radio les
+envoie en UDP vers un port qu'OpsLog lui indique d'avance. Depuis un hôtel, un
+camping ou un partage 4G, le routeur devant ton PC réécrit ce port. OpsLog
+demande à un serveur STUN quel port public il a obtenu et c'est celui-là qu'il
+donne à la radio, ce qui suffit derrière la plupart des routeurs. Certains
+réseaux sont pourtant en **NAT symétrique** : ils tirent un nouveau port au
+hasard pour chaque destination, et le flux de la radio arrive sur un port où
+personne n'écoute. Rien côté PC ni côté station ne peut y remédier ; le log
+d'OpsLog écrit alors *symmetric NAT* en toutes lettres. SmartLink fonctionne
+parce que la radio répond là d'où vient le paquet au lieu d'un port annoncé
+d'avance.
+
+**Que faire, dans l'ordre :**
+
+1. **Passer par SmartLink** depuis ce genre de réseau.
+2. **Ou un VPN vers la station** (WireGuard sur le routeur, Tailscale…) : on se
+   connecte à l'adresse locale de la radio comme à la maison, avec
+   **Réglages → CAT → FlexRadio → MTU réseau** à **1200**. Plus aucun NAT entre
+   les deux, et les redirections de ports vers la radio peuvent être fermées.
+
+Côté station, un pfSense/OPNsense devant la radio a aussi besoin d'une règle
+NAT sortante en *port statique* pour l'UDP 4991 de la radio, sinon le flux part
+d'un port réécrit.

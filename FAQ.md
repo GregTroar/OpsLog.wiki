@@ -96,3 +96,31 @@ offset*, which on QO-100 files the contact as 13 cm both ways.
 With either route the rig reads 2400.xxx MHz on transmit and 10489.xxx MHz on
 receive, and the worked-before checks — the Digital decodes window, Wait &
 Pounce, the band map — all judge the contact on 13 cm.
+
+## FlexRadio: no meters when connecting by the radio's public IP
+
+The radio is found, CAT works, but the meter bar stays on *No meters yet —
+waiting for the radio's UDP stream…*. Over **SmartLink** everything works.
+
+**Why.** The meters do not travel on the TCP link: the radio streams them over
+UDP to a port OpsLog names in advance. From a hotel, a campsite or a 4G
+hotspot, the router in front of your PC rewrites that port. OpsLog asks a STUN
+server which public port it got and gives that one to the radio, which is
+enough behind most routers. Some networks, however, are a **symmetric NAT**:
+they pick a new random port for every destination, so the radio's stream lands
+on a port nobody listens on. Nothing on the PC or at the station can fix that;
+OpsLog's log then says *symmetric NAT* in so many words. SmartLink works
+because the radio answers wherever the packet came from instead of a port
+named in advance.
+
+**What to do, in order:**
+
+1. **Use SmartLink** from such a network.
+2. **Or a VPN to the station** (WireGuard on the router, Tailscale…): connect
+   to the radio's LAN address as at home, and set **Settings → CAT →
+   FlexRadio → Network MTU** to **1200**. No NAT stands in between any more, and
+   the port forwards to the radio can be closed.
+
+At the station side, a pfSense/OPNsense in front of the radio also needs a
+*static port* outbound NAT rule for the radio's UDP 4991, or the stream leaves
+from a rewritten port.
