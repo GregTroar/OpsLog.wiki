@@ -62,6 +62,30 @@ Décocher la case arrête tout envoi ; le badge passe OFFLINE.
 QRZ.com peut garder une image un court moment ; la page
 `https://onair.f4bpo.com/<INDICATIF>` montre toujours l’état actuel.
 
+## Chat OpsLog
+
+Un salon de discussion commun à tous les utilisateurs d’OpsLog, sur le même
+service que le badge.
+
+1. **Préférences → Services externes → OPSLOG ON AIR.**
+2. Cocher **Chat OpsLog avec tous les utilisateurs**. Aucune clé n’est
+   nécessaire.
+3. Un bouton globe apparaît dans l’en-tête ; il ouvre le panneau du chat et
+   affiche le nombre de messages non lus.
+
+Vous apparaissez sous l’**indicatif station** et le **nom d’opérateur** du
+profil actif. Les messages sont gardés 7 jours. Les indicatifs abusifs sont
+bannis du salon.
+
+> ⚠️ **Hébergé sur le serveur personnel de F4BPO.** Le chat (comme le badge On
+> Air) tourne sur un serveur personnel, fourni tel quel. Il peut être
+> interrompu, modifié ou **arrêté à l’avenir** sans préavis. Ne comptez pas
+> dessus pour quoi que ce soit d’important.
+
+Le chat multi-opérateur d’un carnet MySQL partagé
+([Multi-opérateur en direct](Multi-Operator-Live-Status-fr)) est une autre
+chose et continue de fonctionner sans lui.
+
 ## Pour les événements multi-opérateurs
 
 Un indicatif spécial avec plusieurs opérateurs sur un carnet partagé continue

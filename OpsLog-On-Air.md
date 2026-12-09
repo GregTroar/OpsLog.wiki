@@ -60,6 +60,27 @@ last QSO. Untick the box and nothing more is sent; the badge goes OFFLINE.
 QRZ.com may keep an image for a short while; the page
 `https://onair.f4bpo.com/<CALL>` always shows the current state.
 
+## OpsLog chat
+
+One chat room shared by every OpsLog user, on the same service as the badge.
+
+1. **Settings → External services → OPSLOG ON AIR.**
+2. Tick **OpsLog chat with every user**. No key is needed.
+3. A globe button appears in the header; it opens the chat panel and shows
+   how many messages you have not read.
+
+You appear as the **station callsign** and **operator name** of the active
+profile. Messages are kept for 7 days. Abusive callsigns are banned from the
+room.
+
+> ⚠️ **Hosted on F4BPO's own server.** The chat (like the On Air badge) runs on
+> a personal server, offered as is. It may be interrupted, changed or **shut
+> down in the future** without notice. Do not rely on it for anything that
+> matters.
+
+The multi-operator chat of a shared MySQL logbook ([[Multi-Operator Live Status]])
+is a different thing and keeps working without it.
+
 ## For multi-operator events
 
 A special-event call with several operators on a shared logbook keeps using
