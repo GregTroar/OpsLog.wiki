@@ -64,7 +64,7 @@ QRZ.com may keep an image for a short while; the page
 
 One chat room shared by every OpsLog user, on the same service as the badge.
 
-1. **Settings → External services → OPSLOG ON AIR.**
+1. **Settings → General.**
 2. Tick **OpsLog chat with every user**. No key is needed.
 3. A globe button appears in the header; it opens the chat panel and shows
    how many messages you have not read.

@@ -67,7 +67,7 @@ QRZ.com peut garder une image un court moment ; la page
 Un salon de discussion commun à tous les utilisateurs d’OpsLog, sur le même
 service que le badge.
 
-1. **Préférences → Services externes → OPSLOG ON AIR.**
+1. **Préférences → Général.**
 2. Cocher **Chat OpsLog avec tous les utilisateurs**. Aucune clé n’est
    nécessaire.
 3. Un bouton globe apparaît dans l’en-tête ; il ouvre le panneau du chat et
