@@ -222,6 +222,10 @@ Le **clic pour appeler** et le **Halt Tx** de GridTracker pilotent alors le
 décodeur intégré. GridTracker répond à l'adresse d'où viennent les paquets, et
 OpsLog garde ce socket ouvert et le lit.
 
+Un QSO terminé par le décodeur intégré part sur la même ligne, comme WSJT-X
+envoie les siens (QSO Logged et Logged ADIF) : GridTracker marque la station
+comme contactée.
+
 ### L'horloge
 
 Le FT8 demande une horloge de PC à environ une seconde près de celle des
@@ -322,6 +326,13 @@ la bande.
 - **Niveau audio TX**, la case de texte (Entrée émet, Échap arrête) et les
   **macros F1 à F12**, comme en RTTY. Dans les macros, `<CR>` est un retour à
   la ligne et `<LOG>` enregistre le QSO ; `*` est ton indicatif et `!` le sien.
+- **Émission à la frappe** (la case au-dessus du texte) : chaque touche part à
+  l'antenne pendant la frappe, et la porteuse reste en l'air entre deux
+  touches, en inversions d'attente, pour que le correspondant reste accroché.
+  **Entrée** envoie un retour à la ligne, **Envoyer** termine l'émission une
+  fois le texte parti, **Échap** coupe tout de suite. Une macro s'ajoute à
+  l'émission et la termine, sauf si elle contient `<HOLD>`. Le retour arrière
+  efface aussi chez le correspondant.
 
 ---
 

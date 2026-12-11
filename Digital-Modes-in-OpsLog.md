@@ -214,6 +214,10 @@ GridTracker's **click-to-call** and **Halt Tx** then drive the built-in
 decoder. GridTracker answers at the address the packets came from, and OpsLog
 keeps that socket open and reads it.
 
+A QSO the built-in decoder completes goes out on the same row, as WSJT-X
+sends its own (QSO Logged and Logged ADIF), so GridTracker marks the station
+worked.
+
 ### The clock
 
 FT8 needs the PC clock within about a second of everybody else. OpsLog measures
@@ -307,6 +311,11 @@ frequency.
 - **TX audio level**, the text field (Enter sends, Esc stops) and **macros F1
   to F12**, as in RTTY. In the macros, `<CR>` is a new line and `<LOG>` logs the
   QSO; `*` is your call and `!` his.
+- **Send on type** (the box above the text field): each key goes on the air as
+  you type, and the carrier stays up between keys, in idle reversals, so the
+  other station keeps its lock. **Enter** sends a new line, **Send** ends the
+  over once the text is out, **Esc** cuts it at once. A macro joins the over
+  and ends it, unless it holds `<HOLD>`. Backspace erases at the far end too.
 
 ---
 
