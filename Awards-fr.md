@@ -62,6 +62,61 @@ Une variante fait partie du JSON du diplôme : un diplôme à toi peut en avoir
 aussi — une liste `variants`, chacune nommant les bandes, modes ou émission
 qu'elle retient.
 
+### Les variantes dans le JSON
+
+Chaque entrée de `variants` est une vue. Toutes les clés sont facultatives sauf `code`.
+
+| Clé | Ce qu'elle fait |
+|---|---|
+| `code` | L'identifiant de la vue, affiché dans le sélecteur (`CW`, `20M`, `5BEADX100`…). Comparé sans tenir compte de la casse. |
+| `name` | Le libellé affiché à la place du code. |
+| `bands` | Seules ces bandes comptent (`["40m","20m"]`). |
+| `emission` | Seules ces classes de mode comptent : `CW`, `PHONE`, `DIGITAL`. |
+| `modes` | Seuls ces modes ADIF comptent (`["FT8","RTTY"]`). |
+| `prop_mode` | Seuls ces modes de propagation ADIF comptent (`SAT`, `EME`, `MS`…), comparés au PROP_MODE du QSO sans tenir compte de la casse. Un QSO sans PROP_MODE mais avec un nom de satellite compte comme `SAT`. |
+| `confirm` | Remplace les sources de confirmation du diplôme pour cette vue : `lotw`, `qsl`, `eqsl`, `qrzcom`, `hamlog`, `custom`. |
+| `count_band_slots` | Compte référence × bande au lieu des références : la même référence sur 20 et 40 m compte deux fois. |
+| `count_mode_slots` | La même chose sur les trois classes de mode (CW, Phone, Digital). |
+| `threshold` | Utilisé seulement avec un comptage par cases : le nombre de références voulues sur CHAQUE bande (ou classe de mode). |
+| `threshold_bands` | Les bandes auxquelles `threshold` s'applique. Vide = les bandes de la vue. |
+| `grant_code` | Le ou les codes de crédit ADIF qui marquent un QSO soumis (S) ou accordé (G) pour cette vue, séparés par des virgules (`DXCC_BAND,DXCC_20M`). |
+
+Une variante ne peut que **restreindre** le diplôme : `bands`, `emission`, `modes`
+et `prop_mode` sont croisés avec les listes du diplôme, jamais ajoutés.
+
+**`threshold` n'est pas un objectif sur une vue ordinaire.** Il fixe le
+dénominateur d'une vue comptée en cases : le 5BDXCC, c'est
+`count_band_slots: true`, `threshold: 100` et les cinq bandes dans
+`threshold_bands`, soit 500 cases. Sur une vue qui compte simplement les
+références, il n'a aucun effet, et le total affiché est la taille de la liste.
+Un palier « 35 sur 52 » ne peut pas encore s'exprimer.
+
+**Les dates.** `valid_from` / `valid_to` existent sur le diplôme (les QSO hors de
+la fenêtre ne comptent pas) et sur chaque référence (elle n'existait pas avant
+ou après cette date : une entité DXCC supprimée, c'est son `valid_to`). Il n'y a
+pas de date sur une variante.
+
+**Les boutons de mode** (Tous / CW / Phone / Digital) disparaissent quand une
+variante est choisie, volontairement : la variante dit déjà quels modes comptent.
+
+Au lieu d'écrire les vues habituelles à la main, un diplôme peut les déclarer en
+un seul bloc `endorsements`, et OpsLog les construit :
+
+```json
+"endorsements": {
+  "prefix": "DXCC",
+  "modes": true,
+  "bands": ["160m","80m","40m","30m","20m","17m","15m","12m","10m","6m"],
+  "band_slot_codes": true,
+  "five_band": { "bands": ["80m","40m","20m","15m","10m"], "threshold": 100 },
+  "satellite": true
+}
+```
+
+`prefix` donne les codes de crédit (`DXCC_MODE`, `DXCC_BAND`…), `modes` les vues
+CW, Phone et Digital, `bands` une vue par bande, `five_band` la vue 5 bandes,
+`triple_play` les trois modes comptés en cases, `satellite` la vue SAT.
+
 ## W, C, V — et S, G
 
 Chaque case de la matrice porte une lettre :

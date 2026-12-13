@@ -59,6 +59,60 @@ says which modes count, and *DXCC CW* filtered on Phone means nothing.
 A variant is part of the award's JSON, so an award of your own can have them
 too — a list of `variants`, each naming the bands, modes or emission it keeps.
 
+### Variants in the JSON
+
+Each entry of `variants` is one view. Every key is optional except `code`.
+
+| Key | What it does |
+|---|---|
+| `code` | The view's identifier, shown in the selector (`CW`, `20M`, `5BEADX100`…). Matched case-insensitively. |
+| `name` | The label shown instead of the code. |
+| `bands` | Only these bands count (`["40m","20m"]`). |
+| `emission` | Only these mode classes count: `CW`, `PHONE`, `DIGITAL`. |
+| `modes` | Only these ADIF modes count (`["FT8","RTTY"]`). |
+| `prop_mode` | Only these ADIF propagation modes count (`SAT`, `EME`, `MS`…), compared case-insensitively with the QSO's PROP_MODE. A QSO with no PROP_MODE but a satellite name counts as `SAT`. |
+| `confirm` | Replaces the award's confirmation sources for this view: `lotw`, `qsl`, `eqsl`, `qrzcom`, `hamlog`, `custom`. |
+| `count_band_slots` | Counts reference × band instead of references: the same reference on 20 and 40 m is two. |
+| `count_mode_slots` | The same over the three mode classes (CW, Phone, Digital). |
+| `threshold` | Only used with a slot count: the number of references wanted on EACH band (or mode class). |
+| `threshold_bands` | The bands that `threshold` applies to. Empty means the view's own bands. |
+| `grant_code` | The ADIF credit code(s) that mark a QSO as submitted (S) or granted (G) for this view, comma-separated (`DXCC_BAND,DXCC_20M`). |
+
+A variant can only **narrow** the award: `bands`, `emission`, `modes` and
+`prop_mode` are intersected with the award's own lists, never added to them.
+
+**`threshold` is not a goal on an ordinary view.** It sets the denominator of a
+slot-counted view — 5BDXCC is `count_band_slots: true`, `threshold: 100`,
+`threshold_bands` the five bands, so 500 slots. On a view that counts plain
+references it has no effect, and the total shown is the size of the reference
+list. A "35 of 52" level cannot be expressed yet.
+
+**Dates.** `valid_from` / `valid_to` exist on the award (QSOs outside the window
+do not count) and on each reference (the reference did not exist before or
+after that date — a deleted DXCC entity is its `valid_to`). There is no date on
+a variant.
+
+**The mode buttons** (All / CW / Phone / Digital) are hidden while a variant is
+selected, on purpose: the variant already says which modes count.
+
+Instead of writing the usual views by hand, an award can declare them in one
+`endorsements` block, and OpsLog builds them:
+
+```json
+"endorsements": {
+  "prefix": "DXCC",
+  "modes": true,
+  "bands": ["160m","80m","40m","30m","20m","17m","15m","12m","10m","6m"],
+  "band_slot_codes": true,
+  "five_band": { "bands": ["80m","40m","20m","15m","10m"], "threshold": 100 },
+  "satellite": true
+}
+```
+
+`prefix` gives the credit codes (`DXCC_MODE`, `DXCC_BAND`…), `modes` the CW,
+Phone and Digital views, `bands` one view per band, `five_band` the 5-band view,
+`triple_play` the three modes counted in slots, `satellite` the SAT view.
+
 ## W, C, V — and S, G
 
 Each cell of the matrix carries a letter:
