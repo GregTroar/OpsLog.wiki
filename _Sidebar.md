@@ -47,6 +47,14 @@
 - [[QSL Card Designer]]
 - [[QSL Labels]]
 
+**Settings**
+- [[Settings Reference]]
+- [User](Settings-Reference-User)
+- [Software](Settings-Reference-Software)
+- [Data, sync and maintenance](Settings-Reference-Data)
+- [Radio, keyer and antennas](Settings-Reference-Radio)
+- [Amplifier, audio and decoders](Settings-Reference-Station-Hardware)
+
 **Reference**
 - [[Settings and Data]]
 - [[Security]]
@@ -102,6 +110,14 @@
 - [Gestion des QSL](QSL-Management-fr)
 - [Créateur de cartes QSL](QSL-Card-Designer-fr)
 - [Étiquettes QSL](QSL-Labels-fr)
+
+**Réglages**
+- [Référence des réglages](Settings-Reference-fr)
+- [Utilisateur](Settings-Reference-User-fr)
+- [Logiciel](Settings-Reference-Software-fr)
+- [Données, synchro et maintenance](Settings-Reference-Data-fr)
+- [Radio, manipulateur et antennes](Settings-Reference-Radio-fr)
+- [Amplificateur, audio et décodeurs](Settings-Reference-Station-Hardware-fr)
 
 **Référence**
 - [Réglages et données](Settings-and-Data-fr)
