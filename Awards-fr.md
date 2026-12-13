@@ -80,21 +80,68 @@ Chaque entrée de `variants` est une vue. Toutes les clés sont facultatives sau
 | `threshold` | Utilisé seulement avec un comptage par cases : le nombre de références voulues sur CHAQUE bande (ou classe de mode). |
 | `threshold_bands` | Les bandes auxquelles `threshold` s'applique. Vide = les bandes de la vue. |
 | `grant_code` | Le ou les codes de crédit ADIF qui marquent un QSO soumis (S) ou accordé (G) pour cette vue, séparés par des virgules (`DXCC_BAND,DXCC_20M`). |
+| `count_by` | L'unité de compte : `["band"]`, `["mode"]` ou les deux. Absente, la vue hérite de celle du diplôme. Remplace les deux clés `count_*_slots`, qui restent lues. |
+| `where` | Des conditions AJOUTÉES à celles du diplôme (voir plus bas). |
+| `scope_rules` | Des exceptions de dates AJOUTÉES après celles du diplôme. |
+| `goal` | Remplace l'objectif du diplôme pour cette vue. |
+| `station` | Remplace la règle de station du diplôme pour cette vue. |
+| `valid_from` / `valid_to` | Restreignent la fenêtre du diplôme : le début le plus tardif et la fin la plus précoce gagnent. |
 
 Une variante ne peut que **restreindre** le diplôme : `bands`, `emission`, `modes`
 et `prop_mode` sont croisés avec les listes du diplôme, jamais ajoutés.
 
-**`threshold` n'est pas un objectif sur une vue ordinaire.** Il fixe le
-dénominateur d'une vue comptée en cases : le 5BDXCC, c'est
+**`threshold`** fixe la barre d'une vue comptée en cases : le 5BDXCC, c'est
 `count_band_slots: true`, `threshold: 100` et les cinq bandes dans
-`threshold_bands`, soit 500 cases. Sur une vue qui compte simplement les
-références, il n'a aucun effet, et le total affiché est la taille de la liste.
-Un palier « 35 sur 52 » ne peut pas encore s'exprimer.
+`threshold_bands` : cent sur CHAQUE bande, pas cinq cents au total. Les niveaux
+comme « 35 sur 52 » s'écrivent dans un `goal` (plus bas).
 
 **Les dates.** `valid_from` / `valid_to` existent sur le diplôme (les QSO hors de
-la fenêtre ne comptent pas) et sur chaque référence (elle n'existait pas avant
-ou après cette date : une entité DXCC supprimée, c'est son `valid_to`). Il n'y a
-pas de date sur une variante.
+la fenêtre ne comptent pas), sur chaque référence (elle n'existait pas avant ou
+après cette date : une entité DXCC supprimée, c'est son `valid_to`), sur une
+variante (qui restreint celle du diplôme) et dans `scope_rules` (une fenêtre
+pour certains contacts ou certaines références seulement). Toujours écrites
+`AAAA-MM-JJ`.
+
+### Les règles dans le JSON
+
+Tout ce qu'écrivent les onglets Règles, Objectif et Vues est du JSON ordinaire
+sur le diplôme, donc un fichier de diplôme peut le porter. Un export est écrit
+en `"version": 2`.
+
+```json
+"where": [
+  { "field": "prop_mode", "op": "ne", "value": "RPT" },
+  { "any_of": [
+      { "field": "my_state", "op": "eq", "value": "NY" },
+      { "field": "my_state", "op": "eq", "value": "NJ" } ] }
+],
+"scope_rules": [
+  { "when": [{ "field": "band", "op": "eq", "value": "6m" }], "valid_from": "1992-07-10" },
+  { "when": [{ "field": "band", "op": "eq", "value": "6m" }], "refs": ["AV","SO"], "valid_from": "2007-11-24" }
+],
+"station": { "same": "my_dxcc" },
+"count_by": ["band"],
+"goal": {
+  "basis": "confirmed",
+  "levels": [ { "name": "Medalla", "threshold": 35 }, { "name": "Placa", "threshold": 0 } ],
+  "steps":  [ { "from": 100, "every": 25, "to": 300 } ],
+  "require": [
+    { "label": "EA, EA6, EA8, EA9", "refs": ["EA","EA6","EA8","EA9"] },
+    { "min": 100, "each_band": ["80m","40m","20m","15m","10m"] }
+  ]
+}
+```
+
+| Clé | Valeurs |
+|---|---|
+| `op` | `eq`, `ne`, `in`, `not_in`, `empty`, `not_empty`, `matches`, `not_matches`. `value` est une chaîne ou une liste. `any_of` contient des conditions dont une seule doit être vraie. |
+| `station.same` | `my_dxcc`, `my_state`, `my_cnty`, `station_callsign`. `station.radius_mi` est la règle de distance. |
+| `goal.basis` | Ce qui compte pour l'objectif : `worked`, `confirmed` (par défaut), `validated`, `granted`. Absent de l'éditeur : JSON seulement. |
+| `require[]` | `refs`, `min`, `group`, `min_modes`, `min_bands`, `each_band`, `each_mode`, `each_group`, `label` — voir *Onglet 5 — Objectif*. |
+
+Sur une **référence**, trois clés s'ajoutent au code et au nom : `matchers`
+(une liste de `{ "field", "match_by": "pattern" | "callparts" | "list",
+"pattern", "list" }`), `replaces` (une liste de codes) et `required` (`true`).
 
 **Les boutons de mode** (Tous / CW / Phone / Digital) disparaissent quand une
 variante est choisie, volontairement : la variante dit déjà quels modes comptent.
@@ -308,11 +355,35 @@ Diplômes. C'est la même fenêtre.
 
 À gauche, la liste de tes diplômes, triée par code, avec une pastille verte
 quand le diplôme est valide. Un badge **local** signale un diplôme qui est à toi
-et qu'OpsLog ne livre pas. En bas de la liste, **Nouveau diplôme**.
+et qu'OpsLog ne livre pas. En bas de la liste, **Nouveau diplôme**, et à côté
+**Modèle…**, qui fait partir le nouveau diplôme d'un modèle plutôt que d'une
+page blanche :
 
-À droite, cinq onglets. Chacun répond à une question différente et ils sont dans
+| Modèle | Ce qu'il te donne |
+|---|---|
+| **Diplôme à liste** | Une liste de références lue par code dans un champ du QSO — la forme de la plupart des diplômes régionaux. |
+| **Diplôme sur un champ** | Pas de liste : toute valeur trouvée dans le champ compte (références dynamiques). |
+| **Par bande** | Un diplôme à liste compté une fois par bande (référence × bande). |
+| **Un seul pays** | Un diplôme à liste compté pour une seule origine : les contacts faits depuis une entité DXCC, les autres mis de côté. |
+
+À droite, huit onglets. Chacun répond à une question différente et ils sont dans
 l'ordre où on en a besoin. Une ligne sous les onglets rappelle à tout moment ce
 que l'onglet courant décide.
+
+| Onglet | La question qu'il règle |
+|---|---|
+| 1 Infos diplôme | Ce qu'est le diplôme, et quels contacts sont seulement regardés |
+| 2 Type de diplôme | D'où vient la référence dans un contact |
+| 3 Confirmation | Ce qui vaut preuve |
+| 4 Règles | Quels contacts comptent, à quelles dates, depuis quelle station |
+| 5 Objectif | Ce qui fait le diplôme : unité, niveaux, paliers, exigences |
+| 6 Vues | Les vues proposées dans le panneau : par bande, par mode, satellite |
+| 7 Références | La liste à collectionner |
+| 8 Test | Pourquoi un contact compte ou pas — un indicatif, ou tout le journal |
+
+Les onglets 1 à 3 et 7 suffisent pour la plupart des diplômes. Les onglets 4 à 6
+servent aux diplômes dont le règlement dit plus que « contacter chaque
+référence de la liste ».
 
 ---
 
@@ -399,7 +470,127 @@ répond ailleurs. Valeur vide = tout contenu non vide confirme.
 
 ---
 
-### Onglet 4 — Références : la liste à collectionner
+### Onglet 4 — Règles : quels contacts, quelles dates, quelle station
+
+Infos diplôme donne au diplôme UNE fenêtre et un jeu de bandes et de modes. Les
+vrais règlements sont souvent plus fins, et cet onglet les dit.
+
+**Conditions** — des tests sur le contact, qui doivent tous être vrais. Chaque
+ligne est un champ, un opérateur et une ou plusieurs valeurs :
+
+| Opérateur | Le contact compte quand le champ… |
+|---|---|
+| `=` eq / `∈` in | vaut l'une des valeurs |
+| `≠` ne / `∉` not_in | ne vaut aucune des valeurs |
+| `∅` empty | est vide |
+| `≠ ∅` not_empty | contient quelque chose |
+| `~` matches / `!~` not_matches | correspond (ou non) à l'une des regex |
+
+Le champ peut être n'importe quel champ ADIF, y compris ceux qu'OpsLog range
+dans les extras, et les champs de ta propre station : `my_dxcc`, `my_state`,
+`my_cnty`, `my_grid`, `station_callsign`. Les valeurs sont comparées sans tenir
+compte de la casse. Exemples : pas de contacts via relais (`prop_mode` ≠ `RPT`),
+seulement les contacts qui portent les deux locators (`gridsquare` non vide),
+seulement les contacts faits depuis un État (`my_state` = `NY`). Un contact
+refusé par une condition est hors périmètre, et l'éditeur de QSO dit quelle
+condition l'a refusé.
+
+**Exceptions de dates** — quand les dates du diplôme ne sont pas les mêmes pour
+tout. Le TPEA compte à partir du 1ᵉʳ mars 1979, mais sur 6 m seulement à partir
+du 10 juillet 1992, et pour sept provinces sur 6 m seulement à partir du
+24 novembre 2007. Chaque ligne nomme :
+
+- les **références** concernées (vide = toutes),
+- les **conditions** des contacts concernés (`band` = `6m`),
+- ses propres dates **du** / **au** — ou **exclues** : ces contacts ne comptent
+  jamais pour ces références.
+
+Quand plusieurs lignes s'appliquent, la **plus précise** gagne : une ligne qui
+nomme des références l'emporte sur une qui n'en nomme pas, puis celle qui a le
+plus de conditions. Deux lignes qui visent les mêmes contacts et les mêmes
+références avec des dates différentes sont refusées à l'enregistrement : l'une
+des deux est une erreur. Les dates propres d'une référence s'appliquent en plus.
+
+**Station** — d'où les contacts ont été faits.
+
+- **rayon (mi)** — chaque contact doit être fait à moins de cette distance d'un
+  même lieu : la règle des 50 miles du DXCC, du WAS et du WAZ. Le lieu est le
+  locator depuis lequel la plupart de tes contacts ont été faits
+  (MY_GRIDSQUARE) ; un contact fait plus loin est mis de côté. Un journal qui
+  n'enregistre jamais MY_GRIDSQUARE n'a aucune règle appliquée.
+- **même** — le diplôme compte pour UNE origine : une entité DXCC (`my_dxcc`),
+  un État, un comté ou un indicatif de station. L'EADX100 veut des contacts
+  faits depuis l'Espagne ; un journal qui contient des années dans deux pays,
+  c'est deux demandes. Le panneau Diplômes affiche alors un sélecteur
+  d'**origine**, réglé par défaut sur l'origine que portent la plupart de tes
+  contacts ; les contacts des autres origines sont comptés et mis de côté, et
+  le panneau dit combien. Quand un contact n'a pas de MY_DXCC, OpsLog le déduit
+  de l'indicatif de station.
+
+---
+
+### Onglet 5 — Objectif : ce qui fait le diplôme
+
+Sans objectif, un diplôme, c'est « toutes les références de la liste ». Un
+objectif dit ce que l'organisateur demande vraiment.
+
+**Unité de compte** — ce que vaut un « point » : une **référence** (par
+défaut), une **référence × bande** (la même référence sur 20 et 40 m compte
+deux fois), une **référence × mode** (CW, Phone et Digital comptés à part), ou
+les deux.
+
+**Niveaux** — les grades du diplôme, chacun avec un nom et un seuil : Medalla à
+35, Placa à 52. Un seuil de **0** veut dire toute la liste, et un seuil négatif
+la liste moins autant (le DXCC Honor Roll, c'est « tous sauf neuf »). Le panneau
+montre chaque niveau atteint ou non.
+
+**Paliers** — les endossements : *de* 100, *tous les* 25, *à* 300 (vide = sans
+fin). Le panneau montre le prochain à atteindre.
+
+**Exigences** — des conditions d'obtention en plus du total. Chaque ligne peut
+dire :
+
+| Champ | Sens |
+|---|---|
+| **réf.** | Ces références doivent toutes faire partie de celles comptées (EA, EA6, EA8, EA9). |
+| **min** | Au moins ce nombre de références (0 = toutes, ou tout le groupe)… |
+| **Groupe** | …dans ce groupe de la liste… |
+| **min modes** / **min bandes** | …chacune tenue dans au moins ce nombre de classes de mode, ou sur ce nombre de bandes. |
+| **chaque bande** / **chaque mode** | …et ce minimum atteint sur chacune de ces bandes, ou dans chacune de ces classes (5-Band DXCC : 100 sur chacune des cinq bandes). |
+| **par groupe** | …dans chaque groupe de la liste (un par zone d'indicatif, un par région). |
+| **libellé** | La ligne que le panneau affiche pour elle. |
+
+Le panneau liste chaque exigence remplie ou non, et ce qui manque encore. Une
+référence cochée **Obligatoire** dans l'onglet Références est aussi une
+exigence, sans avoir à l'écrire ici. Le diplôme est **complet** quand chaque
+niveau demandé et chaque exigence sont remplis.
+
+---
+
+### Onglet 6 — Vues : par bande, par mode, satellite
+
+Les vues sont ce que le sélecteur à côté du diplôme propose dans le panneau —
+*Mixed*, *CW*, *20M*, *SAT*… —, chacune recalculant toute la page sur les
+contacts qu'elle retient. Une vue ne peut que **restreindre** le diplôme : moins
+de bandes, moins de modes, une fenêtre plus courte, jamais plus.
+
+Le tableau a une ligne par vue : son **code**, les **bandes**, **classes** de
+mode (CW, PHONE, DIGITAL), **modes** et **PROP_MODE** qu'elle retient, et une
+**barre** — le nombre voulu sur chaque bande ou classe, pour une vue 5 bandes.
+Trois boutons écrivent les lignes habituelles à ta place et ne touchent jamais à
+une vue déjà là :
+
+- **par bande** — une vue par bande que compte le diplôme (les bandes HF s'il ne
+  les restreint pas),
+- **par mode** — CW, Phone et Digital,
+- **satellite** — les contacts avec PROP_MODE SAT (ou un nom de satellite).
+
+Une vue *Mixed* est ajoutée avec la première générée. L'enregistrement refuse
+une vue sur une bande ou un mode que le diplôme lui-même ne compte pas.
+
+---
+
+### Onglet 7 — Références : la liste à collectionner
 
 En haut : le **nombre de références**, puis quatre outils.
 
@@ -441,18 +632,31 @@ raison d'être d'une date de fin plutôt que d'une suppression.
 | **Motif (regex)** | Sa regex à elle, en mode *ref regex*. En mode *call parts*, le champ s'appelle **Morceaux d'indicatif** et attend `suffix1=D,E`. |
 | **Locator** | Son carré, quand le diplôme travaille sur une position. |
 | **Valide du / au** | Sa propre fenêtre. Vide = celle du diplôme. |
+| **Obligatoire** | Le diplôme n'est pas complet sans cette référence (voir Objectif). |
+| **remplace** | Les codes auxquels cette référence prend un contact quand elle le revendique : la Sicile remplace l'Italie, donc un contact sicilien compte pour la Sicile et pas deux fois. Un code absent de la liste est refusé à l'enregistrement. |
+| **Revendique** | Des lignes qui permettent à la référence de revendiquer des contacts **elle-même**, quoi qu'ait trouvé la règle du diplôme : un champ, puis *pattern* (une regex — `^IT9` sur `call` pour la Sicile), *callparts* (`digit=9`, `suffix1=D,E`, voir son chapitre) ou *list* (des valeurs à trouver dans ce champ — une liste d'indicatifs, par exemple). Les revendications passent après la règle du diplôme et ses replis, et une référence attribuée à la main l'emporte toujours sur tout. |
 
 ---
 
-### Onglet 5 — Test : pourquoi ça ne compte pas
+### Onglet 8 — Test : pourquoi ça ne compte pas
 
-Tu tapes un indicatif, il rejoue **toute la chaîne** sur tes QSO avec lui et dit
-où elle s'est arrêtée : hors périmètre, champ vide, aucun candidat, ambigu,
-référence forcée à la main. Chaque règle apparaît dans l'ordre, avec la valeur
-qu'elle a lue et la référence qu'elle a retenue — **avec son nom**, pas
-seulement son code.
+**Un indicatif.** Tu tapes un indicatif, il rejoue **toute la chaîne** sur tes
+QSO avec lui et dit où elle s'est arrêtée : hors périmètre (et quelle condition
+ou exception de dates l'a refusé), champ vide, aucun candidat, ambigu,
+revendiqué par une référence, référence forcée à la main. Chaque règle apparaît
+dans l'ordre, avec la valeur qu'elle a lue et la référence qu'elle a retenue —
+**avec son nom**, pas seulement son code. Celui-ci teste le diplôme
+**enregistré** : enregistre avant de tester.
 
-Il teste le diplôme **enregistré** : enregistre avant de tester.
+**Tout le journal.** Le bouton de droite applique le diplôme **tel qu'il est
+dans l'éditeur, non enregistré**, à tout ton journal, et range les contacts en
+quatre comptes : hors champ, avec référence, sans référence, ambigus — plus le
+nombre de références différentes atteintes. Clique un compte pour voir quelques
+contacts, et clique un contact pour qu'il soit expliqué comme ci-dessus. C'est
+la façon de voir ce que fait une nouvelle condition ou une nouvelle exception de
+dates **avant** de la garder. La règle de station ne fait partie d'aucun des
+deux tests : elle s'applique dans le panneau Diplômes, qui montre les contacts
+qu'elle a mis de côté.
 
 ---
 
@@ -465,7 +669,26 @@ destiné au dépôt d'OpsLog.
 
 **Tous les diplômes** : *Tout exporter* et *Importer* déplacent le lot entier.
 Rien n'est remplacé sans ton accord — un import qui trouve un code déjà présent
-te propose de le mettre **en copie** à côté du tien.
+te propose de garder le tien, de le remplacer, ou de mettre le sien **en
+copie** à côté du tien. Avant que tu choisisses, il montre ce que le
+remplacement changerait : les réglages qui diffèrent, les références ajoutées,
+retirées et modifiées, ou *identique au vôtre*. Il prévient quand le tien porte
+tes propres modifications, qu'un remplacement perd.
+
+**L'enregistrement vérifie le diplôme** et refuse, en disant pourquoi :
+
+- une date qui n'est pas écrite AAAA-MM-JJ,
+- une condition avec un opérateur inconnu ou une regex cassée,
+- un niveau plus haut que ce que la liste peut jamais donner,
+- un code obligatoire ou remplacé qui n'est pas dans la liste,
+- une vue sur une bande ou un mode que le diplôme ne compte pas,
+- deux exceptions de dates sur les mêmes contacts avec des dates différentes.
+
+Un **import** est vérifié de la même façon, et plus strictement encore : une clé
+qu'OpsLog ne connaît pas est refusée avec sa place exacte dans le fichier
+(`awards[0].def.variants[1].treshold: unknown field`) au lieu d'être ignorée en
+silence — une clé mal orthographiée, c'est un diplôme qui compte autre chose que
+ce que son auteur a écrit.
 
 **Dossier awards** ouvre l'endroit où chaque diplôme que tu crées est enregistré
 en JSON.
@@ -488,14 +711,41 @@ référence est écrite dans le QTH.
 4. **Confirmation** : coche ce que l'organisateur accepte.
 5. **Références** : *Coller / CSV*, une ligne par référence. Si une référence a
    disparu, mets sa date de fin en 7ᵉ colonne au lieu de l'omettre.
-6. **Enregistrer**, puis **Test** sur un indicatif dont tu connais la réponse.
-7. Le panneau Diplômes affiche le nouveau. S'il reste des contacts non
+6. **Test → Tout le journal** avant d'enregistrer : les quatre comptes disent
+   tout de suite si la règle trouve ce que tu attends. Beaucoup de contacts
+   *sans référence*, c'est en général le mauvais champ ; des *ambigus*, deux
+   noms qui se recouvrent.
+7. **Enregistrer**, puis **Test** sur un indicatif dont tu connais la réponse.
+8. Le panneau Diplômes affiche le nouveau. S'il reste des contacts non
    attribués, le bouton **Références manquantes** les liste.
 
 Deux pièges qui valent la lecture du chapitre suivant : un nom cherché dans un
 champ libre doit être un **mot entier** (sinon *Asago* se trouve à l'intérieur
 de *Takaasago*), et quand deux références correspondent, c'est la plus longue
 qui gagne.
+
+### Exemple travaillé — un diplôme avec niveaux, exception de dates et règle de station
+
+Le genre de règlement pour lequel existent les onglets Règles et Objectif — un
+diplôme à l'espagnole : *« Contacter les provinces espagnoles depuis l'Espagne.
+Medalla à 35, Placa à 52. Les contacts sur 6 m ne comptent qu'à partir du
+10 juillet 1992. Les contacts via relais ne comptent pas. »*
+
+1. **Modèle… → Un seul pays** : un diplôme à liste, *même* = `my_dxcc` déjà
+   réglé.
+2. **Type de diplôme** et **Références** comme d'habitude : le code de province
+   lu dans STATE, les 52 provinces collées.
+3. **Règles → Conditions** : `prop_mode` `≠` `RPT`.
+4. **Règles → Exceptions de dates** : réf. vide, condition `band` `=` `6m`,
+   du `1992-07-10`.
+5. **Objectif → Niveaux** : *Medalla* 35, *Placa* 0 (0 = toute la liste).
+6. **Test → Tout le journal** : les contacts via relais et ceux sur 6 m avant
+   1992 tombent *hors champ*, chacun expliqué d'un clic. (La règle de station
+   ne fait pas partie du test : elle s'applique dans le panneau.)
+7. Enregistrer. Le panneau montre Medalla et Placa atteints ou non, et un
+   sélecteur d'origine si ton journal contient des contacts depuis plus d'un
+   pays, avec le nombre de contacts mis de côté parce qu'ils ont été faits
+   d'ailleurs.
 
 ## Comment fonctionne la reconnaissance
 
