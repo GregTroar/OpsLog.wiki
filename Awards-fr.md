@@ -514,13 +514,13 @@ des deux est une erreur. Les dates propres d'une référence s'appliquent en plu
 **Station** — d'où les contacts ont été faits.
 
 - **rayon (mi)** — chaque contact doit être fait à moins de cette distance d'un
-  même lieu : la règle des 50 miles du DXCC, du WAS et du WAZ. Le lieu est le
+  même lieu : la règle des 50 miles du WAS et du WAZ, 200 km pour le VUCC. Le lieu est le
   locator depuis lequel la plupart de tes contacts ont été faits
   (MY_GRIDSQUARE) ; un contact fait plus loin est mis de côté. Un journal qui
   n'enregistre jamais MY_GRIDSQUARE n'a aucune règle appliquée.
 - **même** — le diplôme compte pour UNE origine : une entité DXCC (`my_dxcc`),
-  un État, un comté ou un indicatif de station. L'EADX100 veut des contacts
-  faits depuis l'Espagne ; un journal qui contient des années dans deux pays,
+  un État, un comté ou un indicatif de station. Le DXCC et l'EADX100 veulent des contacts
+  faits depuis une seule entité (l'Espagne pour l'EADX100) ; un journal qui contient des années dans deux pays,
   c'est deux demandes. Le panneau Diplômes affiche alors un sélecteur
   d'**origine**, réglé par défaut sur l'origine que portent la plupart de tes
   contacts ; les contacts des autres origines sont comptés et mis de côté, et

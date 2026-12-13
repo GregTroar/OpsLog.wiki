@@ -494,12 +494,12 @@ same contacts and the same references with different dates are refused on save
 **Station** — where the contacts were made from.
 
 - **Radius (mi)** — every contact must be made within this distance of one
-  location: the 50-mile rule of DXCC, WAS and WAZ. The location is the locator
+  location: the 50-mile rule of WAS and WAZ, 200 km for VUCC. The location is the locator
   most of your contacts were made from (MY_GRIDSQUARE); a contact made further
   away is set aside. A log that never records MY_GRIDSQUARE has no rule applied.
 - **Same** — the award counts for ONE origin: one DXCC entity (`my_dxcc`), one
-  state, one county or one station callsign. The EADX100 wants contacts made
-  from Spain; a log holding years in two countries is two applications. The
+  state, one county or one station callsign. DXCC and the EADX100 want contacts made
+  from one entity (Spain for the EADX100); a log holding years in two countries is two applications. The
   Awards panel then shows an **origin** selector, set by default to the origin
   most of your contacts carry; contacts from the other origins are counted and
   set aside, and the panel says how many. When a contact has no MY_DXCC, OpsLog
