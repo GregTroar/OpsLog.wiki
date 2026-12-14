@@ -205,15 +205,16 @@ panadapter.
 
 ## DXpeditions
 
-**Tools → DXpeditions** opens two feeds side by side:
+**Tools → DXpeditions** lists NG3K's ADXO announced operations, each one judged
+against your log with the same badge the cluster would give it (new DXCC, new
+band, …). **Only what I need** hides the rest. A running operation wears
+**ON AIR**.
 
-- **Announced operations** — NG3K's ADXO list, each one judged against your log
-  with the same badge the cluster would give it (new DXCC, new band, …).
-  **Only what I need** hides the rest. A running operation wears **ON AIR**.
-- **DX news** — DX-World's headlines; the callsigns in a title are picked out.
+The DX-World news column is gone for now: the site no longer lets programs
+read its feed.
 
 **Watch** adds an operation's callsigns to the watch list (**Watched** once
-done). **Refresh** reloads the feeds.
+done). **Refresh** reloads the list.
 
 ## Band openings
 
