@@ -138,10 +138,66 @@ en `"version": 2`.
 | `station.same` | `my_dxcc`, `my_state`, `my_cnty`, `station_callsign`. `station.radius_mi` est la règle de distance. |
 | `goal.basis` | Ce qui compte pour l'objectif : `worked`, `confirmed` (par défaut), `validated`, `granted`. Absent de l'éditeur : JSON seulement. |
 | `require[]` | `refs`, `min`, `group`, `min_modes`, `min_bands`, `each_band`, `each_mode`, `each_group`, `label` — voir *Onglet 5 — Objectif*. |
+| `goal.min_bands` | Une référence ne compte dans l'en-tête, le badge et les niveaux qu'une fois tenue sur ce nombre de bandes. 5BEADX100 : `"min_bands": 5` avec des niveaux à 100, 125… Diplômes comptés par référence seulement. |
 
 Sur une **référence**, trois clés s'ajoutent au code et au nom : `matchers`
 (une liste de `{ "field", "match_by": "pattern" | "callparts" | "list",
 "pattern", "list" }`), `replaces` (une liste de codes) et `required` (`true`).
+
+### Toutes les clés, en une table
+
+Un fichier d'export est `{ "version": 2, "awards": [ { "def": {…}, "references": [ … ] } ] }`.
+
+**`def` — le diplôme**
+
+| Clé | Type | Sens |
+|---|---|---|
+| `code`, `name`, `description`, `url`, `ref_url` | texte | Identité. `code` est unique. |
+| `valid` | booléen | Le diplôme est en service. |
+| `valid_from`, `valid_to` | `AAAA-MM-JJ` | Les contacts hors de la fenêtre ne comptent pas. |
+| `annual_reset` | booléen | Le diplôme repart chaque année (choix de la période). |
+| `type` | `QSOFIELDS` (défaut), `DXCC`, `REFERENCE`, `GRID` | D'où vient la référence. |
+| `field` | champ du QSO | Le champ lu : `dxcc`, `state`, `cnty`, `region`, `iota`, `pota_ref`, `sig_info`, `qth`, `note`, `callsign`, `grid`, `cqz`, `ituz`, `cont`, `prefix`… tout champ ADIF, promu ou non. |
+| `match_by` | `code` (défaut), `description`, `pattern`, `refpattern`, `callparts` | Comment le champ est comparé à la liste : le code, le nom de la référence, le `pattern` du diplôme, le `pattern` propre à chaque référence seulement, ou un morceau de l'indicatif. |
+| `exact_match` | booléen | Le champ entier doit valoir le code ; sinon le code peut se trouver dedans. |
+| `pattern` | regex | Expression régulière du diplôme ; le groupe 1 est la référence. |
+| `leading_str`, `trailing_str`, `prefix` | texte | Retirés avant la comparaison / ajouté devant ce qui a été trouvé. |
+| `or_rules` | liste | Règles de repli essayées dans l'ordre quand la principale ne trouve rien : `{ field, match_by, pattern, exact_match, prefix }`. |
+| `dynamic` | booléen | Pas de liste fixe : toute valeur trouvée compte (POTA, SOTA…). |
+| `dxcc_filter` | liste de numéros | Seulement les contacts de ces entités. |
+| `valid_bands` | liste | Seulement ces bandes : `"160m"`, `"20m"`, `"2m"`, `"70cm"`… |
+| `emission` | liste | `CW`, `PHONE`, `DIGITAL`. |
+| `prop_mode` | liste | Modes de propagation ADIF (`SAT`, `EME`…). |
+| `confirm` | liste | Ce qui rend un contact Confirmé : `lotw`, `qsl`, `eqsl`, `qrzcom`, `hamlog`, `custom`. |
+| `validate` | liste | Ce qui le rend Validé : les mêmes sources plus `credit` (CREDIT_GRANTED porte un des `grant_codes`). Une seule suffit : `["credit","lotw"]` veut dire l'un ou l'autre. |
+| `grant_codes` | texte | Codes de crédit ADIF, séparés par des virgules, lus pour Soumis et Accordé. |
+| `include_deleted` | booléen | Diplômes d'entités : compter les entités supprimées. |
+| `count_by` | `["band"]`, `["mode"]`, les deux | Unité de compte ; absent = une par référence. |
+| `where` | conditions | Toutes doivent être vraies (voir `op` plus haut). |
+| `scope_rules` | liste | Exceptions de dates, voir plus bas. |
+| `station` | `{ same, radius_mi }` | D'où les contacts ont été faits, voir plus bas. |
+| `goal` | objet | Ce qui fait gagner le diplôme, voir plus haut. |
+| `variants` | liste | Vues, voir *Les variantes dans le JSON*. |
+| `ref_display` | `ref`, `name`, `both` | Ce qu'affiche la colonne du diplôme dans la grille des QSO. |
+
+**`references[]` — la liste**
+
+| Clé | Type | Sens |
+|---|---|---|
+| `code`, `name` | texte | La référence et sa description. |
+| `dxcc` / `dxcc_list` | numéro / liste | L'entité (ou les entités) de la référence ; un contact d'une autre entité ne la prend pas. Donne aussi la colonne Préfixe. |
+| `group`, `subgrp` | texte | Regroupement libre, lu par `require.group` et `each_group`. |
+| `pattern` | regex | L'expression régulière propre à la référence. `^(OU\|OR)$` accepte deux graphies d'une province. |
+| `valid` | booléen | `false` retire la référence de la liste. |
+| `valid_from`, `valid_to` | `AAAA-MM-JJ` | La référence n'a existé qu'alors (le `valid_to` d'une entité supprimée). |
+| `matchers`, `replaces`, `required` | | Voir plus haut. |
+
+**Points fins**
+
+- `matches` / `not_matches` prennent une **expression régulière**, pas une sous-chaîne. Elle est insensible à la casse et non ancrée : `"/MM"` trouve le suffixe n'importe où dans l'indicatif ; écrire `"/MM$"` pour la fin seulement.
+- `scope_rules` : pour chaque contact, la règle **la plus précise** qui s'applique **remplace** les dates du diplôme, dans les deux sens. Ce n'est pas une restriction en plus. Une règle qui nomme des `refs` l'emporte sur une qui n'en nomme pas, puis celle qui a le plus de conditions, puis la dernière. `"exclude": true` fait que les contacts qu'elle nomme ne comptent jamais. La fenêtre propre à la référence s'applique toujours par-dessus.
+- `station.same` découpe le journal selon ce champ (`my_dxcc`, `my_state`, `my_cnty`, `station_callsign`) et calcule le diplôme pour **une** valeur. Par défaut c'est celle que portent le plus de contacts, et on peut la changer au-dessus de la table. Les contacts où le champ est **vide** sont rattachés à la valeur en vigueur, et le panneau dit combien. Ceux qui ont **une autre** valeur sont écartés, et comptés aussi.
+- `station.radius_mi` est une distance depuis votre locator, appliquée en plus de `same` : les deux doivent être vraies.
 
 **Les boutons de mode** (Tous / CW / Phone / Digital) disparaissent quand une
 variante est choisie, volontairement : la variante dit déjà quels modes comptent.

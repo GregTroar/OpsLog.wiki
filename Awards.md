@@ -133,10 +133,66 @@ an award file can carry it. An export is written as `"version": 2`.
 | `station.same` | `my_dxcc`, `my_state`, `my_cnty`, `station_callsign`. `station.radius_mi` is the distance rule. |
 | `goal.basis` | What counts towards the goal: `worked`, `confirmed` (default), `validated`, `granted`. Not in the editor: JSON only. |
 | `require[]` | `refs`, `min`, `group`, `min_modes`, `min_bands`, `each_band`, `each_mode`, `each_group`, `label` — see *Tab 5 — Goal*. |
+| `goal.min_bands` | A reference counts towards the header, the badge and the levels only once held on this many bands. 5BEADX100: `"min_bands": 5` with levels at 100, 125… Reference-counted awards only. |
 
 On a **reference**, three keys go with the code and the name: `matchers` (a
 list of `{ "field", "match_by": "pattern" | "callparts" | "list", "pattern",
 "list" }`), `replaces` (a list of codes) and `required` (`true`).
+
+### Every key, in one table
+
+An export file is `{ "version": 2, "awards": [ { "def": {…}, "references": [ … ] } ] }`.
+
+**`def` — the award**
+
+| Key | Type | Meaning |
+|---|---|---|
+| `code`, `name`, `description`, `url`, `ref_url` | text | Identity. `code` is unique. |
+| `valid` | bool | The award is in use. |
+| `valid_from`, `valid_to` | `YYYY-MM-DD` | Contacts outside the window do not count. |
+| `annual_reset` | bool | The award restarts every year (period picker). |
+| `type` | `QSOFIELDS` (default), `DXCC`, `REFERENCE`, `GRID` | Where the reference comes from. |
+| `field` | QSO field | The field read: `dxcc`, `state`, `cnty`, `region`, `iota`, `pota_ref`, `sig_info`, `qth`, `note`, `callsign`, `grid`, `cqz`, `ituz`, `cont`, `prefix`… any ADIF field, promoted or not. |
+| `match_by` | `code` (default), `description`, `pattern`, `refpattern`, `callparts` | How the field is compared with the list: the code, the reference's name, the award `pattern`, each reference's own `pattern` only, or a piece of the callsign. |
+| `exact_match` | bool | The whole field must equal the code; otherwise the code may be found inside it. |
+| `pattern` | regex | Award-level regular expression; group 1 is the reference. |
+| `leading_str`, `trailing_str`, `prefix` | text | Stripped before matching / added in front of what was found. |
+| `or_rules` | list | Fallback rules tried in order when the main one finds nothing: `{ field, match_by, pattern, exact_match, prefix }`. |
+| `dynamic` | bool | No fixed list: any value found counts (POTA, SOTA…). |
+| `dxcc_filter` | list of numbers | Only contacts with these entities. |
+| `valid_bands` | list | Only these bands: `"160m"`, `"20m"`, `"2m"`, `"70cm"`… |
+| `emission` | list | `CW`, `PHONE`, `DIGITAL`. |
+| `prop_mode` | list | ADIF propagation modes (`SAT`, `EME`…). |
+| `confirm` | list | What makes a contact Confirmed: `lotw`, `qsl`, `eqsl`, `qrzcom`, `hamlog`, `custom`. |
+| `validate` | list | What makes it Validated: the same sources plus `credit` (CREDIT_GRANTED carries one of `grant_codes`). Any one is enough: `["credit","lotw"]` is either. |
+| `grant_codes` | text | ADIF credit codes, comma-separated, read for Submitted and Granted. |
+| `include_deleted` | bool | Entity awards: count the deleted entities. |
+| `count_by` | `["band"]`, `["mode"]`, both | Counting unit; absent = one per reference. |
+| `where` | conditions | Every one must hold (see `op` above). |
+| `scope_rules` | list | Date exceptions, see below. |
+| `station` | `{ same, radius_mi }` | Where the contacts were made from, see below. |
+| `goal` | object | What earns the award, see above. |
+| `variants` | list | Views, see *Variants in the JSON*. |
+| `ref_display` | `ref`, `name`, `both` | What the QSO grid's award column shows. |
+
+**`references[]` — the list**
+
+| Key | Type | Meaning |
+|---|---|---|
+| `code`, `name` | text | The reference and its description. |
+| `dxcc` / `dxcc_list` | number / list | The entity (or entities) the reference belongs to; a contact from another entity does not match it. Also gives the Prefix column. |
+| `group`, `subgrp` | text | Free grouping, used by `require.group` and `each_group`. |
+| `pattern` | regex | The reference's own regular expression. `^(OU\|OR)$` accepts two spellings of one province. |
+| `valid` | bool | `false` hides the reference from the list. |
+| `valid_from`, `valid_to` | `YYYY-MM-DD` | The reference existed only then (a deleted entity's `valid_to`). |
+| `matchers`, `replaces`, `required` | | See above. |
+
+**Fine points**
+
+- `matches` / `not_matches` take a **regular expression**, not a substring. It is case-insensitive and not anchored: `"/MM"` matches anywhere in the call; write `"/MM$"` for the end only.
+- `scope_rules`: for each contact, the **most specific** rule that applies **replaces** the award's dates, in both directions. It is not an extra restriction. A rule naming `refs` beats one that does not; then the one with more conditions; then the later one. `"exclude": true` makes the contacts it names never count. The reference's own window still applies on top.
+- `station.same` splits the log by that field (`my_dxcc`, `my_state`, `my_cnty`, `station_callsign`) and computes the award for **one** value. By default that is the value most contacts carry, and you can change it above the table. Contacts with the field **empty** are attached to the value in force, and the panel says how many. Contacts with **another** value are left out, and counted as well.
+- `station.radius_mi` is a distance from your locator, applied on top of `same`: both must hold.
 
 **The mode buttons** (All / CW / Phone / Digital) are hidden while a variant is
 selected, on purpose: the variant already says which modes count.
