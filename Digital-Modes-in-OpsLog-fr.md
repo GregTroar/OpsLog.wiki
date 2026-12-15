@@ -103,6 +103,10 @@ USB tout simple.
   bas.
 - **Tune** — une porteuse de 10 s à la fréquence et au niveau TX, pour régler
   l'ampli et le coupleur. Appuie à nouveau, ou sur **Stop**, pour l'arrêter.
+- **Niveau TX par bande** — dans Réglages → Modes digitaux, liste les bandes qui
+  gardent leur propre niveau TX (en dB, comme le curseur). Changer de bande
+  l'applique ; bouger le curseur sur une bande listée met sa ligne à jour. Une
+  bande non listée garde le curseur.
 - **Effacer DX** — vide la case DX et remet la séquence sur le CQ.
 - **Pair/1re / Impair/2e** — la période dans laquelle tu émets.
 - **TX = RX** — la fréquence audio TX suit la RX. Le même réglage que *La

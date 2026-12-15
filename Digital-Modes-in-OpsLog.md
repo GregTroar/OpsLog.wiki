@@ -99,6 +99,9 @@ frequency. USB is decoded: plenty of stations run FT8 in plain USB.
 - **Waiting list** — callers queue while you run CQ, below.
 - **Tune** — a 10 s carrier at the TX frequency and level, to set up the
   amplifier and the tuner. Press again, or **Halt**, to stop it.
+- **TX level per band** — in Settings → Digital modes, list the bands that keep
+  their own TX level (dB, like the slider). Changing band sets it; moving the
+  slider on a listed band updates its entry. An unlisted band keeps the slider.
 - **Clear DX** — empties the DX box and puts the sequence back on the CQ.
 - **Even/1st / Odd/2nd** — which period you transmit in.
 - **TX = RX** — the TX audio frequency follows the RX one. The same setting as
