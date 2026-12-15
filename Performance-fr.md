@@ -62,12 +62,9 @@ Mettez **500**.
 Tout ce qui a plus d'une demi-heure est déjà jeté : il s'agit donc de la
 *hauteur* d'une demi-heure chargée, pas de perdre de l'historique. Un soir dense
 avec deux ou trois décodeurs, le nombre dans cette case est le nombre de lignes
-que le panneau met en page, dont il résout l'état et dont il calcule la distance
-— toutes les quinze secondes, à chaque nouvelle période.
-
-**Celui-là est honnête sur son cas :** la table des décodages dessine toutes les
-lignes qu'elle garde, donc un grand nombre coûte vraiment cher *sur n'importe
-quelle machine*. Voir [Ce qui est lourd, et c'est su](#ce-qui-est-lourd-et-cest-su).
+dont le panneau résout l'état et calcule la distance — toutes les quinze
+secondes, à chaque nouvelle période. La table ne *dessine* que les lignes
+visibles ; c'est ce calcul sur chaque ligne gardée qui grossit avec le nombre.
 
 ## Ensuite, à peu près par ordre de gain
 
@@ -101,12 +98,11 @@ quelle machine*. Voir [Ce qui est lourd, et c'est su](#ce-qui-est-lourd-et-cest-
 Dit franchement, parce qu'une page de wiki qui se contente de dire « baissez
 tout » cache quelque chose.
 
-**La table des décodages FT n'a pas de virtualisation des lignes.** Elle
-construit dans la page chaque ligne qu'elle garde, contrairement à la grille des
-QSO qui ne construit que les lignes visibles. À 2000 décodages, cela fait des
-dizaines de milliers d'éléments remis en page à chaque période — c'est pourquoi
-une machine très rapide rame quand même là, et pourquoi la valeur par défaut
-mérite d'être baissée même quand rien d'autre ne le mérite.
+**La table des décodages FT et la grille des QSO ne construisent que les lignes
+visibles**, quel que soit le nombre gardé. Ce qui reste proportionnel au nombre :
+l'état (nouveau, déjà contacté…) et la distance de chaque décodage gardé,
+recalculés à chaque période. Après un QSO, la liste QSO récents ne relit plus
+que la ligne concernée, quelle que soit la taille du journal.
 
 Si vous tombez sur autre chose de lent, le fichier journal vaut la peine d'être
 envoyé (**Aide → Envoyer le journal à F4BPO**, ou son chemin dans les réglages) :

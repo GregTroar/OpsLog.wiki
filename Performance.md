@@ -59,12 +59,9 @@ Set it to **500**.
 Anything older than half an hour is dropped already, so this is about the
 *height* of a busy half hour, not about losing history. On a crowded evening
 with two or three decoders running, the number in this box is the number of rows
-the panel lays out, resolves a status for and works a distance out — every
-fifteen seconds, as the next period lands.
-
-**This one is honest about itself:** the decodes table draws every row it holds,
-so a large number costs real time *on any machine*. See
-[What is known to be heavy](#what-is-known-to-be-heavy) below.
+the panel resolves a status for and works a distance out — every fifteen
+seconds, as the next period lands. The table only *draws* the rows in view; it
+is that work on every row kept that grows with the number.
 
 ## Then, in rough order of what it buys you
 
@@ -96,11 +93,10 @@ so a large number costs real time *on any machine*. See
 Said plainly, because a wiki page that only tells you to turn things down is
 hiding something.
 
-**The FT decodes table has no row virtualisation.** It builds every row it holds
-into the page, unlike the QSO grid, which only ever builds the rows you can see.
-At 2000 decodes that is tens of thousands of elements, re-laid-out every period
-— which is why a very fast machine still drags there, and why the default is
-worth lowering even when nothing else is.
+**The FT decodes table and the QSO grid only build the rows in view**, however
+many they hold. What still grows with the number: the status (new, worked…) and
+the distance of every decode kept, worked out again each period. After a QSO,
+Recent QSOs re-reads only the row concerned, whatever the size of the log.
 
 If you hit something else that is slow, the log file is worth sending (**Help →
 Send log to F4BPO**, or Settings for its path): a slow *start-up* and a slow
