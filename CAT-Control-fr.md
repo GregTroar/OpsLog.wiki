@@ -145,7 +145,8 @@ ta radio, lui ne fait que transporter les octets.
 
 Le bouton **Macros radio** de la barre d'outils (affiché quand le CAT est
 activé) ouvre le widget. **+** crée un bouton ; clic droit sur un bouton pour le
-modifier, le déplacer ou le supprimer. Dans l'éditeur :
+modifier, le déplacer ou le supprimer, ou active le **crayon** et clique-le.
+Dans l'éditeur :
 
 - **Libellé**, et une couleur.
 - **Commande** — une par ligne, dans la syntaxe de la radio : `FA00014074000;`

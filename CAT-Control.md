@@ -132,7 +132,8 @@ holds. OpsLog does not interpret them: you know your radio, it only carries the
 bytes.
 
 The **Radio macros** button in the toolbar (shown while CAT is enabled) opens
-the widget. **+** creates a button; right-click one to edit, move or delete it.
+the widget. **+** creates a button; right-click one to edit, move or delete it, or switch
+on the **pencil** and click it.
 In the editor:
 
 - **Label**, and a colour.
