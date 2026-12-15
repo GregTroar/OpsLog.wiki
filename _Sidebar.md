@@ -38,6 +38,7 @@
 - [[Multi-Operator Live Status]]
 - [[OpsLog On Air]]
 - [[Connections]]
+- [[Local API]]
 - [[Digital Modes and GridTracker]]
 - [[Digital Modes in OpsLog]]
 
@@ -102,6 +103,7 @@
 - [Multi-opérateur en direct](Multi-Operator-Live-Status-fr)
 - [OpsLog On Air](OpsLog-On-Air-fr)
 - [Connexions](Connections-fr)
+- [API locale](Local-API-fr)
 - [Modes numériques et GridTracker](Digital-Modes-and-GridTracker-fr)
 - [Modes numériques dans OpsLog](Digital-Modes-in-OpsLog-fr)
 
