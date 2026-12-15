@@ -8,8 +8,9 @@ it can read the rig, look up a callsign in the log, and log a contact.
 **Settings → Software Configuration → API.**
 
 - **Off** by default.
-- By default it listens on **127.0.0.1**: only programs on this PC can reach it.
-  **Listen on the network (0.0.0.0)** opens every network interface, so a tablet on the LAN can reach it
+- **Listen on** takes an IP address. **127.0.0.1** (default): only programs on
+  this PC can reach it. **0.0.0.0** opens every network interface (or type the
+  address of one network card), so a tablet on the LAN can reach it
   directly at `http://<PC address>:8075`. The token is then the only lock and
   travels in clear over plain HTTP: keep it to your home LAN, never forward the
   port to the internet. Windows may ask to allow OpsLog through the firewall.

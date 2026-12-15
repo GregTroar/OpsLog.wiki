@@ -9,8 +9,9 @@ enregistrer un contact.
 **Réglages → Configuration logicielle → API.**
 
 - **Coupée** par défaut.
-- Par défaut elle écoute sur **127.0.0.1** : seuls les programmes de ce PC la
-  joignent. **Écouter sur le réseau (0.0.0.0)** ouvre toutes les interfaces, une tablette du réseau
+- **Écoute sur** prend une adresse IP. **127.0.0.1** (par défaut) : seuls les
+  programmes de ce PC la joignent. **0.0.0.0** ouvre toutes les interfaces (ou
+  l'adresse d'une seule carte réseau), une tablette du réseau
   local la joint donc directement à `http://<adresse du PC>:8075`. Le jeton est
   alors le seul verrou et circule en clair en HTTP : à garder sur le réseau de la
   maison, ne jamais ouvrir le port vers internet. Windows peut demander
