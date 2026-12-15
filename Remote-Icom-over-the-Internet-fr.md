@@ -47,14 +47,13 @@ Deux interrupteurs à connaître :
 Enregistre. OpsLog se connecte, obtient un **jeton** de session (renouvelé tout
 seul pour que le contrôle ne tombe jamais au bout de ~2 minutes), ouvre le
 **tunnel CI-V**, et toute la console fonctionne par le réseau — fréquence /
-mode / DSP / émission / RIT / CW / scope.
+mode / DSP / émission / RIT / CW.
 
 ## Ce qui le rend solide
 
 - Le **renouvellement du jeton** toutes les ~45 s maintient la session vivante.
-- **Retransmission côté réception** : sous le flux chargé du panadapter, les
-  paquets UDP perdus sont redemandés, donc la liaison ne tombe pas quand le
-  scope est allumé.
+- **Retransmission côté réception** : les paquets UDP perdus sont redemandés,
+  donc la liaison tient sur une connexion qui perd des paquets.
 - **Tolérant à la veille** : le serveur de la radio répond aux pings même quand
   la radio est éteinte, donc la session ne bat pas de l'aile — la console et le
   bouton d'allumage restent joignables.
@@ -126,6 +125,5 @@ précède concerne ce PC et la radio.
 - **« Login rejected »** → nom ou mot de passe Network User1 incorrect.
 - **Impossible de lier le port local / la connexion échoue** → l'**Icom Remote
   Utility** tourne encore ; ferme-le.
-- **La liaison tombe quand le scope s'allume** → normalement corrigé par la
-  retransmission côté réception ; si ça persiste, regarde le journal (les lignes
-  `icom net:`) et la qualité du réseau. Voir [Dépannage](Troubleshooting-fr).
+- **La liaison tombe** → regarde le journal (les lignes `icom net:`) et la
+  qualité du réseau. Voir [Dépannage](Troubleshooting-fr).

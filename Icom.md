@@ -18,8 +18,6 @@ The model is also auto-detected from the radio's CI-V ID.
 
 - **Twin VFO readout** (MAIN / SUB): big tabular frequency, mode badge, band, and
   RIT/ΔTX offset, with a **mode-button row** (SSB / CW / RTTY / PSK / AM / FM).
-- **Spectrum scope + waterfall**: ON/OFF, CTR/FIX, double-click to tune, and
-  **◀ ⊙ ▶** to centre the scope on the current frequency (±50 kHz) and pan.
 - **Live meters** always visible: S-meter (click → fill RST), power in watts, SWR.
 - **Receive DSP:** AF / RF gain, squelch, AGC, preamp, **attenuator** (steps match
   the model — e.g. 20 dB on an IC-7300, 6/12/18 dB on an IC-7610), filter
@@ -50,11 +48,8 @@ it works over the remote link too. See [[Audio and Keyers]].
 
 - **IC-7300 / IC-705 / IC-9100:** single-receiver, single-step attenuator
   (20 dB); the IC-9100 is USB-only (no LAN server).
-- **IC-7610 / IC-9700:** dual scope (main/sub); stepped attenuator; LAN server
+- **IC-7610 / IC-9700:** stepped attenuator; LAN server
   for remote.
-- If the **scope is blank on a single-scope rig run at a non-default CI-V
-  address**, OpsLog now detects the model from the CI-V ID, not the configured
-  address, so it decodes single-scope frames correctly.
 
 ## Band stack registers
 

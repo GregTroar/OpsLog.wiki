@@ -45,13 +45,13 @@ Two switches worth knowing:
 
 Save. OpsLog logs in, obtains a session **token** (auto-renewed so control never
 drops after ~2 minutes), opens the **CI-V tunnel**, and the whole console works
-over the net — freq / mode / DSP / TX / RIT / CW / scope.
+over the net — freq / mode / DSP / TX / RIT / CW.
 
 ## How it stays solid
 
 - **Token renewal** every ~45 s keeps the session alive.
-- **Receive-side retransmit**: under the heavy panadapter stream, lost UDP
-  packets are re-requested, so the link doesn't drop when the scope is on.
+- **Receive-side retransmit**: lost UDP packets are re-requested, so the link
+  doesn't drop on a lossy connection.
 - **Standby-tolerant**: the radio's server answers pings even when the radio is
   off, so the session doesn't flap — the console + power ON button stay reachable.
 - **Manual power** ON / OFF (the app never wakes the rig on connect).
@@ -117,6 +117,5 @@ this PC and the radio.
 - **"Login rejected"** → wrong Network User1 name/password.
 - **Can't bind local port / dial fails** → the Icom **Remote Utility** is still
   running; close it.
-- **Link drops when the scope turns on** → should be fixed by receive-side
-  retransmit; if it persists, check the log (`icom net:` lines) and network
-  quality. See [[Troubleshooting]].
+- **Link drops** → check the log (`icom net:` lines) and network quality. See
+  [[Troubleshooting]].

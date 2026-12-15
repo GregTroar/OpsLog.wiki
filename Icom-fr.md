@@ -22,9 +22,6 @@ de la radio.
 - **Double affichage VFO** (MAIN / SUB) : grande fréquence tabulaire, badge de
   mode, bande, et décalage RIT/ΔTX, avec une **rangée de boutons de mode**
   (SSB / CW / RTTY / PSK / AM / FM).
-- **Scope spectral et waterfall** : ON/OFF, CTR/FIX, double-clic pour accorder,
-  et **◀ ⊙ ▶** pour centrer le scope sur la fréquence courante (±50 kHz) et se
-  déplacer.
 - **Mesures en direct** toujours visibles : S-mètre (clic → remplit le RST),
   puissance en watts, ROS.
 - **DSP de réception :** gain AF / HF, squelch, AGC, préampli, **atténuateur**
@@ -62,12 +59,8 @@ supplémentaire, et cela fonctionne aussi sur la liaison distante. Voir
 
 - **IC-7300 / IC-705 / IC-9100 :** un seul récepteur, atténuateur à un seul pas
   (20 dB) ; l'IC-9100 est USB seulement (pas de serveur LAN).
-- **IC-7610 / IC-9700 :** double scope (main/sub) ; atténuateur à paliers ;
+- **IC-7610 / IC-9700 :** atténuateur à paliers ;
   serveur LAN pour le distant.
-- Si le **scope est vide sur une radio à scope simple utilisée à une adresse
-  CI-V non standard**, OpsLog détecte désormais le modèle depuis l'identifiant
-  CI-V, pas depuis l'adresse configurée, et décode donc correctement les trames
-  à scope simple.
 
 ## Registres de bande
 
