@@ -289,6 +289,10 @@ local.
 dossier par défaut affiché dessous. Un dossier sur un autre disque ou un dossier
 synchronisé protège contre un disque qui lâche.
 
+**Second dossier (autre disque)** — facultatif. Chaque sauvegarde y est aussi
+écrite, avec la même rotation : le journal survit à la perte d'un disque. Si ce
+dossier est inaccessible (disque débranché), la sauvegarde signale l'erreur.
+
 **Rotation (copies à garder)** — combien de sauvegardes sont gardées avant que
 la plus ancienne soit supprimée (5 par défaut).
 

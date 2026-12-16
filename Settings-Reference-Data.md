@@ -263,6 +263,10 @@ snapshot of your settings. Strongly recommended for a local logbook.
 folder shown underneath. A folder on another disk or a synchronised folder
 protects against a dead drive.
 
+**Second folder (another drive)** — optional. Every backup is also written
+there, with the same rotation, so the log survives the loss of one drive. If
+that folder cannot be written (drive unplugged), the backup reports the error.
+
 **Rotation (copies to keep)** — how many backups are kept before the oldest is
 deleted (5 by default).
 
