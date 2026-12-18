@@ -335,7 +335,9 @@ frequency.
 - **Frequency correction:** reads the picture relative to the measured sync tone, so a signal a few dozen Hz off tune keeps its colours.
 - The waterfall marks 1200 Hz (sync), 1500 Hz (black), 1900 Hz and 2300 Hz (white): a well-tuned signal sits between the marks.
 
-Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency). The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. A bad picture is deleted from its thumbnail (bin on hover), the viewer or the journal. **Folder** opens `data/sstv`.
+Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency).
+
+**The callsign is read off the picture** (OCR, the engine built into Windows 10/11; tesseract on Linux if installed). In "RN3QQT de HA7CH" the sender, HA7CH, goes into the journal; a picture addressed to you is marked **for you**. The callsigns read on the last picture appear as buttons in the **Station** box; **Read the callsign** in the viewer reads a picture again. The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. A bad picture is deleted from its thumbnail (bin on hover), the viewer or the journal. **Folder** opens `data/sstv`.
 
 ## WSPR
 

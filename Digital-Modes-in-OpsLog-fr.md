@@ -353,7 +353,9 @@ la bande.
 - **Correction fréquence :** lit l'image par rapport au ton de synchro mesuré, si bien qu'un signal décalé de quelques dizaines de Hz garde ses couleurs.
 - La cascade marque 1200 Hz (synchro), 1500 Hz (noir), 1900 Hz et 2300 Hz (blanc) : un signal bien calé tient entre les repères.
 
-Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
+Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence).
+
+**L'indicatif est lu sur l'image** (OCR, le moteur intégré à Windows 10/11 ; tesseract sous Linux s'il est installé). Dans « RN3QQT de HA7CH », l'émetteur, HA7CH, va dans le journal ; une image qui vous est adressée est marquée **pour vous**. Les indicatifs lus sur la dernière image apparaissent en boutons dans le cadre **Station** ; **Lire l'indicatif** dans la visionneuse relit une image. Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
 
 ## WSPR
 
