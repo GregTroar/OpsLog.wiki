@@ -328,13 +328,14 @@ frequency.
 
 - **Modes:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
 - **Auto (VIS):** the header sent before each picture names the mode and starts the reception. Unticked, a VIS still starts it but in the mode chosen in the list.
-- **Force:** starts a picture now in the chosen mode, for one whose header was missed; the sync pulses find the line timing.
+- **Force:** for a picture whose header was missed. In Auto, the mode is recognised from the spacing of the sync pulses and the picture is read from its first line still in memory (about a minute); otherwise the chosen mode is used.
+- In Auto, a picture whose header was lost in QRM also starts on its own once a dozen regular sync pulses have been heard.
 - **Auto slant:** straightens a picture that leans because the sender's (or your) sound card clock is slightly off. The panel shows the correction in ppm.
 - **Noise reduction:** smooths each line a little; useful on weak pictures.
 - **Frequency correction:** reads the picture relative to the measured sync tone, so a signal a few dozen Hz off tune keeps its colours.
 - The waterfall marks 1200 Hz (sync), 1500 Hz (black), 1900 Hz and 2300 Hz (white): a well-tuned signal sits between the marks.
 
-Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency). The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. **Folder** opens `data/sstv`.
+Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency). The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. A bad picture is deleted from its thumbnail (bin on hover), the viewer or the journal. **Folder** opens `data/sstv`.
 
 ## WSPR
 

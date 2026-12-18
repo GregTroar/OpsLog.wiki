@@ -346,13 +346,14 @@ la bande.
 
 - **Modes :** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
 - **Auto (VIS) :** l'en-tête envoyé avant chaque image donne le mode et démarre la réception. Décoché, un VIS démarre toujours l'image, mais dans le mode choisi dans la liste.
-- **Forcer :** démarre une image tout de suite dans le mode choisi, pour celle dont l'en-tête a été manqué ; les tops de synchro trouvent le calage des lignes.
+- **Forcer :** pour une image dont l'en-tête a été manqué. En Auto, le mode est reconnu à l'espacement des tops de synchro et l'image est relue depuis sa première ligne encore en mémoire (environ une minute) ; sinon le mode choisi est utilisé.
+- En Auto, une image dont l'en-tête s'est perdu dans le QRM démarre aussi d'elle-même après une douzaine de tops de synchro réguliers.
 - **Pente auto :** redresse une image penchée parce que l'horloge de la carte son de l'émetteur (ou la vôtre) est légèrement fausse. Le panneau affiche la correction en ppm.
 - **Réduction du bruit :** lisse un peu chaque ligne ; utile sur les images faibles.
 - **Correction fréquence :** lit l'image par rapport au ton de synchro mesuré, si bien qu'un signal décalé de quelques dizaines de Hz garde ses couleurs.
 - La cascade marque 1200 Hz (synchro), 1500 Hz (noir), 1900 Hz et 2300 Hz (blanc) : un signal bien calé tient entre les repères.
 
-Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. **Dossier** ouvre `data/sstv`.
+Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
 
 ## WSPR
 
