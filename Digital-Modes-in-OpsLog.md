@@ -324,7 +324,7 @@ frequency.
 
 ## SSTV (receive)
 
-**SSTV**, in the Digital menu or the mode list, receives slow-scan television pictures. The radio stays in USB/LSB on the usual SSTV frequencies (14.230, 21.340, 28.680…); the audio comes from the same card as the other modes.
+**SSTV**, in the Digital menu or the mode list, receives slow-scan television pictures. Choosing it puts the radio on the band's SSTV calling frequency, in its sideband (LSB on 80/40 m, USB above, 145.800 FM for the ISS); the frequency button in the panel lists them all. The audio comes from the same card as the other modes.
 
 - **Modes:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
 - **Auto (VIS):** the header sent before each picture names the mode and starts the reception. Unticked, a VIS still starts it but in the mode chosen in the list.
@@ -337,7 +337,7 @@ frequency.
 
 Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency).
 
-**The callsign is read off the picture** (OCR, the engine built into Windows 10/11; tesseract on Linux if installed). In "RN3QQT de HA7CH" the sender, HA7CH, goes into the journal; a picture addressed to you is marked **for you**. The callsigns read on the last picture appear as buttons in the **Station** box; **Read the callsign** in the viewer reads a picture again. The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. A bad picture is deleted from its thumbnail (bin on hover), the viewer or the journal. **Folder** opens `data/sstv`.
+**The callsign is read off the picture** (OCR, the engine built into Windows 10/11; tesseract on Linux if installed). In "RN3QQT de HA7CH" the sender, HA7CH, goes into the journal; a picture addressed to you is marked **for you**. The callsigns read on the last picture appear as buttons in the **Station** box; **Read the callsign** in the viewer reads a picture again. The picture coming in is read too, every 40 lines or so: the callsign usually shows before the last line, and fills an empty callsign box. The **Station** box sends the callsign you read to the entry (**To entry**) and logs the QSO (**Log**); the callsign also lands on the last picture. You can type it in the journal line too; click a thumbnail or a line to see the picture full size. A bad picture is deleted from its thumbnail (bin on hover), the viewer or the journal. **Folder** opens `data/sstv`.
 
 ## WSPR
 

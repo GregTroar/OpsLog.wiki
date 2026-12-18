@@ -342,7 +342,7 @@ la bande.
 
 ## SSTV (réception)
 
-**SSTV**, dans le menu Digital ou la liste des modes, reçoit les images en télévision à balayage lent. La radio reste en USB/LSB sur les fréquences SSTV habituelles (14.230, 21.340, 28.680…) ; le son vient de la même carte que les autres modes.
+**SSTV**, dans le menu Digital ou la liste des modes, reçoit les images en télévision à balayage lent. Le choisir met la radio sur la fréquence d'appel SSTV de la bande, dans sa bande latérale (LSB sur 80/40 m, USB au-dessus, 145.800 FM pour l'ISS) ; le bouton de fréquence du panneau les liste toutes. Le son vient de la même carte que les autres modes.
 
 - **Modes :** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
 - **Auto (VIS) :** l'en-tête envoyé avant chaque image donne le mode et démarre la réception. Décoché, un VIS démarre toujours l'image, mais dans le mode choisi dans la liste.
@@ -355,7 +355,7 @@ la bande.
 
 Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence).
 
-**L'indicatif est lu sur l'image** (OCR, le moteur intégré à Windows 10/11 ; tesseract sous Linux s'il est installé). Dans « RN3QQT de HA7CH », l'émetteur, HA7CH, va dans le journal ; une image qui vous est adressée est marquée **pour vous**. Les indicatifs lus sur la dernière image apparaissent en boutons dans le cadre **Station** ; **Lire l'indicatif** dans la visionneuse relit une image. Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
+**L'indicatif est lu sur l'image** (OCR, le moteur intégré à Windows 10/11 ; tesseract sous Linux s'il est installé). Dans « RN3QQT de HA7CH », l'émetteur, HA7CH, va dans le journal ; une image qui vous est adressée est marquée **pour vous**. Les indicatifs lus sur la dernière image apparaissent en boutons dans le cadre **Station** ; **Lire l'indicatif** dans la visionneuse relit une image. L'image en cours de réception est lue aussi, toutes les 40 lignes environ : l'indicatif apparaît en général avant la dernière ligne et remplit le champ indicatif s'il est vide. Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
 
 ## WSPR
 
