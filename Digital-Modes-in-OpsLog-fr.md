@@ -352,7 +352,7 @@ la bande.
 - **Correction fréquence :** lit l'image par rapport au ton de synchro mesuré, si bien qu'un signal décalé de quelques dizaines de Hz garde ses couleurs.
 - La cascade marque 1200 Hz (synchro), 1500 Hz (noir), 1900 Hz et 2300 Hz (blanc) : un signal bien calé tient entre les repères.
 
-Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Tapez l'indicatif dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. **Dossier** ouvre `data/sstv`.
+Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. **Dossier** ouvre `data/sstv`.
 
 ## WSPR
 
