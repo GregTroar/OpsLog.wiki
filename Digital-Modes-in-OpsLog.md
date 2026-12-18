@@ -13,7 +13,7 @@ or MSHV beside OpsLog instead, see [[Digital Modes and GridTracker]].
 
 The **Digital** menu opens one tab, **Digital**, for every mode. It holds one
 mode at a time, chosen from the mode list at the top left: **FT8, FT4, FT2,
-WSPR, RTTY, PSK**.
+WSPR, RTTY, PSK, SSTV**.
 
 **Only the mode on screen runs.** They share the one sound card and the one
 transmitter, so:
@@ -321,6 +321,20 @@ frequency.
   and ends it, unless it holds `<HOLD>`. Backspace erases at the far end too.
 
 ---
+
+## SSTV (receive)
+
+**SSTV**, in the Digital menu or the mode list, receives slow-scan television pictures. The radio stays in USB/LSB on the usual SSTV frequencies (14.230, 21.340, 28.680…); the audio comes from the same card as the other modes.
+
+- **Modes:** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
+- **Auto (VIS):** the header sent before each picture names the mode and starts the reception. Unticked, a VIS still starts it but in the mode chosen in the list.
+- **Force:** starts a picture now in the chosen mode, for one whose header was missed; the sync pulses find the line timing.
+- **Auto slant:** straightens a picture that leans because the sender's (or your) sound card clock is slightly off. The panel shows the correction in ppm.
+- **Noise reduction:** smooths each line a little; useful on weak pictures.
+- **Frequency correction:** reads the picture relative to the measured sync tone, so a signal a few dozen Hz off tune keeps its colours.
+- The waterfall marks 1200 Hz (sync), 1500 Hz (black), 1900 Hz and 2300 Hz (white): a well-tuned signal sits between the marks.
+
+Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency). Type the callsign in the journal line; click a thumbnail or a line to see the picture full size. **Folder** opens `data/sstv`.
 
 ## WSPR
 

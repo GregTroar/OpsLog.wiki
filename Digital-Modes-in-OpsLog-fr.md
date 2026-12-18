@@ -14,7 +14,7 @@ JTDX ou MSHV à côté d'OpsLog, voir
 
 Le menu **Digital** ouvre un seul onglet, **Digital**, pour tous les modes. Il
 n'en tient qu'un à la fois, choisi dans la liste des modes en haut à gauche :
-**FT8, FT4, FT2, WSPR, RTTY, PSK**.
+**FT8, FT4, FT2, WSPR, RTTY, PSK, SSTV**.
 
 **Seul le mode à l'écran tourne.** Ils se partagent la carte son et l'émetteur,
 donc :
@@ -339,6 +339,20 @@ la bande.
   efface aussi chez le correspondant.
 
 ---
+
+## SSTV (réception)
+
+**SSTV**, dans le menu Digital ou la liste des modes, reçoit les images en télévision à balayage lent. La radio reste en USB/LSB sur les fréquences SSTV habituelles (14.230, 21.340, 28.680…) ; le son vient de la même carte que les autres modes.
+
+- **Modes :** Martin M1/M2, Scottie S1/S2/DX, Robot 36/72, PD50/90/120/160/180/240/290, Wraase SC2-180.
+- **Auto (VIS) :** l'en-tête envoyé avant chaque image donne le mode et démarre la réception. Décoché, un VIS démarre toujours l'image, mais dans le mode choisi dans la liste.
+- **Forcer :** démarre une image tout de suite dans le mode choisi, pour celle dont l'en-tête a été manqué ; les tops de synchro trouvent le calage des lignes.
+- **Pente auto :** redresse une image penchée parce que l'horloge de la carte son de l'émetteur (ou la vôtre) est légèrement fausse. Le panneau affiche la correction en ppm.
+- **Réduction du bruit :** lisse un peu chaque ligne ; utile sur les images faibles.
+- **Correction fréquence :** lit l'image par rapport au ton de synchro mesuré, si bien qu'un signal décalé de quelques dizaines de Hz garde ses couleurs.
+- La cascade marque 1200 Hz (synchro), 1500 Hz (noir), 1900 Hz et 2300 Hz (blanc) : un signal bien calé tient entre les repères.
+
+Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence). Tapez l'indicatif dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. **Dossier** ouvre `data/sstv`.
 
 ## WSPR
 
