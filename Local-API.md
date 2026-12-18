@@ -17,8 +17,8 @@ it can read and tune the rig, look up a callsign in the log, and log a contact.
 - Port 8075 by default.
 - A **token** is generated the first time you switch it on. Every request must
   carry it. **New token** replaces it, and the old one is refused at once.
-- **Read-only** refuses logging and tuning: only the version, the state and
-  lookups answer.
+- **Read-only** refuses logging, tuning and switching profile: only the
+  reading requests answer.
 
 ## Requests
 
@@ -52,7 +52,8 @@ X-OpsLog-Token: <token>
 
 ```json
 { "app": "OpsLog", "version": "0.51.86", "api": 1, "read_only": false,
-  "endpoints": ["GET /v1/version", "GET /v1/state", "GET /v1/lookup", "POST /v1/qso", "POST /v1/rig"] }
+  "endpoints": ["GET /v1/version", "GET /v1/state", "GET /v1/lookup", "POST /v1/qso", "POST /v1/rig",
+                 "GET /v1/qsos", "GET /v1/qso-ids", "GET /v1/profiles", "POST /v1/profile"] }
 ```
 
 `endpoints` lists the requests this version answers, so a companion can tell
@@ -68,7 +69,8 @@ without changing it.
   "profile": "Home", "station_callsign": "F4BPO", "operator": "F4BPO", "my_grid": "JN36" }
 ```
 
-- `rx_freq_hz` only appears in split.
+- `rx_freq_hz` only appears in split. `freq_hz` is then the **transmit**
+  frequency: log it as `FREQ`, and `rx_freq_hz` as `FREQ_RX`.
 - `connected` is false when the radio is not answering, and the rig fields
   (`rig`, `freq_hz`, `band`, `mode`, `submode`) are then left out.
 - Fields with no value are left out rather than sent empty.
@@ -90,8 +92,13 @@ without changing it.
 - `dupe`: this call is already in the log on this band and mode.
 - `status`: `new`, `new-band-mode`, `new-band`, `new-mode`, `new-slot`,
   `worked`, or empty when the entity could not be resolved.
-- `dupe`, `status`, `new_entity` and `new_slot` are left out when neither the
-  request nor the rig gives a band and a mode.
+- `status` describes the **entity** on that band and mode, not the call: a
+  call never logged gets `worked` when its country already is on that band and
+  mode. For the call itself, read `worked_count`.
+- Without a band and a mode (neither in the request nor from the rig), `dupe`,
+  `status` and `new_slot` are left out and `band` / `mode` come back empty.
+  `new_entity` is still given: whether the country was ever worked does not
+  depend on band or mode.
 
 ## POST /v1/qso
 
@@ -130,8 +137,8 @@ and the uploads you have set up.
 | `201` | Logged: `{ "id": 1234 }` |
 | `202` | The logbook could not be reached; the contact is saved in the offline outbox and will be logged when it comes back: `{ "queued": true }` (no id yet) |
 | `400` | Missing or invalid field: `{ "error": "CALL is required" }` |
-| `401` | Missing or wrong token |
-| `403` | Read-only, or a request from a web page |
+| `401` | `"missing or wrong token"` |
+| `403` | `"the API is read-only"`, or `"requests from a web page are not accepted"` |
 | `409` | Duplicate: `{ "error": "duplicate (already in log within ±2 min)", "existing_id": 1230 }`. `existing_id` is the contact already in the log; it is left out when it cannot be found |
 | `422` | Refused by the log: `{ "error": "…" }` |
 
@@ -154,6 +161,51 @@ mode (`SSB`, `USB`, `CW`, `FT8`, `RTTY`…); OpsLog translates it for the radio.
 | `403` | Read-only |
 | `502` | The radio refused it: `{ "error": "…" }` |
 | `503` | No radio connected |
+
+## GET /v1/qsos
+
+The logbook, newest first, a page at a time:
+`/v1/qsos?limit=100&band=20m&from=2026-12-01&to=2026-12-31`
+
+```json
+{ "qsos": [ { "id": 1234, "call": "EA1CJ", "date": "2026-12-17T14:05:00Z",
+              "band": "20m", "mode": "SSB", "submode": "USB", "freq_hz": 14200000,
+              "rst_sent": "59", "rst_rcvd": "57", "name": "Juanjo", "grid": "IN73",
+              "country": "Spain", "dxcc": 281, "station_callsign": "F4BPO",
+              "qsl_sent": "N", "qsl_rcvd": "N", "lotw_sent": "Y", "lotw_rcvd": "Y",
+              "updated_at": "2026-12-17T14:05:02Z" } ],
+  "next_cursor": "2026-12-17T14:05:00_1234",
+  "server_time": "2026-12-17T15:00:00Z" }
+```
+
+| Parameter | |
+|---|---|
+| `limit` | 1 to 1000, 100 by default |
+| `cursor` | The `next_cursor` of the previous page. No `next_cursor`: last page |
+| `call` | Exact callsign |
+| `band`, `mode` | As in ADIF |
+| `from`, `to` | Dates `2026-12-17`, UTC, inclusive |
+| `changed_since` | RFC 3339: only contacts added or edited since then |
+
+**Keeping a copy up to date**: send the `server_time` of your last sync as
+`changed_since` and page through what comes back. Deleted contacts leave no
+trace: `GET /v1/qso-ids` returns `{ "ids": [1, 2, …] }`, every id in the log,
+and an id you hold that is not in it was deleted.
+
+## GET /v1/profiles · POST /v1/profile
+
+`GET /v1/profiles`:
+
+```json
+{ "profiles": [ { "id": 1, "name": "Home", "station_callsign": "F4BPO",
+                  "operator": "F4BPO", "my_grid": "JN36", "active": true },
+                { "id": 2, "name": "Portable", "station_callsign": "F4BPO/P", "active": false } ] }
+```
+
+`POST /v1/profile` with `{ "profile": "Portable" }` (the name, any case) or
+`{ "id": 2 }` switches profile, exactly as in OpsLog: the logbook, the radio
+link and the settings follow. The answer is the profile now active.
+`404` for an unknown profile, `403` in read-only.
 
 ## Example
 
