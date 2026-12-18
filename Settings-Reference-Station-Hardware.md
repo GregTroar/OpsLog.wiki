@@ -36,7 +36,7 @@ repair.
 **Trash icon** (*Remove this amplifier*) — deletes the card.
 
 **Brand** and **Model** — pick the make (4O3A, SPE, Acom, Elecraft, OM Power,
-RF-KIT, DXWorld, Palstar), then the model. Changing the brand presets the
+RF-KIT, DXWorld, Palstar, Icom), then the model. Changing the brand presets the
 connection type, the serial speed and the usual network port for that family, so
 a fresh choice is usually already right.
 
@@ -75,6 +75,7 @@ test the link without leaving Settings.
 | RF-KIT RF2K-S | network only | TCP 8080 |
 | DXWorld DX-HF1000 / DX-HF500 | network only | TCP 80 |
 | Palstar LA-1K | serial only | 9600 baud |
+| Icom IC-PW2 | serial or bridge | 19200 baud |
 
 ### 4O3A PowerGenius XL
 
@@ -157,6 +158,19 @@ the factory one.
 
 Serial only, over its RS-232 port at 9600 baud: OPERATE / STANDBY, the meters
 and antennas 1–3.
+
+### Icom IC-PW2
+
+CI-V on its **REMOTE AUX** jack, through a USB-serial cable whose TX and RX
+are tied together on the plug tip (RTS tied to CTS), or a serial bridge on the
+network. The speed must match the amplifier's REMOTE AUX CI-V setting.
+
+**CI-V address (hex)** — leave it blank and OpsLog asks the amplifier for it.
+
+OPERATE / STANDBY, power ON / OFF, antennas ANT1–ANT6, the protection reset,
+and the meters: output, SWR, ALC, drain current and voltage, temperature.
+The amplifier takes its band from its exciter by itself, so there is no band
+follow to set.
 
 ### Several amplifiers
 

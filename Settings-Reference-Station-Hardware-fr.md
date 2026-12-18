@@ -39,7 +39,7 @@ réparation.
 **Corbeille** (*Supprimer cet amplificateur*) — supprime la carte.
 
 **Brand** et **Model** (marque et modèle, libellés en anglais) — choisis le
-fabricant (4O3A, SPE, Acom, Elecraft, OM Power, RF-KIT, DXWorld, Palstar), puis
+fabricant (4O3A, SPE, Acom, Elecraft, OM Power, RF-KIT, DXWorld, Palstar, Icom), puis
 le modèle. Changer de marque prérègle le type de liaison, la vitesse série et le
 port réseau habituel de la famille : un choix neuf est donc en général déjà
 juste.
@@ -78,6 +78,7 @@ STANDBY** pour tester la liaison sans quitter les Réglages.
 | RF-KIT RF2K-S | réseau seulement | TCP 8080 |
 | DXWorld DX-HF1000 / DX-HF500 | réseau seulement | TCP 80 |
 | Palstar LA-1K | série seulement | 9600 bauds |
+| Icom IC-PW2 | série ou passerelle | 19200 bauds |
 
 ### 4O3A PowerGenius XL
 
@@ -161,6 +162,20 @@ celui d'usine.
 
 Série seulement, par son port RS-232 à 9600 bauds : OPERATE / STANDBY, les
 mesures et les antennes 1 à 3.
+
+### Icom IC-PW2
+
+CI-V sur sa prise **REMOTE AUX**, par un câble USB-série dont TX et RX sont
+reliés sur la pointe du jack (RTS relié à CTS), ou par une passerelle série
+sur le réseau. La vitesse doit être celle réglée pour le CI-V REMOTE AUX de
+l'amplificateur.
+
+**Adresse CI-V (hex)** — laissée vide, OpsLog la demande à l'amplificateur.
+
+OPERATE / STANDBY, marche / arrêt, antennes ANT1 à ANT6, le reset de
+protection, et les mesures : puissance, ROS, ALC, courant et tension de
+drain, température. L'amplificateur prend sa bande sur son excitateur tout
+seul : il n'y a pas de suivi de bande à régler.
 
 ### Plusieurs amplificateurs
 
