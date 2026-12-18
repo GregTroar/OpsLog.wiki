@@ -218,16 +218,17 @@ leur propre couleur sur le panadapter Flex.
 
 ## DXpéditions
 
-**Outils → DXpéditions** liste les opérations annoncées de l'ADXO de NG3K,
-chacune jugée contre ton journal avec le badge que le cluster lui donnerait
-(nouveau DXCC, nouvelle bande, …). **Seulement ce qu'il me manque** masque le
-reste. Une opération en cours porte **EN COURS**.
+**Outils → DXpéditions** ouvre deux flux côte à côte :
 
-La colonne des actualités DX-World est retirée pour l'instant : le site ne
-laisse plus les programmes lire son flux.
+- **Opérations annoncées** — la liste ADXO de NG3K, chaque opération jugée
+  contre ton journal avec le badge que le cluster lui donnerait (nouveau DXCC,
+  nouvelle bande, …). **Seulement ce qu'il me manque** masque le reste. Une
+  opération en cours porte **EN COURS**.
+- **Actualités DX** — les titres de DX-World ; les indicatifs d'un titre en sont
+  extraits.
 
 **Surveiller** ajoute les indicatifs d'une opération à la watchlist
-(**Surveillé** une fois fait). **Actualiser** recharge la liste.
+(**Surveillé** une fois fait). **Actualiser** recharge les flux.
 
 ## Ouvertures de bande
 
