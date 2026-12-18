@@ -355,8 +355,6 @@ la bande.
 
 Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence).
 
-**L'indicatif est lu sur l'image** (OCR, le moteur intégré à Windows 10/11 ; tesseract sous Linux s'il est installé). Dans « RN3QQT de HA7CH », l'émetteur, HA7CH, va dans le journal ; une image qui vous est adressée est marquée **pour vous**. Les indicatifs lus sur la dernière image apparaissent en boutons dans le cadre **Station** ; **Lire l'indicatif** dans la visionneuse relit une image. L'image en cours de réception est lue aussi, toutes les 40 lignes environ : l'indicatif apparaît en général avant la dernière ligne et remplit le champ indicatif s'il est vide. Le cadre **Station** envoie l'indicatif lu vers la saisie (**Vers la saisie**) et loggue le QSO (**Logguer**) ; l'indicatif va aussi sur la dernière image. On peut aussi le taper dans la ligne du journal ; cliquez une vignette ou une ligne pour voir l'image en grand. Une image ratée se supprime depuis sa vignette (corbeille au survol), la visionneuse ou le journal. **Dossier** ouvre `data/sstv`.
-
 ## WSPR
 
 **Onglet Digital → WSPR.** Un récepteur, une balise et les stations entendues.
