@@ -78,7 +78,7 @@ STANDBY** pour tester la liaison sans quitter les Réglages.
 | RF-KIT RF2K-S | réseau seulement | TCP 8080 |
 | DXWorld DX-HF1000 / DX-HF500 | réseau seulement | TCP 80 |
 | Palstar LA-1K | série seulement | 9600 bauds |
-| Icom IC-PW2 | série ou passerelle | 19200 bauds |
+| Icom IC-PW2 | série, passerelle ou son propre port LAN | 19200 bauds / TCP 50200 |
 
 ### 4O3A PowerGenius XL
 
@@ -176,6 +176,16 @@ OPERATE / STANDBY, marche / arrêt, antennes ANT1 à ANT6, le reset de
 protection, et les mesures : puissance, ROS, ALC, courant et tension de
 drain, température. L'amplificateur prend sa bande sur son excitateur tout
 seul : il n'y a pas de suivi de bande à régler.
+
+**Par son propre port LAN** — choisir *LAN (port réseau du PW2)* dans
+Connexion : l'adresse de l'amplificateur, le port 50200, et l'**identifiant et
+le mot de passe** réglés dans le PW2 pour la commande à distance (ceux du
+logiciel RS-PW2). Ce n'est pas du CI-V : OpsLog lit la façade de
+l'amplificateur, les mesures sont donc celles de ses bargraphes (puissance à
+50 W près environ, ROS entre 1,1 et 3,0, lus en émission) et la température
+est celle de l'air aspiré. OPERATE / STANDBY, marche / arrêt et les antennes
+fonctionnent comme en CI-V ; le reset de protection se fait sur
+l'amplificateur. Un seul client LAN à la fois : fermer RS-PW2 avant.
 
 ### Plusieurs amplificateurs
 

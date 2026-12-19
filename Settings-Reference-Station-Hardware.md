@@ -75,7 +75,7 @@ test the link without leaving Settings.
 | RF-KIT RF2K-S | network only | TCP 8080 |
 | DXWorld DX-HF1000 / DX-HF500 | network only | TCP 80 |
 | Palstar LA-1K | serial only | 9600 baud |
-| Icom IC-PW2 | serial or bridge | 19200 baud |
+| Icom IC-PW2 | serial, bridge or its own LAN port | 19200 baud / TCP 50200 |
 
 ### 4O3A PowerGenius XL
 
@@ -171,6 +171,15 @@ OPERATE / STANDBY, power ON / OFF, antennas ANT1–ANT6, the protection reset,
 and the meters: output, SWR, ALC, drain current and voltage, temperature.
 The amplifier takes its band from its exciter by itself, so there is no band
 follow to set.
+
+**Over its own LAN port** — choose *LAN (PW2 network port)* under Connection:
+the amplifier's address, port 50200, and the **user ID and password** set in
+the PW2 for remote control (the ones the RS-PW2 software uses). This is not
+CI-V: OpsLog reads the amplifier's front panel, so the meters are what its bar
+graphs show (power to about 50 W, SWR between 1.1 and 3.0, read while
+transmitting) and the temperature is the intake air. OPERATE / STANDBY,
+power ON / OFF and the antennas work as on CI-V; the protection reset is
+done at the amplifier. Only one LAN client at a time: close RS-PW2 first.
 
 ### Several amplifiers
 
