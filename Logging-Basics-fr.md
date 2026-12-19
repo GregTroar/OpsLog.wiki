@@ -182,6 +182,11 @@ prend toutes les lignes affichées), puis clic droit :
 + mode** (éventuellement même jour ou même minute) et te laisse choisir lesquels
 supprimer.
 
+La colonne **Confirmé** indique une QSL, un LoTW ou un eQSL reçu. Le QSO gardé
+dans chaque groupe est le confirmé, sinon le plus ancien. Avec **Protéger les
+QSO confirmés** (coché par défaut), un exemplaire confirmé est verrouillé et
+jamais supprimé.
+
 ## Notes
 
 - La **matrice « déjà contacté »** montre les contacts précédents avec l'entité,

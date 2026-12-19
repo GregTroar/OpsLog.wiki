@@ -169,6 +169,10 @@ right-click:
 **Tools → Find duplicates** groups QSOs by same **call + band + mode** (optionally
 same day or same minute) and lets you pick which to delete.
 
+The **Confirmed** column shows a received QSL, LoTW or eQSL. The copy kept in
+each group is the confirmed one, otherwise the oldest. With **Protect confirmed
+QSOs** (on by default) a confirmed copy is locked and never deleted.
+
 ## Notes
 
 - **Worked-before matrix** shows prior contacts with the entity per band/mode
