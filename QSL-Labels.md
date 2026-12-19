@@ -141,6 +141,12 @@ The rules behind that table, and why each one exists:
 - **Online services are tags, not the route.** LoTW, OQRS, Club Log or eQSL
   named in the field appear as small tags beside the route. With no manager
   and no route word, they alone make the route *No paper*.
+- **You have the last word.** *Default route* (Direct or Bureau, above the
+  table) is used when nothing says anything. A click on a route switches it
+  between Direct and Bureau — on every ticked row if the row is ticked — and
+  shows it underlined; a right-click goes back to what the field says. The
+  choice is kept until the label is printed and marked sent, and only then
+  written to QSL sent via.
 - **A refusal is not a route.** "NO BURO" must not file the card in the box the
   station just said not to use.
 - **The first callsign is the manager.** `N4GNR (ex W1XYZ)` is a card to N4GNR.

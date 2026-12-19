@@ -146,6 +146,12 @@ Les règles derrière ce tableau, et la raison de chacune :
 - **Les services en ligne sont des étiquettes, pas l'acheminement.** LoTW,
   OQRS, Club Log ou eQSL cités dans le champ s'affichent en petites étiquettes
   à côté. Sans manager ni mot d'acheminement, eux seuls donnent *Sans papier*.
+- **Tu as le dernier mot.** La *route par défaut* (Direct ou Bureau, au-dessus
+  du tableau) sert quand rien n'est dit. Un clic sur un acheminement le passe
+  de Direct à Bureau et inversement — sur toutes les lignes cochées si la
+  ligne l'est — et l'affiche souligné ; un clic droit revient à ce que dit le
+  champ. Le choix est gardé jusqu'à l'impression marquée envoyée, et ce n'est
+  qu'alors qu'il est écrit dans QSL envoyée via.
 - **Un refus n'est pas un acheminement.** « NO BURO » ne doit pas classer la
   carte dans la caisse que la station vient d'exclure.
 - **Le premier indicatif est le manager.** `N4GNR (ex W1XYZ)` est une carte à
