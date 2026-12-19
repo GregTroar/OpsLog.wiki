@@ -109,7 +109,8 @@ drives the axis itself — see [Satellites](Satellites).
 
 The **AUTO** badge on the compass turns the antenna when you **leave the call
 field**: the bearing to that station is known by then, and leaving the field is
-the moment you have settled on it. Click the badge to switch it on or off;
+the moment you have settled on it — when you move on to another box of the
+entry panel; going off to VOACAP, the map or another tab turns nothing. Click the badge to switch it on or off;
 **right-click** it for the settings:
 
 - **How many degrees** the antenna must be off before it turns — 15 by default,

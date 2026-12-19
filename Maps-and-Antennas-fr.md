@@ -119,7 +119,9 @@ pilote l'axe — voir [Satellites](Satellites-fr).
 
 La pastille **AUTO** de la boussole tourne l'antenne quand tu **quittes le champ
 indicatif** : le cap vers cette station est connu à ce moment-là, et quitter le
-champ, c'est le moment où tu t'es décidé pour elle. Clique sur la pastille pour
+champ, c'est le moment où tu t'es décidé pour elle, quand tu passes à une autre
+case de la saisie ; partir vers VOACAP, la carte ou un autre onglet ne tourne
+rien. Clique sur la pastille pour
 l'allumer ou l'éteindre ; **clic droit** pour ses réglages :
 
 - **De combien de degrés** l'antenne doit être décalée avant de tourner — 15
