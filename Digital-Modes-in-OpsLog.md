@@ -337,6 +337,19 @@ frequency.
 
 Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency).
 
+## SSTV (transmit)
+
+The **Transmit** section of the SSTV panel composes the picture and sends it. The preview is drawn at the chosen mode's exact size: what you see is what goes out.
+
+- **Templates:** as many as you like (two to start with, *CQ* and *Reply*), chosen in the list, renamed in the box beside it, duplicated or deleted with the buttons.
+- **Background:** a picture from disk, the last picture received, or a plain colour.
+- **Texts:** *Text* adds one; click it to edit it (size, colour, outline, bold) and drag it into place. The outline keeps a text readable over a photo once it has crossed the band.
+- **Variables:** the macro ones of the entry form — `<CALL>`, `<MY_CALL>`, `<STX>` (report sent), `<NAME>`, `<GRID>` — plus `<DATE>`, `<UTC>` and `<MODE>`. They are filled at the moment of sending, from the contact being worked.
+- **Their picture:** ticked, the last picture received is set into yours as an inset, the classic reply. Drag it into place; the slider sets its size.
+- **Mode:** the six common modes first (Martin M1, Scottie S1, Scottie DX, Robot 36, PD90, PD120), every other one under *Other modes*.
+- **Level** sets the audio sent to the radio; **FSK ID** (off by default) sends your callsign after the picture, which MMSSTV and QSSTV print under it.
+- **Send** keys the radio the way the other digital modes do (same output, same PTT), with a progress bar; **Stop** cuts it.
+
 ## WSPR
 
 **Digital tab → WSPR.** A receiver, a beacon transmitter and the stations

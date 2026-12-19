@@ -355,6 +355,19 @@ la bande.
 
 Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence).
 
+## SSTV (émission)
+
+La section **Émission** du panneau SSTV compose l'image et l'envoie. L'aperçu est dessiné à la taille exacte du mode choisi : ce qu'on voit est ce qui part.
+
+- **Modèles :** autant qu'on veut (deux pour commencer, *CQ* et *Reply*), choisis dans la liste, renommés dans la case à côté, dupliqués ou supprimés par les boutons.
+- **Fond :** une image du disque, la dernière image reçue, ou une couleur unie.
+- **Textes :** *Texte* en ajoute un ; un clic dessus pour le modifier (taille, couleur, contour, gras), puis on le fait glisser à sa place. Le contour garde un texte lisible sur une photo une fois passé par la bande.
+- **Variables :** celles des macros de la saisie — `<CALL>`, `<MY_CALL>`, `<STX>` (report envoyé), `<NAME>`, `<GRID>` — plus `<DATE>`, `<UTC>` et `<MODE>`. Elles sont remplies au moment d'émettre, avec le QSO en cours.
+- **Son image :** cochée, la dernière image reçue est incrustée dans la vôtre, la réponse classique. On la fait glisser à sa place ; le curseur règle sa taille.
+- **Mode :** les six modes courants d'abord (Martin M1, Scottie S1, Scottie DX, Robot 36, PD90, PD120), tous les autres sous *Autres modes*.
+- **Niveau** règle le son envoyé à la radio ; **FSK ID** (désactivé par défaut) envoie votre indicatif après l'image, que MMSSTV et QSSTV affichent dessous.
+- **Émettre** passe la radio en émission comme les autres modes numériques (même sortie, même PTT), avec une barre de progression ; **Arrêter** coupe.
+
 ## WSPR
 
 **Onglet Digital → WSPR.** Un récepteur, une balise et les stations entendues.
