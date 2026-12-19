@@ -137,6 +137,15 @@ Les règles derrière ce tableau, et la raison de chacune :
   pareil, donc la prudente gagne. Un acheminement déduit s'affiche *en italique
   et en gris* — la colonne ne doit jamais paraître plus sûre que le champ.
 - **Direct bat bureau** quand les deux sont nommés, pour la même raison.
+- **Avant de supposer, on interroge le QSO.** Quand le champ ne dit aucun
+  acheminement, OpsLog regarde comment la carte de la station est arrivée
+  (QSL reçue via), puis comment la tienne est déjà partie (QSL envoyée via) :
+  `B` donne Bureau, `D` donne Direct. Ce n'est que si les deux sont vides que
+  le direct est supposé. En orange normal, l'acheminement a été lu quelque
+  part ; en gris italique, rien ne l'a dit.
+- **Les services en ligne sont des étiquettes, pas l'acheminement.** LoTW,
+  OQRS, Club Log ou eQSL cités dans le champ s'affichent en petites étiquettes
+  à côté. Sans manager ni mot d'acheminement, eux seuls donnent *Sans papier*.
 - **Un refus n'est pas un acheminement.** « NO BURO » ne doit pas classer la
   carte dans la caisse que la station vient d'exclure.
 - **Le premier indicatif est le manager.** `N4GNR (ex W1XYZ)` est une carte à

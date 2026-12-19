@@ -133,6 +133,14 @@ The rules behind that table, and why each one exists:
   assumed route is shown *in italics and in grey* — the column never looks more
   certain than the field it came from.
 - **Direct beats bureau** when a field names both, for the same reason.
+- **Before assuming, the contact is asked.** When the field names no route,
+  OpsLog looks at how the station's own card came in (QSL received via), then
+  at how yours was already sent (QSL sent via): `B` is Bureau, `D` is Direct.
+  Only when both are empty is direct assumed. A route shown in normal orange
+  was read somewhere; grey italics means nothing said it.
+- **Online services are tags, not the route.** LoTW, OQRS, Club Log or eQSL
+  named in the field appear as small tags beside the route. With no manager
+  and no route word, they alone make the route *No paper*.
 - **A refusal is not a route.** "NO BURO" must not file the card in the box the
   station just said not to use.
 - **The first callsign is the manager.** `N4GNR (ex W1XYZ)` is a card to N4GNR.
