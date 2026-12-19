@@ -347,7 +347,7 @@ The **Transmit** section of the SSTV panel composes the picture and sends it. Th
 - **Variables:** the macro ones of the entry form — `<CALL>`, `<MY_CALL>`, `<STX>` (report sent), `<NAME>`, `<GRID>` — plus `<DATE>`, `<UTC>` and `<MODE>`. They are filled at the moment of sending, from the contact being worked.
 - **Their picture:** ticked, the last picture received is set into yours as an inset, the classic reply. Drag it into place; the slider sets its size.
 - **Mode:** the six common modes first (Martin M1, Scottie S1, Scottie DX, Robot 36, PD90, PD120), every other one under *Other modes*.
-- **Level** sets the audio sent to the radio; **FSK ID** (off by default) sends your callsign after the picture, which MMSSTV and QSSTV print under it.
+- **Level** sets the audio sent to the radio. **ID** (None by default) sends your callsign after the picture: **CW** in Morse at the speed set beside it (20 WPM to start with), which any ear or CW decoder reads; **FSK**, which MMSSTV and QSSTV print under the picture.
 - **Send** keys the radio the way the other digital modes do (same output, same PTT), with a progress bar; **Stop** cuts it.
 
 ## WSPR

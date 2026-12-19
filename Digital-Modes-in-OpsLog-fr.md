@@ -365,7 +365,7 @@ La section **Émission** du panneau SSTV compose l'image et l'envoie. L'aperçu 
 - **Variables :** celles des macros de la saisie — `<CALL>`, `<MY_CALL>`, `<STX>` (report envoyé), `<NAME>`, `<GRID>` — plus `<DATE>`, `<UTC>` et `<MODE>`. Elles sont remplies au moment d'émettre, avec le QSO en cours.
 - **Son image :** cochée, la dernière image reçue est incrustée dans la vôtre, la réponse classique. On la fait glisser à sa place ; le curseur règle sa taille.
 - **Mode :** les six modes courants d'abord (Martin M1, Scottie S1, Scottie DX, Robot 36, PD90, PD120), tous les autres sous *Autres modes*.
-- **Niveau** règle le son envoyé à la radio ; **FSK ID** (désactivé par défaut) envoie votre indicatif après l'image, que MMSSTV et QSSTV affichent dessous.
+- **Niveau** règle le son envoyé à la radio. **ID** (Aucun par défaut) envoie votre indicatif après l'image : **CW** en morse à la vitesse réglée à côté (20 mots/min au départ), lisible à l'oreille ou par n'importe quel décodeur CW ; **FSK**, que MMSSTV et QSSTV affichent sous l'image.
 - **Émettre** passe la radio en émission comme les autres modes numériques (même sortie, même PTT), avec une barre de progression ; **Arrêter** coupe.
 
 ## WSPR
