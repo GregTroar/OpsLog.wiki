@@ -337,7 +337,7 @@ frequency.
 
 Every picture received is saved as a PNG in `data/sstv`, with a journal (date, mode, frequency).
 
-## SSTV (transmit)
+## SSTV (transmit) — highly experimental
 
 The **Transmit** section of the SSTV panel composes the picture and sends it. The preview is drawn at the chosen mode's exact size: what you see is what goes out.
 

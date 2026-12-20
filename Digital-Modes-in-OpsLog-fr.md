@@ -355,7 +355,7 @@ la bande.
 
 Chaque image reçue est enregistrée en PNG dans `data/sstv`, avec un journal (date, mode, fréquence).
 
-## SSTV (émission)
+## SSTV (émission) — très expérimental
 
 La section **Émission** du panneau SSTV compose l'image et l'envoie. L'aperçu est dessiné à la taille exacte du mode choisi : ce qu'on voit est ce qui part.
 
