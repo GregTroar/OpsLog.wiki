@@ -9,7 +9,8 @@ shared **globally** across profiles.
 
 DXCC, WAS / WAZ / WAC, WPX, IOTA / POTA / SOTA / WWFF, **DDFM** (French
 departments), **DLD** (DARC DOK), **H26** (Helvetia 26 cantons), the US
-counties (USA-CA), and more — tracked **worked / confirmed / validated** by
+counties (USA-CA), **EADX100** and **TPEA** (URE, Spain) with their 5-band, SAT
+and VHF-UHF versions, and more — tracked **worked / confirmed / validated** by
 band and mode.
 
 The awards panel has a **mode filter** (All / CW / Phone / Digital) that
