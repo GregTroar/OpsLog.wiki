@@ -265,8 +265,8 @@ stops it immediately.
 > station that has gone off the air stops transmitting, and that is what the
 > missed-periods brake counts.
 
-**Call only these**: one or more callsigns, or one per line with wildcards
-(`4S7*`, `*/P`), and nothing else is answered. A watched station is answered
+**Call only these**: one or more exact callsigns, separated by spaces or
+commas, and nothing else is answered (wildcards belong to the watch list). A watched station is answered
 ahead of the criteria below. Leave it empty to call whatever the log needs.
 
 **Answering mid-exchange** works on **MSHV only** — WSJT-X and JTDX drop that
@@ -275,18 +275,40 @@ for a CQ, which is how a pile-up is worked by hand.
 
 ### Which station it picks
 
-In order of priority:
-
-1. Any callsign on your **watch list** — and among those, the same ladder as
+1. Any callsign on your **watch list** comes first, and among those the order
    below.
-2. A new **DXCC entity**
-3. A new **band** for the entity
-4. A new **mode** for the entity
-5. A new **slot** (band + mode never worked together)
+2. Then the **order of importance**, which you set yourself in *Settings →
+   DXHunter → Auto-call*. By default:
 
-A real need comes before one that exists only because a QSL never came. A
-station **calling you** is answered whatever the log makes of it. A station in
-the middle of a QSO with somebody else is never called — it cannot answer.
+   new DXCC › new band › new mode › new Challenge › new slot › new prefix ›
+   new county › new zone › new state › new square › new park
+
+   A station carrying several needs is worth the highest one in your list.
+   The prefix, county, zone, state, square and park only count when they are
+   ticked in the DXHunter chase settings.
+
+A real need comes before the same need that exists only because a QSL never
+came. At equal worth: a station calling you, then a CQ, then the strongest.
+A station **calling you** is answered even when the log does not need it
+(*Answer stations calling me*), but a CQ worth more is called first. A station
+in a QSO with somebody else is never chosen — it cannot answer.
+
+### How a QSO is protected
+
+- **Before the station answers**, a station worth more takes its place. So does
+  one of equal worth if the station called is not even on the air this period.
+- **As soon as it answers you** — any line addressed to you — nothing can take
+  its place until the QSO ends or a brake fires.
+- **OpsLog's own decoder** hands a period over in passes (an early one at 11 s,
+  then the full decode). A weak reply often arrives only in the full pass, so
+  until it is in, auto-call never replaces the station being called and never
+  counts it as missing. Choosing a first station on the early pass is allowed,
+  to answer in time.
+- **When the station sends you RR73, RRR or 73**, it is released, and nothing
+  new is called in that period: the slot that opens is your 73's.
+- Opening with the report (TX2 ticked) counts as a call like any other.
+- While you are **calling CQ** with OpsLog's FT panel, auto-call stands aside:
+  the panel answers whoever calls you.
 
 ### The filters steer the transmitter
 

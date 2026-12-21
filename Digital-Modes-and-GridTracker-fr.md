@@ -283,8 +283,9 @@ Chaque décision est écrite dans le journal de l'application avec sa raison, et
 > partie de l’air cesse d’émettre, et c’est ce que compte le frein des
 > périodes manquées.
 
-**N'appeler que ceux-là** : un ou plusieurs indicatifs, ou un par ligne avec des
-jokers (`4S7*`, `*/P`), et rien d'autre n'est appelé. Une station surveillée est
+**N'appeler que ceux-là** : un ou plusieurs indicatifs exacts, séparés par des
+espaces ou des virgules, et rien d'autre n'est appelé (les jokers, c'est la
+watchlist). Une station surveillée est
 appelée avant les critères ci-dessous. Laisse vide pour appeler ce dont le log a
 besoin.
 
@@ -294,19 +295,45 @@ la station au lieu d'attendre un CQ, comme on travaille un pile-up à la main.
 
 ### Quelle station il choisit
 
-Par ordre de priorité :
-
-1. Tout indicatif de ta **watchlist** — et parmi ceux-là, la même échelle que
+1. Tout indicatif de ta **watchlist** passe en premier, et parmi eux l'ordre
    ci-dessous.
-2. Une nouvelle **entité DXCC**
-3. Une nouvelle **bande** pour l'entité
-4. Un nouveau **mode** pour l'entité
-5. Un nouveau **créneau** (bande + mode jamais travaillés ensemble)
+2. Ensuite l'**ordre d'importance**, que tu règles toi-même dans *Réglages →
+   DXHunter → Appel automatique*. Par défaut :
 
-Un vrai besoin passe avant un besoin qui n'existe que parce qu'une QSL n'est
-jamais arrivée. Une station **qui t'appelle** est appelée quoi que le journal en
-pense. Une station en plein QSO avec quelqu'un d'autre n'est jamais appelée —
-elle ne peut pas répondre.
+   nouveau DXCC › nouvelle bande › nouveau mode › nouveau Challenge ›
+   nouveau slot › nouveau préfixe › nouveau comté › nouvelle zone ›
+   nouvel état › nouveau carré › nouveau parc
+
+   Une station qui porte plusieurs besoins vaut le plus haut dans ta liste.
+   Préfixe, comté, zone, état, carré et parc ne comptent que s'ils sont cochés
+   dans les réglages de chasse de DXHunter.
+
+Un vrai besoin passe avant le même besoin qui n'existe que parce qu'une QSL
+n'est jamais arrivée. À valeur égale : une station qui t'appelle, puis un CQ,
+puis la plus forte. Une station **qui t'appelle** reçoit une réponse même si le
+journal n'en a pas besoin (*Répondre aux stations qui m'appellent*), mais un CQ
+qui vaut plus est appelé d'abord. Une station en QSO avec quelqu'un d'autre
+n'est jamais choisie — elle ne peut pas répondre.
+
+### Comment un QSO est protégé
+
+- **Avant que la station réponde**, une station qui vaut plus prend sa place.
+  Une station de même valeur aussi, si celle qu'on appelle n'est même pas à
+  l'antenne dans cette période.
+- **Dès qu'elle t'a répondu** — n'importe quelle ligne qui t'est adressée —
+  plus rien ne peut prendre sa place jusqu'à la fin du QSO ou un frein.
+- **Le décodeur d'OpsLog** livre une période en plusieurs passes (une précoce
+  à 11 s, puis le décodage complet). Une réponse faible n'arrive souvent que
+  dans le décodage complet : tant qu'il n'est pas là, l'appel automatique ne
+  remplace jamais la station appelée et ne la compte jamais absente. Choisir
+  une première station sur la passe précoce reste permis, pour répondre à
+  temps.
+- **Quand la station t'envoie RR73, RRR ou 73**, elle est libérée et rien de
+  nouveau n'est appelé dans cette période : le créneau qui s'ouvre est celui de
+  ton 73.
+- Commencer par le report (TX2 coché) compte comme un appel.
+- Quand tu **lances CQ** depuis le panneau FT d'OpsLog, l'appel automatique se
+  retire : c'est le panneau qui répond à ceux qui t'appellent.
 
 ### Les filtres pilotent l'émetteur
 
