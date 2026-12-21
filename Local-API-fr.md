@@ -118,7 +118,8 @@ ignoré.
 - `QSO_DATE` / `TIME_ON` valent maintenant (UTC) par défaut.
 - Sans `FREQ` ni `BAND`, la fréquence, la bande et le mode de la radio sont
   pris ; sans radio connectée la requête est refusée.
-- `MODE` prend celui de la radio par défaut.
+- `MODE` prend celui de la radio par défaut. Sans `SUBMODE`, OpsLog le remplit
+  quand l'ADIF en a un : `USB` ou `LSB` pour `SSB`, d'après la fréquence.
 - **Tout champ ADIF 3.1 est accepté** (`NAME`, `QTH`, `GRIDSQUARE`, `STATE`,
   `POTA_REF`, `SOTA_REF`, `IOTA`, `COMMENT`, `NOTES`, `TX_PWR`, `QSL_VIA`,
   `SRX_STRING`…). Les plus courants ont leur propre colonne ; les autres, et

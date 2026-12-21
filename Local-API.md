@@ -114,7 +114,8 @@ numbers; `true` / `false` become `Y` / `N`; `null` is ignored.
 - `QSO_DATE` / `TIME_ON` default to now (UTC).
 - With neither `FREQ` nor `BAND`, the rig's frequency, band and mode are used;
   with no radio connected the request is refused.
-- `MODE` defaults to the rig's.
+- `MODE` defaults to the rig's. Without `SUBMODE`, OpsLog fills it in where
+  ADIF has one: `USB` or `LSB` for `SSB`, from the frequency.
 - **Any ADIF 3.1 field is accepted** (`NAME`, `QTH`, `GRIDSQUARE`, `STATE`,
   `POTA_REF`, `SOTA_REF`, `IOTA`, `COMMENT`, `NOTES`, `TX_PWR`, `QSL_VIA`,
   `SRX_STRING`…). The common ones are stored in their own columns; the others,
