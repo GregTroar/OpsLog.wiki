@@ -10,7 +10,7 @@ listes de références sont partagées **globalement** entre les profils.
 DXCC, WAS / WAZ / WAC, WPX, IOTA / POTA / SOTA / WWFF, **DDFM** (départements
 français), **DLD** (DOK du DARC), **H26** (les 26 cantons suisses), les comtés
 américains (USA-CA), l'**EADX100** et le **TPEA** (URE, Espagne) avec leurs
-versions 5 bandes, satellite et VHF-UHF, et d'autres — suivis en **contacté / confirmé / validé**
+versions 5 bandes, satellite et VHF-UHF (réalisés par EA1CJ, merci à lui), et d'autres — suivis en **contacté / confirmé / validé**
 par bande et par mode.
 
 Le panneau des diplômes a un **filtre de mode** (Tous / CW / Phonie /
