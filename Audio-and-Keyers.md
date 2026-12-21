@@ -29,6 +29,11 @@ A CW keyer with **macros** on F-keys (F1–F9; empty slots are hidden). The keye
 - **TCI** — the radio's own macro keyer over the link already open. The radio
   can stop a message but cannot un-type one, so there is **no type-ahead
   correction** on this engine.
+- **Hamlib rigctld** — with the *Hamlib rigctld* CAT backend: the text goes to
+  rigctld (`send_morse`), which keys the radio with its own keyer. It also works
+  for a remote station that rigctld fronts over the internet. The speed is sent
+  with it, and Esc stops the message. A rig whose Hamlib driver has no keyer
+  answers "not available", and OpsLog shows the error.
 
 Every rig-keyer engine reuses the CAT connection, so there is nothing else to
 wire up — but the CAT backend has to match: Icom CW needs the Icom backend,

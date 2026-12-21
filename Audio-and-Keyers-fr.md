@@ -32,6 +32,11 @@ emplacements vides sont masqués). Le **moteur** du manipulateur se choisit
 - **TCI** — le keyer à macros de la radio sur la liaison déjà ouverte. La radio
   sait interrompre un message mais pas en effacer la fin, donc **pas de
   correction en frappe anticipée** sur ce moteur.
+- **Hamlib rigctld** — avec le backend CAT *Hamlib rigctld* : le texte part vers
+  rigctld (`send_morse`), qui manipule la radio avec son propre keyer. Cela
+  marche aussi pour une station distante que rigctld relaie par internet. La
+  vitesse suit, et Échap arrête le message. Une radio dont le pilote Hamlib n'a
+  pas de keyer répond « non disponible », et OpsLog affiche l'erreur.
 
 Chaque moteur qui passe par le keyer de la radio réutilise la connexion CAT :
 rien d'autre à câbler — mais le backend CAT doit correspondre : la CW Icom exige

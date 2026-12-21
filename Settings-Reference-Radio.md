@@ -432,7 +432,7 @@ Background: [Audio and Keyers](Audio-and-Keyers#cw-keyer).
   - *Serial port (DTR=CW / RTS=PTT)* — OpsLog keys a serial line itself (Yaesu
     SCU-17, a home-made interface, the FTDX10's second port).
   - *Icom CI-V (rig keyer)*, *Yaesu (rig keyer)*, *Kenwood / Elecraft (rig
-    keyer)*, *FlexRadio (CWX)*, *TCI (SunSDR / Expert Electronics)* — the
+    keyer)*, *FlexRadio (CWX)*, *TCI (SunSDR / Expert Electronics)*, *Hamlib rigctld (rig keyer)* — the
     radio's own keyer, over the CAT link already open. The CAT make must match;
     a warning says so when it does not.
 - **ESC clears the callsign too (otherwise ESC only stops transmission)** — off,

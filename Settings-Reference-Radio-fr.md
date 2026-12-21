@@ -466,7 +466,7 @@ Contexte : [Audio et manipulateurs](Audio-and-Keyers-fr#le-manipulateur-cw).
     (Yaesu SCU-17, interface maison, second port du FTDX10).
   - *Icom CI-V (keyer de la radio)*, *Yaesu (keyer de la radio)*, *Kenwood /
     Elecraft (keyer de la radio)*, *FlexRadio (CWX)*, *TCI (SunSDR / Expert
-    Electronics)* — le manipulateur intégré de la radio, par la liaison CAT déjà
+    Electronics)*, *Hamlib rigctld (keyer de la radio)* — le manipulateur intégré de la radio, par la liaison CAT déjà
     ouverte. La marque CAT doit correspondre ; un avertissement le signale
     sinon.
 - **ÉCHAP efface aussi l'indicatif (sinon ÉCHAP arrête seulement la
