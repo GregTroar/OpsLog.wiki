@@ -181,6 +181,9 @@ transmitting) and the temperature is the intake air. OPERATE / STANDBY,
 power ON / OFF and the antennas work as on CI-V; the protection reset is
 done at the amplifier. Only one LAN client at a time: close RS-PW2 first.
 
+The PW2's meter display must be set to **bar graph**: in needle view the
+meters stay blank in OpsLog (the rest still works).
+
 ### Several amplifiers
 
 Shown once two or more amplifiers are configured.

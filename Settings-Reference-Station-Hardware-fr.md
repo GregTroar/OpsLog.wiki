@@ -187,6 +187,9 @@ est celle de l'air aspiré. OPERATE / STANDBY, marche / arrêt et les antennes
 fonctionnent comme en CI-V ; le reset de protection se fait sur
 l'amplificateur. Un seul client LAN à la fois : fermer RS-PW2 avant.
 
+L'affichage des mesures du PW2 doit être en **bargraphe** : en vue aiguille
+les mesures restent vides dans OpsLog (le reste fonctionne).
+
 ### Plusieurs amplificateurs
 
 Affiché dès que deux amplificateurs ou plus sont configurés.
