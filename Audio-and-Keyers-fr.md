@@ -24,7 +24,11 @@ emplacements vides sont masqués). Le **moteur** du manipulateur se choisit
   sinon la radio manipule le sidetone mais reste en réception.)
 - **FlexRadio (CWX)** — manipule la CW directement sur la connexion SmartSDR,
   avec frappe anticipée et correction en cours d'envoi. Mets une slice en CW, et
-  le **break-in doit être actif** sinon rien n'est émis.
+  le **break-in doit être actif** sinon rien n'est émis. Un client graphique
+  Flex (SmartSDR, AetherSDR, Maestro) ne fait entendre que la CW qu'il manipule
+  lui-même : le CWX d'OpsLog est muet dans ton casque. Coche **Jouer le CW
+  envoyé sur ce PC** pour l'entendre, sur la sortie et au volume choisis. Il
+  suit la vitesse et la tonalité de la radio.
 - **Yaesu (keyer radio)** — le keyer interne de la radio en CAT (`KY`), pour la
   famille FTDX101 / FT-991A / FT-710. Voir [Yaesu](Yaesu-fr).
 - **Kenwood / Elecraft** — la commande `KY` sur la liaison CAT. C'est celui d'un
