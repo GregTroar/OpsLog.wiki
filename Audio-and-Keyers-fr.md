@@ -28,7 +28,8 @@ emplacements vides sont masqués). Le **moteur** du manipulateur se choisit
   Flex (SmartSDR, AetherSDR, Maestro) ne fait entendre que la CW qu'il manipule
   lui-même : le CWX d'OpsLog est muet dans ton casque. Coche **Jouer le CW
   envoyé sur ce PC** pour l'entendre, sur la sortie et au volume choisis. Il
-  suit la vitesse et la tonalité de la radio.
+  suit la vitesse et la tonalité de la radio ; le panneau du manipulateur a son
+  bouton marche/arrêt et son curseur de volume sous la main.
 - **Yaesu (keyer radio)** — le keyer interne de la radio en CAT (`KY`), pour la
   famille FTDX101 / FT-991A / FT-710. Voir [Yaesu](Yaesu-fr).
 - **Kenwood / Elecraft** — la commande `KY` sur la liaison CAT. C'est celui d'un

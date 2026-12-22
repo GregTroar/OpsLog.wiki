@@ -24,7 +24,8 @@ A CW keyer with **macros** on F-keys (F1–F9; empty slots are hidden). The keye
   on** or nothing is transmitted. A Flex GUI client (SmartSDR, AetherSDR,
   Maestro) only sounds the CW it keys itself, so CWX from OpsLog is silent in
   your headphones: tick **Play the sent CW on this PC** to hear it, on the
-  output and at the volume you choose. It follows the radio's speed and pitch.
+  output and at the volume you choose. It follows the radio's speed and pitch;
+  the keyer panel has its on/off button and volume slider at hand.
 - **Yaesu (rig keyer)** — the radio's internal keyer over CAT (`KY`), for the
   FTDX101 / FT-991A / FT-710 family. See [[Yaesu]].
 - **Kenwood / Elecraft** — the `KY` command over the CAT link. This is the one
